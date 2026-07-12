@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Letter For You</title>
+
+  <!-- =======================================================
+       STYLING — you usually don't need to touch this.
+       To change colors, edit the values below.
+  ======================================================== -->
+  <style>
+    :root {
+      --bg: #fdf2f4;          /* page background */
+      --paper: #ffffff;        /* letter paper color */
+      --ink: #3a2b2f;          /* text color */
+      --accent: #e05a72;       /* rose accent */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 40px 16px;
+      background: var(--bg);
+      display: flex;
+      justify-content: center;
+      font-family: "Georgia", "Times New Roman", serif;
+    }
+
+    .letter {
+      background: var(--paper);
+      color: var(--ink);
+      width: 100%;
+      max-width: 640px;
+      padding: 64px 60px;
+      border-radius: 10px;
+      border-top: 6px solid var(--accent);
+      box-shadow: 0 10px 40px rgba(180, 60, 90, 0.15);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .letter p { margin: 0 0 20px; }
+
+    .sender  { margin-bottom: 24px; line-height: 1.4; }
+    .date    { margin-bottom: 28px; }
+    .recipient { margin-bottom: 24px; }
+
+    .subject {
+      font-weight: bold;
+      color: var(--accent);
+      font-size: 1.15rem;
+      margin-bottom: 28px;
+    }
+
+    .signoff { margin-top: 36px; margin-bottom: 6px; }
+    .signature { font-size: 1.3rem; }
+
+    /* Signature section — a line for her to sign */
+    .sign-section { margin-top: 56px; }
+    .sign-prompt {
+      color: var(--accent);
+      font-style: italic;
+      margin-bottom: 48px;
+    }
+    .sign-line {
+      width: 280px;
+      max-width: 100%;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 8px;
+    }
+    .sign-name { font-size: 0.95rem; color: #9b7d84; margin: 0; }
+
+    /* Print / Save-as-PDF: clean white page */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .letter { box-shadow: none; border-radius: 0; }
+    }
+
+    @media (max-width: 560px) {
+      .letter { padding: 40px 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================
+       ✏️  THE LETTER — edit the text between the tags below.
+       Just replace the words; leave the tags in place.
+  ======================================================== -->
+  <article class="letter">
+
+    <p class="sender">Virak</p>
+
+    <p class="date">July 12, 2026</p>
+
+    <p class="recipient">For O Yin</p>
+
+    <p class="subject">Just one kiss and one hug</p>
+
+    <p>Dear my love,</p>
+
+    <p>There's something I've been wanting to ask you, so I decided to put it
+       into words for you.</p>
+
+    <p>All I want from you is one kiss and one warm hug — nothing more,
+       nothing less.</p>
+
+    <p>Because being close to you, even for a moment, makes everything feel
+       right. Your hug is my favorite place in the whole world, and your kiss
+       makes my whole day better.</p>
+
+    <p>No pressure at all — I just wanted you to know how I feel. I'm the
+       luckiest person just to have you, and I can't wait to hold you.</p>
+
+    <p class="signoff">With all my love,</p>
+    <p class="signature">Virak</p>
+
+    <!-- ✏️  SIGNATURE — the one and only signature, for her to sign 💕 -->
+    <div class="sign-section">
+      <p class="sign-prompt">If you say yes, sign here with love 💋</p>
+      <br />
+      <br />
+      <br />
+      <div class="sign-line"></div>
+      <p class="sign-name">O Yin</p>
+    </div>
+
+  </article>
+
+</body>
+</html>
