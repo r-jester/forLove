@@ -166,7 +166,7 @@
 
     <p class="sender">Virak</p>
 
-    <p class="date">July 12, 2026</p>
+    <p class="date" id="letterDate">July 12, 2026</p>
 
     <p class="recipient">For O Yin</p>
 
@@ -213,6 +213,14 @@
   ======================================================== -->
   <script>
     (function () {
+      // Show today's date automatically whenever the letter is opened.
+      var dateEl = document.getElementById('letterDate');
+      if (dateEl) {
+        dateEl.textContent = new Date().toLocaleDateString('en-US', {
+          year: 'numeric', month: 'long', day: 'numeric'
+        });
+      }
+
       var canvas = document.getElementById('signaturePad');
       var ctx = canvas.getContext('2d');
       var hint = document.getElementById('signHint');
