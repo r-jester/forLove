@@ -26,6 +26,7 @@
       display: flex;
       justify-content: center;
       font-family: "Georgia", "Times New Roman", serif;
+      -webkit-text-size-adjust: 100%;
     }
 
     .letter {
@@ -57,29 +58,101 @@
     .signoff { margin-top: 36px; margin-bottom: 6px; }
     .signature { font-size: 1.3rem; }
 
-    /* Signature section — a line for her to sign */
-    .sign-section { margin-top: 56px; }
+    /* ---------- Signature area ---------- */
+    .sign-section { margin-top: 48px; }
     .sign-prompt {
       color: var(--accent);
       font-style: italic;
-      margin-bottom: 48px;
+      margin-bottom: 16px;
     }
-    .sign-line {
-      width: 280px;
-      max-width: 100%;
-      border-bottom: 1.5px solid var(--ink);
-      margin-bottom: 8px;
-    }
-    .sign-name { font-size: 0.95rem; color: #9b7d84; margin: 0; }
 
-    /* Print / Save-as-PDF: clean white page */
+    .sign-box {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      border: 1.5px dashed #d7b9c0;
+      border-radius: 12px;
+      background: #fffdfd;
+      overflow: hidden;
+    }
+    .sign-pad {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;      /* stop the page scrolling while she signs */
+      cursor: crosshair;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .sign-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c9a6ad;
+      font-style: italic;
+      font-size: 0.95rem;
+      pointer-events: none;    /* clicks pass through to the canvas */
+      text-align: center;
+      padding: 0 16px;
+    }
+    .sign-hint.hidden { display: none; }
+
+    .sign-name {
+      font-size: 0.95rem;
+      color: #9b7d84;
+      margin: 10px 2px 0;
+    }
+
+    /* ---------- Buttons ---------- */
+    .sign-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: bold;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      flex: 1 1 auto;
+      min-height: 48px;         /* comfy tap target on phones */
+      transition: filter 0.15s, transform 0.05s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:hover { filter: brightness(1.05); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+
+    /* ---------- Print / Save-as-PDF ---------- */
     @media print {
       body { background: #fff; padding: 0; }
-      .letter { box-shadow: none; border-radius: 0; }
+      .letter { box-shadow: none; border-radius: 0; max-width: none; }
+      .no-print { display: none !important; }
+      .sign-box { border: 1px solid #999; background: #fff; }
     }
 
+    /* ---------- Mobile ---------- */
     @media (max-width: 560px) {
-      .letter { padding: 40px 26px; }
+      body { padding: 16px 10px; }
+      .letter {
+        padding: 32px 22px;
+        font-size: 1rem;
+        border-radius: 8px;
+      }
+      .subject { font-size: 1.08rem; }
+      .sign-box { height: 150px; }
+      .sign-actions .btn { flex: 1 1 100%; }  /* full-width buttons, easy to tap */
     }
   </style>
 </head>
@@ -117,17 +190,151 @@
     <p class="signoff">With all my love,</p>
     <p class="signature">Virak</p>
 
-    <!-- ✏️  SIGNATURE — the one and only signature, for her to sign 💕 -->
+    <!-- ✏️  SIGNATURE — she signs inside the box below 💕 -->
     <div class="sign-section">
       <p class="sign-prompt">If you say yes, sign here with love 💋</p>
-      <br />
-      <br />
-      <br />
-      <div class="sign-line"></div>
+
+      <div class="sign-box">
+        <canvas id="signaturePad" class="sign-pad"></canvas>
+        <span id="signHint" class="sign-hint no-print">Sign with your finger or mouse ✍️</span>
+      </div>
       <p class="sign-name">O Yin</p>
+
+      <div class="sign-actions no-print">
+        <button type="button" id="clearBtn" class="btn btn-ghost">Clear</button>
+        <button type="button" id="printBtn" class="btn">Print / Save PDF</button>
+      </div>
     </div>
 
   </article>
+
+  <!-- =======================================================
+       Signature pad logic (works with finger & mouse).
+  ======================================================== -->
+  <script>
+    (function () {
+      var canvas = document.getElementById('signaturePad');
+      var ctx = canvas.getContext('2d');
+      var hint = document.getElementById('signHint');
+
+      // The signature is stored as vector strokes (points normalised 0..1),
+      // so it can be redrawn perfectly at any size — rotating the phone or the
+      // address bar hiding on scroll will NOT erase what she signed.
+      var strokes = [];   // [ [ {x,y}, {x,y}, ... ], ... ]
+      var current = null;
+      var drawing = false;
+
+      function box() {
+        var r = canvas.getBoundingClientRect();
+        return { w: r.width, h: r.height, left: r.left, top: r.top };
+      }
+
+      // Match the canvas resolution to its CSS size, crisp on retina screens.
+      function setup() {
+        var b = box();
+        var ratio = window.devicePixelRatio || 1;
+        canvas.width = Math.round(b.w * ratio);
+        canvas.height = Math.round(b.h * ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = '#1c2c4a';   // dark blue "ink"
+        ctx.fillStyle = '#1c2c4a';
+        redraw();
+      }
+
+      // Repaint every stroke from the stored points.
+      function redraw() {
+        var b = box();
+        ctx.clearRect(0, 0, b.w, b.h);
+        for (var i = 0; i < strokes.length; i++) {
+          var pts = strokes[i];
+          if (!pts.length) continue;
+          if (pts.length === 1) {
+            ctx.beginPath();
+            ctx.arc(pts[0].x * b.w, pts[0].y * b.h, ctx.lineWidth / 2, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x * b.w, pts[0].y * b.h);
+            for (var j = 1; j < pts.length; j++) {
+              ctx.lineTo(pts[j].x * b.w, pts[j].y * b.h);
+            }
+            ctx.stroke();
+          }
+        }
+        hint.classList.toggle('hidden', strokes.length > 0);
+      }
+
+      function point(e) {
+        var b = box();
+        return { x: (e.clientX - b.left) / b.w, y: (e.clientY - b.top) / b.h };
+      }
+
+      function down(e) {
+        e.preventDefault();
+        drawing = true;
+        if (canvas.setPointerCapture && e.pointerId != null) {
+          canvas.setPointerCapture(e.pointerId);
+        }
+        var p = point(e);
+        current = [p];
+        strokes.push(current);
+        var b = box();
+        ctx.beginPath();               // dot for a tap
+        ctx.arc(p.x * b.w, p.y * b.h, ctx.lineWidth / 2, 0, Math.PI * 2);
+        ctx.fill();
+        hint.classList.add('hidden');
+      }
+
+      function move(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        var b = box();
+        var prev = current[current.length - 1];
+        var p = point(e);
+        current.push(p);
+        ctx.beginPath();               // draw only the new segment (fast)
+        ctx.moveTo(prev.x * b.w, prev.y * b.h);
+        ctx.lineTo(p.x * b.w, p.y * b.h);
+        ctx.stroke();
+      }
+
+      function up() { drawing = false; current = null; }
+
+      // Pointer events cover finger, stylus and mouse with one code path.
+      canvas.addEventListener('pointerdown', down);
+      canvas.addEventListener('pointermove', move);
+      canvas.addEventListener('pointerup', up);
+      canvas.addEventListener('pointercancel', up);
+      canvas.addEventListener('pointerleave', up);
+
+      document.getElementById('clearBtn').addEventListener('click', function () {
+        strokes = [];
+        current = null;
+        redraw();
+      });
+
+      document.getElementById('printBtn').addEventListener('click', function () {
+        window.print();
+      });
+
+      // Re-fit only when the width really changes (rotation) — this ignores the
+      // height-only resizes a mobile address bar fires while scrolling.
+      var lastW = Math.round(box().w);
+      var t;
+      window.addEventListener('resize', function () {
+        clearTimeout(t);
+        t = setTimeout(function () {
+          var w = Math.round(box().w);
+          if (w !== lastW) { lastW = w; setup(); }
+        }, 150);
+      });
+
+      setup();
+    })();
+  </script>
 
 </body>
 </html>
