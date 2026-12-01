@@ -12,9 +12,9 @@
   --gold: #c9a24b;
   --radius: 16px;
   --shadow: 0 8px 30px rgba(180, 60, 90, 0.14);
-  --serif: Georgia, "Times New Roman", "Noto Sans Khmer", serif;
-  --display: "Playfair Display", "Noto Sans Khmer", Georgia, serif;
-  --script: "Great Vibes", "Noto Sans Khmer", cursive;
+  --serif: Georgia, "Times New Roman", serif;
+  --display: "Playfair Display", Georgia, serif;
+  --script: "Great Vibes", cursive;
   --turn: 0.78s;
 }
 
@@ -24,7 +24,7 @@ html { scroll-behavior: smooth; overflow-x: clip; }
 
 body {
   margin: 0;
-  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, "Noto Sans Khmer", sans-serif;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
   background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
   color: var(--ink);
   line-height: 1.6;
