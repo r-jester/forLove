@@ -3,346 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Letter For You</title>
-
-  <!-- =======================================================
-       STYLING — you usually don't need to touch this.
-       To change colors, edit the values below.
-  ======================================================== -->
-  <style>
-    :root {
-      --bg: #fdf2f4;          /* page background */
-      --paper: #ffffff;        /* letter paper color */
-      --ink: #3a2b2f;          /* text color */
-      --accent: #e05a72;       /* rose accent */
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 40px 16px;
-      background: var(--bg);
-      display: flex;
-      justify-content: center;
-      font-family: "Georgia", "Times New Roman", serif;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    .letter {
-      background: var(--paper);
-      color: var(--ink);
-      width: 100%;
-      max-width: 640px;
-      padding: 64px 60px;
-      border-radius: 10px;
-      border-top: 6px solid var(--accent);
-      box-shadow: 0 10px 40px rgba(180, 60, 90, 0.15);
-      font-size: 1.05rem;
-      line-height: 1.8;
-    }
-
-    .letter p { margin: 0 0 20px; }
-
-    .sender  { margin-bottom: 24px; line-height: 1.4; }
-    .date    { margin-bottom: 28px; }
-    .recipient { margin-bottom: 24px; }
-
-    .subject {
-      font-weight: bold;
-      color: var(--accent);
-      font-size: 1.15rem;
-      margin-bottom: 28px;
-    }
-
-    .signoff { margin-top: 36px; margin-bottom: 6px; }
-    .signature { font-size: 1.3rem; }
-
-    /* ---------- Signature area ---------- */
-    .sign-section { margin-top: 48px; }
-    .sign-prompt {
-      color: var(--accent);
-      font-style: italic;
-      margin-bottom: 16px;
-    }
-
-    .sign-box {
-      position: relative;
-      width: 100%;
-      height: 180px;
-      border: 1.5px dashed #d7b9c0;
-      border-radius: 12px;
-      background: #fffdfd;
-      overflow: hidden;
-    }
-    .sign-pad {
-      display: block;
-      width: 100%;
-      height: 100%;
-      touch-action: none;      /* stop the page scrolling while she signs */
-      cursor: crosshair;
-      -webkit-user-select: none;
-      user-select: none;
-    }
-    .sign-hint {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #c9a6ad;
-      font-style: italic;
-      font-size: 0.95rem;
-      pointer-events: none;    /* clicks pass through to the canvas */
-      text-align: center;
-      padding: 0 16px;
-    }
-    .sign-hint.hidden { display: none; }
-
-    .sign-name {
-      font-size: 0.95rem;
-      color: #9b7d84;
-      margin: 10px 2px 0;
-    }
-
-    /* ---------- Buttons ---------- */
-    .sign-actions {
-      display: flex;
-      gap: 12px;
-      margin-top: 22px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: bold;
-      padding: 12px 22px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      background: var(--accent);
-      color: #fff;
-      flex: 1 1 auto;
-      min-height: 48px;         /* comfy tap target on phones */
-      transition: filter 0.15s, transform 0.05s;
-    }
-    .btn:active { transform: translateY(1px); }
-    .btn:hover { filter: brightness(1.05); }
-    .btn-ghost {
-      background: transparent;
-      color: var(--accent);
-      border: 1.5px solid var(--accent);
-    }
-
-    /* ---------- Print / Save-as-PDF ---------- */
-    @media print {
-      body { background: #fff; padding: 0; }
-      .letter { box-shadow: none; border-radius: 0; max-width: none; }
-      .no-print { display: none !important; }
-      .sign-box { border: 1px solid #999; background: #fff; }
-    }
-
-    /* ---------- Mobile ---------- */
-    @media (max-width: 560px) {
-      body { padding: 16px 10px; }
-      .letter {
-        padding: 32px 22px;
-        font-size: 1rem;
-        border-radius: 8px;
-      }
-      .subject { font-size: 1.08rem; }
-      .sign-box { height: 150px; }
-      .sign-actions .btn { flex: 1 1 100%; }  /* full-width buttons, easy to tap */
-    }
-  </style>
+  <title>Happy 5 Months, Oun Naiyin ❤️</title>
+  <meta name="description" content="A little anniversary site — 5 months of Virak & Oun Naiyin." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Khmer:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+  <noscript><style>.intro{display:none!important}body.locked{overflow:auto!important;height:auto!important}</style></noscript>
 </head>
-<body>
+<body class="locked">
 
-  <!-- =======================================================
-       ✏️  THE LETTER — edit the text between the tags below.
-       Just replace the words; leave the tags in place.
-  ======================================================== -->
-  <article class="letter">
+  <!-- floating hearts background -->
+  <div class="hearts-bg" aria-hidden="true">
+    <span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span>
+    <span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span>
+    <span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span>
+  </div>
 
-    <p class="sender">Virak</p>
+  <!-- ================= INTRO / GIFT ================= -->
+  <div class="intro" id="intro" role="dialog" aria-label="បើកកាដូភ្ញាក់ផ្អើលរបស់អ្នក">
+    <div class="intro-card">
+      <div class="intro-gift" id="introGift" aria-hidden="true">🎁</div>
+      <p class="intro-for">For Oun Naiyin</p>
+      <h2 class="intro-title">I made something just for you</h2>
+      <button class="intro-btn" id="introBtn" type="button">បើកកាដូភ្ញាក់ផ្អើលរបស់អ្នក ✨</button>
+      <p class="intro-from">— from Virak 💕</p>
+    </div>
+  </div>
 
-    <p class="date" id="letterDate">July 12, 2026</p>
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <p class="hero-from reveal" style="--d:.05s">Virak made this for</p>
+    <h1 class="hero-title reveal" style="--d:.15s">Oun Naiyin</h1>
+    <p class="hero-sub reveal" style="--d:.25s">Happy <span class="accent">5 Months</span> Anniversary, my love 💕</p>
+    <p class="hero-note reveal" style="--d:.35s">Five months of laughs, hugs, late-night talks and my favorite person.</p>
 
-    <p class="recipient">For O Yin</p>
+    <!-- live counter -->
+    <div class="counter" id="counter" aria-label="Time together">
+      <div class="counter-box" style="--i:0"><span class="num" id="cMonths">5</span><span class="lbl">Months</span></div>
+      <div class="counter-box" style="--i:1"><span class="num" id="cDays">0</span><span class="lbl">Days</span></div>
+      <div class="counter-box" style="--i:2"><span class="num" id="cHours">0</span><span class="lbl">Hours</span></div>
+      <div class="counter-box" style="--i:3"><span class="num" id="cMins">0</span><span class="lbl">Minutes</span></div>
+      <div class="counter-box" style="--i:4"><span class="num" id="cSecs">0</span><span class="lbl">Seconds</span></div>
+    </div>
+    <p class="counter-caption reveal" style="--d:.75s">together since <strong id="sinceDate">July 2, 2026</strong> — and counting 💗</p>
 
-    <p class="subject">Just one kiss and one hug</p>
-
-    <p>Dear my love,</p>
-
-    <p>There's something I've been wanting to ask you, so I decided to put it
-       into words for you.</p>
-
-    <p>All I want from you is one kiss and one warm hug — nothing more,
-       nothing less.</p>
-
-    <p>Because being close to you, even for a moment, makes everything feel
-       right. Your hug is my favorite place in the whole world, and your kiss
-       makes my whole day better.</p>
-
-    <p>No pressure at all — I just wanted you to know how I feel. I'm the
-       luckiest person just to have you, and I can't wait to hold you.</p>
-
-    <p class="signoff">With all my love,</p>
-    <p class="signature">Virak</p>
-
-    <!-- ✏️  SIGNATURE — she signs inside the box below 💕 -->
-    <div class="sign-section">
-      <p class="sign-prompt">If you say yes, sign here with love 💋</p>
-
-      <div class="sign-box">
-        <canvas id="signaturePad" class="sign-pad"></canvas>
-        <span id="signHint" class="sign-hint no-print">Sign with your finger or mouse ✍️</span>
-      </div>
-      <p class="sign-name">O Yin</p>
-
-      <div class="sign-actions no-print">
-        <button type="button" id="clearBtn" class="btn btn-ghost">Clear</button>
-        <button type="button" id="printBtn" class="btn">Print / Save PDF</button>
-      </div>
+    <div class="heart-zone reveal" style="--d:.85s">
+      <button class="heart-btn" id="heartBtn" type="button" aria-label="ចុចដើម្បីឲ្យបេះដូង">💖</button>
+      <p class="heart-hint">ចុចខ្ញុំ</p>
     </div>
 
-  </article>
+    <a class="scroll-hint reveal" style="--d:.95s" href="#memories">បើកសៀវភៅរបស់យើង ↓</a>
+  </header>
 
-  <!-- =======================================================
-       Signature pad logic (works with finger & mouse).
-  ======================================================== -->
-  <script>
-    (function () {
-      // Show today's date automatically whenever the letter is opened.
-      var dateEl = document.getElementById('letterDate');
-      if (dateEl) {
-        dateEl.textContent = new Date().toLocaleDateString('en-US', {
-          year: 'numeric', month: 'long', day: 'numeric'
-        });
-      }
+  <!-- ================= TICKER ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>I love you ✦ You're my favorite person ✦ Five months of us ✦ My happy place ✦ Forever to go ✦ You + Me ✦</span>
+      <span>I love you ✦ You're my favorite person ✦ Five months of us ✦ My happy place ✦ Forever to go ✦ You + Me ✦</span>
+    </div>
+  </div>
 
-      var canvas = document.getElementById('signaturePad');
-      var ctx = canvas.getContext('2d');
-      var hint = document.getElementById('signHint');
+  <!-- ================= PHOTO BOOK ================= -->
+  <section class="section" id="memories">
+    <h2 class="section-title reveal">Our Little Book 📖</h2>
+    <p class="section-sub reveal" style="--d:.1s">Turn the pages — every page is one of my favorite pictures of you.</p>
 
-      // The signature is stored as vector strokes (points normalised 0..1),
-      // so it can be redrawn perfectly at any size — rotating the phone or the
-      // address bar hiding on scroll will NOT erase what she signed.
-      var strokes = [];   // [ [ {x,y}, {x,y}, ... ], ... ]
-      var current = null;
-      var drawing = false;
+    <div class="book-wrap reveal" style="--d:.15s">
+      <div class="book" id="book">
 
-      function box() {
-        var r = canvas.getBoundingClientRect();
-        return { w: r.width, h: r.height, left: r.left, top: r.top };
-      }
+        <!-- closed cover -->
+        <div class="book-cover" id="bookCover">
+          <div class="cover-inner">
+            <p class="cover-small">Our memories · 2026</p>
+            <h3 class="cover-title">Oun Naiyin &amp; Virak</h3>
+            <p class="cover-sub">Five months of us — a little photo book</p>
+            <button class="cover-btn" id="openBookBtn" type="button">បើកសៀវភៅ 📖</button>
+          </div>
+        </div>
 
-      // Match the canvas resolution to its CSS size, crisp on retina screens.
-      function setup() {
-        var b = box();
-        var ratio = window.devicePixelRatio || 1;
-        canvas.width = Math.round(b.w * ratio);
-        canvas.height = Math.round(b.h * ratio);
-        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        ctx.lineJoin = 'round';
-        ctx.lineCap = 'round';
-        ctx.lineWidth = 2.6;
-        ctx.strokeStyle = '#1c2c4a';   // dark blue "ink"
-        ctx.fillStyle = '#1c2c4a';
-        redraw();
-      }
+        <!-- pages -->
+        <div class="book-frame" id="bookFrame">
+          <div class="book-stage">
+            <div class="page-left" id="pageLeft"></div>
+            <div class="page-right" id="pageRight"></div>
+            <div class="spine" aria-hidden="true"></div>
+            <div class="leaf" id="leaf">
+              <div class="leaf-face leaf-front" id="leafFront"></div>
+              <div class="leaf-face leaf-back" id="leafBack"></div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-      // Repaint every stroke from the stored points.
-      function redraw() {
-        var b = box();
-        ctx.clearRect(0, 0, b.w, b.h);
-        for (var i = 0; i < strokes.length; i++) {
-          var pts = strokes[i];
-          if (!pts.length) continue;
-          if (pts.length === 1) {
-            ctx.beginPath();
-            ctx.arc(pts[0].x * b.w, pts[0].y * b.h, ctx.lineWidth / 2, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.beginPath();
-            ctx.moveTo(pts[0].x * b.w, pts[0].y * b.h);
-            for (var j = 1; j < pts.length; j++) {
-              ctx.lineTo(pts[j].x * b.w, pts[j].y * b.h);
-            }
-            ctx.stroke();
-          }
-        }
-        hint.classList.toggle('hidden', strokes.length > 0);
-      }
+      <div class="book-controls">
+        <button class="book-nav" id="prevBtn" type="button" aria-label="ទំព័រមុន">‹</button>
+        <span class="page-indicator" id="pageIndicator">1 / 7</span>
+        <button class="book-nav" id="nextBtn" type="button" aria-label="ទំព័របន្ទាប់">›</button>
+      </div>
+      <p class="book-hint">ចុចរូបភាព ឬរំកិលដើម្បីប្តូរទំព័រ</p>
+    </div>
+  </section>
 
-      function point(e) {
-        var b = box();
-        return { x: (e.clientX - b.left) / b.w, y: (e.clientY - b.top) / b.h };
-      }
+  <!-- ================= REASONS (flip cards) ================= -->
+  <section class="section" id="reasons-section">
+    <h2 class="section-title reveal">6 Reasons I Love You 💗</h2>
+    <p class="section-sub reveal" style="--d:.1s">ចុចកាតដើម្បីប្តូរវា។</p>
 
-      function down(e) {
-        e.preventDefault();
-        drawing = true;
-        if (canvas.setPointerCapture && e.pointerId != null) {
-          canvas.setPointerCapture(e.pointerId);
-        }
-        var p = point(e);
-        current = [p];
-        strokes.push(current);
-        var b = box();
-        ctx.beginPath();               // dot for a tap
-        ctx.arc(p.x * b.w, p.y * b.h, ctx.lineWidth / 2, 0, Math.PI * 2);
-        ctx.fill();
-        hint.classList.add('hidden');
-      }
+    <div class="reasons">
+      <button class="reason reveal" style="--d:.05s" type="button" aria-pressed="false">
+        <span class="reason-inner">
+          <span class="reason-face reason-front"><span class="reason-num">01</span><span class="reason-h">Your smile</span><span class="reason-tap">ចុចដើម្បីប្តូរ</span></span>
+          <span class="reason-face reason-back">It lights up my whole day — even from a photo.</span>
+        </span>
+      </button>
+      <button class="reason reveal" style="--d:.12s" type="button" aria-pressed="false">
+        <span class="reason-inner">
+          <span class="reason-face reason-front"><span class="reason-num">02</span><span class="reason-h">Your hugs</span><span class="reason-tap">ចុចដើម្បីប្តូរ</span></span>
+          <span class="reason-face reason-back">My favorite place in the whole world — you know this already.</span>
+        </span>
+      </button>
+      <button class="reason reveal" style="--d:.19s" type="button" aria-pressed="false">
+        <span class="reason-inner">
+          <span class="reason-face reason-front"><span class="reason-num">03</span><span class="reason-h">Your laugh</span><span class="reason-tap">ចុចដើម្បីប្តូរ</span></span>
+          <span class="reason-face reason-back">The sound I want to hear every single day.</span>
+        </span>
+      </button>
+      <button class="reason reveal" style="--d:.26s" type="button" aria-pressed="false">
+        <span class="reason-inner">
+          <span class="reason-face reason-front"><span class="reason-num">04</span><span class="reason-h">Your eyes</span><span class="reason-tap">ចុចដើម្បីប្តូរ</span></span>
+          <span class="reason-face reason-back">Soft, serious, and the prettiest thing I've ever seen.</span>
+        </span>
+      </button>
+      <button class="reason reveal" style="--d:.33s" type="button" aria-pressed="false">
+        <span class="reason-inner">
+          <span class="reason-face reason-front"><span class="reason-num">05</span><span class="reason-h">Your patience</span><span class="reason-tap">ចុចដើម្បីប្តូរ</span></span>
+          <span class="reason-face reason-back">Loving you feels as easy as breathing.</span>
+        </span>
+      </button>
+      <button class="reason reveal" style="--d:.4s" type="button" aria-pressed="false">
+        <span class="reason-inner">
+          <span class="reason-face reason-front"><span class="reason-num">06</span><span class="reason-h">Just you</span><span class="reason-tap">ចុចដើម្បីប្តូរ</span></span>
+          <span class="reason-face reason-back">No reason needed. Everything about you is enough.</span>
+        </span>
+      </button>
+    </div>
+  </section>
 
-      function move(e) {
-        if (!drawing) return;
-        e.preventDefault();
-        var b = box();
-        var prev = current[current.length - 1];
-        var p = point(e);
-        current.push(p);
-        ctx.beginPath();               // draw only the new segment (fast)
-        ctx.moveTo(prev.x * b.w, prev.y * b.h);
-        ctx.lineTo(p.x * b.w, p.y * b.h);
-        ctx.stroke();
-      }
+  <!-- ================= SURPRISE COUPON ================= -->
+  <section class="section" id="surprise-section">
+    <h2 class="section-title reveal">One More Thing… 🎁</h2>
+    <p class="section-sub reveal" style="--d:.1s">I hid a little surprise in here for you.</p>
 
-      function up() { drawing = false; current = null; }
+    <div class="surprise reveal" style="--d:.15s">
+      <button class="gift-btn" id="giftBtn" type="button" aria-label="បើកកាដូនេះ">🎁</button>
+      <p class="gift-hint" id="giftHint">ចុចកាដូ</p>
+      <div class="coupon" id="coupon" hidden>
+        <p class="coupon-label">Love Coupon</p>
+        <p class="coupon-text">Good for <strong>1 kiss + 1 warm hug</strong></p>
+        <p class="coupon-small">Redeemable anytime · no expiry · no take-backs 💕</p>
+        <p class="coupon-from">— Virak, with love</p>
+      </div>
+    </div>
+  </section>
 
-      // Pointer events cover finger, stylus and mouse with one code path.
-      canvas.addEventListener('pointerdown', down);
-      canvas.addEventListener('pointermove', move);
-      canvas.addEventListener('pointerup', up);
-      canvas.addEventListener('pointercancel', up);
-      canvas.addEventListener('pointerleave', up);
+  <!-- ================= LETTER ================= -->
+  <section class="section" id="letter-section">
+    <h2 class="section-title reveal">A Letter For You ✉️</h2>
+    <p class="section-sub reveal" style="--d:.1s">From my heart to yours.</p>
 
-      document.getElementById('clearBtn').addEventListener('click', function () {
-        strokes = [];
-        current = null;
-        redraw();
-      });
+    <article class="letter reveal" style="--d:.15s">
+      <p class="sender">Virak</p>
+      <p class="date" id="letterDate">December 1, 2026</p>
+      <p class="recipient">For Oun Naiyin</p>
+      <p class="subject">Happy 5 months of us 💕</p>
 
-      document.getElementById('printBtn').addEventListener('click', function () {
-        window.print();
-      });
+      <p>Dear my love,</p>
 
-      // Re-fit only when the width really changes (rotation) — this ignores the
-      // height-only resizes a mobile address bar fires while scrolling.
-      var lastW = Math.round(box().w);
-      var t;
-      window.addEventListener('resize', function () {
-        clearTimeout(t);
-        t = setTimeout(function () {
-          var w = Math.round(box().w);
-          if (w !== lastW) { lastW = w; setup(); }
-        }, 150);
-      });
+      <p>Five months ago we started this beautiful little story, and every single
+         day since then has been my favorite chapter. Thank you for being mine.</p>
 
-      setup();
-    })();
-  </script>
+      <p>All I want from you is one kiss and one warm hug — nothing more,
+         nothing less.</p>
 
+      <p>Because being close to you, even for a moment, makes everything feel
+         right. Your hug is my favorite place in the whole world, and your kiss
+         makes my whole day better.</p>
+
+      <p>Here's to five months of us — and to every month still waiting for us
+         ahead. I'm the luckiest person just to have you, and I can't wait to
+         hold you.</p>
+
+      <p class="signoff">With all my love,</p>
+      <p class="signature">Virak</p>
+    </article>
+  </section>
+
+  <!-- ================= FINALE ================= -->
+  <section class="section finale" id="finale">
+    <p class="finale-small reveal">and always remember…</p>
+    <h2 class="finale-title reveal" style="--d:.1s">Happy 5 Months,<br />Oun Naiyin</h2>
+    <div class="reveal" style="--d:.2s">
+      <button class="kiss-btn" id="kissBtn" type="button">ផ្ញើការថ្មមួយឲ្យអ្នក 😘</button>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <p>Made with ❤️ by Virak for Oun Naiyin</p>
+    <p class="footer-small">5 months down, forever to go 💗</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
