@@ -216,6 +216,31 @@ const PAGES = [
     title: 'My happy place',
     text: 'If a photo could hold a feeling, this one would feel like coming home.',
   },
+  {
+    src: 'images/photo-7.jpg',
+    title: 'Sunshine & sea breeze',
+    text: 'A windy beach day and a little smile — still the most beautiful thing in the frame.',
+  },
+  {
+    src: 'images/photo-8.jpg',
+    title: 'That long, pretty hair',
+    text: 'From behind or up close, every angle of you is my favorite.',
+  },
+  {
+    src: 'images/photo-9.jpg',
+    title: 'Caught me staring',
+    text: "Every time I walk past your desk, I can't help but look twice.",
+  },
+  {
+    src: 'images/photo-10.jpg',
+    title: 'Hard at work',
+    text: 'You focus so seriously — and somehow still look adorable.',
+  },
+  {
+    src: 'images/photo-11.jpg',
+    title: 'Quiet and sweet',
+    text: 'The soft way you concentrate makes my heart so full.',
+  },
 ];
 
 function rectoHTML(i) {
