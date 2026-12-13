@@ -180,56 +180,12 @@ function initParallax() {
 /* =====================================================
    PHOTO BOOK (page-turn)
 ===================================================== */
+/* newest photos first (desc order) */
 const PAGES = [
   {
-    src: 'images/photo-0.jpg',
-    title: 'My girl, my everything',
-    text: "The first page of our little book — and my favorite place to start.",
-  },
-  {
-    src: 'images/photo-1.jpg',
-    title: 'My favorite face',
-    text: "No matter the angle, no matter the light — you're always the prettiest thing in the frame.",
-  },
-  {
-    src: 'images/photo-2.jpg',
-    title: 'That little look',
-    text: 'The way you look at the camera still makes my heart do a flip.',
-  },
-  {
-    src: 'images/photo-3.jpg',
-    title: 'Just you being you',
-    text: 'No pose, no trying — and still my favorite picture of the whole day.',
-  },
-  {
-    src: 'images/photo-4.jpg',
-    title: 'Soft eyes, soft heart',
-    text: "I could look into your eyes forever and never get bored.",
-  },
-  {
-    src: 'images/photo-5.jpg',
-    title: 'Pretty without trying',
-    text: "You don't even have to do anything. That's just you, and I'm the lucky one.",
-  },
-  {
-    src: 'images/photo-6.jpg',
-    title: 'My happy place',
-    text: 'If a photo could hold a feeling, this one would feel like coming home.',
-  },
-  {
-    src: 'images/photo-7.jpg',
-    title: 'Sunshine & sea breeze',
-    text: 'A windy beach day and a little smile — still the most beautiful thing in the frame.',
-  },
-  {
-    src: 'images/photo-8.jpg',
-    title: 'That long, pretty hair',
-    text: 'From behind or up close, every angle of you is my favorite.',
-  },
-  {
-    src: 'images/photo-9.jpg',
-    title: 'Caught me staring',
-    text: "Every time I walk past your desk, I can't help but look twice.",
+    src: 'images/photo-11.jpg',
+    title: 'Quiet and sweet',
+    text: 'The soft way you concentrate makes my heart so full.',
   },
   {
     src: 'images/photo-10.jpg',
@@ -237,9 +193,54 @@ const PAGES = [
     text: 'You focus so seriously — and somehow still look adorable.',
   },
   {
-    src: 'images/photo-11.jpg',
-    title: 'Quiet and sweet',
-    text: 'The soft way you concentrate makes my heart so full.',
+    src: 'images/photo-9.jpg',
+    title: 'Caught me staring',
+    text: "Every time I walk past your desk, I can't help but look twice.",
+  },
+  {
+    src: 'images/photo-8.jpg',
+    title: 'That long, pretty hair',
+    text: 'From behind or up close, every angle of you is my favorite.',
+  },
+  {
+    src: 'images/photo-7.jpg',
+    title: 'Sunshine & sea breeze',
+    text: 'A windy beach day and a little smile — still the most beautiful thing in the frame.',
+  },
+  {
+    src: 'images/photo-0.jpg',
+    title: 'My girl, my everything',
+    text: 'Wherever the day takes you, this smile is my favorite part of it.',
+  },
+  {
+    src: 'images/photo-6.jpg',
+    title: 'My happy place',
+    text: 'If a photo could hold a feeling, this one would feel like coming home.',
+  },
+  {
+    src: 'images/photo-5.jpg',
+    title: 'Pretty without trying',
+    text: "You don't even have to do anything. That's just you, and I'm the lucky one.",
+  },
+  {
+    src: 'images/photo-4.jpg',
+    title: 'Soft eyes, soft heart',
+    text: "I could look into your eyes forever and never get bored.",
+  },
+  {
+    src: 'images/photo-3.jpg',
+    title: 'Just you being you',
+    text: 'No pose, no trying — and still my favorite picture of the whole day.',
+  },
+  {
+    src: 'images/photo-2.jpg',
+    title: 'That little look',
+    text: 'The way you look at the camera still makes my heart do a flip.',
+  },
+  {
+    src: 'images/photo-1.jpg',
+    title: 'My favorite face',
+    text: "No matter the angle, no matter the light — you're always the prettiest thing in the frame.",
   },
 ];
 
@@ -458,12 +459,48 @@ function initCoupon() {
 }
 
 /* =====================================================
-   BUTTONS — tap heart & kiss
+   BUTTONS — tap heart, hold-to-stream, kiss
 ===================================================== */
 function initButtons() {
   const heartBtn = document.getElementById('heartBtn');
   if (heartBtn) {
-    heartBtn.addEventListener('click', () => burstFromEl(heartBtn, 16, { spread: 300, up: 240, size: 24 }));
+    // tap = burst; press and hold = stream of hearts, release = mega burst
+    let holdTimer = null;
+    let streamTimer = null;
+    let held = false;
+    let suppressed = false;
+
+    const stopHold = () => {
+      clearTimeout(holdTimer);
+      clearInterval(streamTimer);
+      holdTimer = null;
+      streamTimer = null;
+      if (held) {
+        const r = heartBtn.getBoundingClientRect();
+        spawnHearts(r.left + r.width / 2, r.top + r.height / 2, 26, { spread: 360, up: 300, size: 24 });
+        suppressed = true;
+        held = false;
+      }
+    };
+
+    heartBtn.addEventListener('pointerdown', () => {
+      suppressed = false;
+      holdTimer = setTimeout(() => {
+        held = true;
+        streamTimer = setInterval(() => {
+          const r = heartBtn.getBoundingClientRect();
+          spawnHearts(r.left + r.width / 2, r.top + r.height / 2, 3, { spread: 170, up: 190, size: 16 });
+        }, 120);
+      }, 350);
+    });
+    heartBtn.addEventListener('pointerup', stopHold);
+    heartBtn.addEventListener('pointercancel', stopHold);
+    heartBtn.addEventListener('pointerleave', stopHold);
+
+    heartBtn.addEventListener('click', () => {
+      if (suppressed) { suppressed = false; return; }
+      burstFromEl(heartBtn, 16, { spread: 300, up: 240, size: 24 });
+    });
   }
 
   const kissBtn = document.getElementById('kissBtn');
@@ -473,6 +510,100 @@ function initButtons() {
       setTimeout(() => burstFromEl(kissBtn, 18, { spread: 380, up: 280, size: 22 }), 300);
     });
   }
+}
+
+/* =====================================================
+   UX — scroll progress, dot nav, tilt, magnetic
+===================================================== */
+function initProgress() {
+  const fill = document.getElementById('scrollFill');
+  if (!fill) return;
+  let ticking = false;
+  const update = () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    fill.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0).toFixed(2) + '%';
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  update();
+}
+
+function initDotNav() {
+  const nav = document.getElementById('dotNav');
+  if (!nav) return;
+  const sections = [
+    ['hero', 'Home'],
+    ['memories', 'Book'],
+    ['reasons-section', 'Reasons'],
+    ['surprise-section', 'Surprise'],
+    ['letter-section', 'Letter'],
+    ['finale', 'Finale'],
+  ];
+  const dots = sections.map(([id, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Go to ' + label);
+    b.innerHTML = '<span class="dot-label">' + label + '</span>';
+    b.addEventListener('click', () => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+    });
+    nav.appendChild(b);
+    return { id, b };
+  });
+
+  let ticking = false;
+  const update = () => {
+    const y = window.scrollY + window.innerHeight * 0.35;
+    let active = 0;
+    dots.forEach(({ id }, i) => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= y) active = i;
+    });
+    dots.forEach(({ b }, i) => b.classList.toggle('active', i === active));
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+}
+
+function initTilt() {
+  if (REDUCED || !FINE_POINTER) return;
+  document.querySelectorAll('.reason').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      card.style.transform =
+        'rotateY(' + ((px - 0.5) * 10).toFixed(2) + 'deg)' +
+        ' rotateX(' + ((0.5 - py) * 10).toFixed(2) + 'deg)';
+      card.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+      card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+function initMagnetic() {
+  if (REDUCED || !FINE_POINTER) return;
+  document.querySelectorAll('.intro-btn, .cover-btn, .kiss-btn, .heart-btn').forEach((btn) => {
+    btn.addEventListener('pointermove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      btn.style.translate = (dx * 0.18).toFixed(1) + 'px ' + (dy * 0.22).toFixed(1) + 'px';
+    });
+    btn.addEventListener('pointerleave', () => {
+      btn.style.translate = '';
+    });
+  });
 }
 
 /* =====================================================
@@ -499,3 +630,7 @@ initReasons();
 initCoupon();
 initButtons();
 initLetterDate();
+initProgress();
+initDotNav();
+initTilt();
+initMagnetic();

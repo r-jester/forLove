@@ -1036,6 +1036,201 @@ button { font-family: inherit; }
 }
 
 /* =====================================================
+   UX POLISH — progress, dot nav, tilt, magnetic, shimmer
+===================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.45);
+  z-index: 95;
+  pointer-events: none;
+}
+.scroll-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  border-radius: 0 4px 4px 0;
+  position: relative;
+}
+.scroll-progress-fill::after {
+  content: "❤";
+  position: absolute;
+  right: -9px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  line-height: 1;
+  filter: drop-shadow(0 1px 3px rgba(197, 63, 88, 0.5));
+}
+
+/* side dot navigation (desktop) */
+.dot-nav {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 96;
+}
+.dot-nav button {
+  position: relative;
+  width: 12px; height: 12px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: #fff;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s, box-shadow 0.25s;
+}
+.dot-nav button:hover { transform: scale(1.35); }
+.dot-nav button.active {
+  background: var(--accent);
+  transform: scale(1.4);
+  box-shadow: 0 0 0 4px rgba(224, 90, 114, 0.22);
+}
+.dot-nav .dot-label {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  translate: 8px -50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, translate 0.2s ease;
+}
+.dot-nav button:hover .dot-label { opacity: 1; translate: 0 -50%; }
+@media (max-width: 900px), (hover: none) {
+  .dot-nav { display: none; }
+}
+
+/* animated gradient shimmer on big titles */
+.hero-title,
+.finale-title {
+  background: linear-gradient(110deg, var(--accent) 25%, #ffc2cf 45%, #fff7f9 50%, #ffc2cf 55%, var(--accent) 75%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  animation: titleShimmer 5s linear infinite;
+}
+.hero-title { filter: drop-shadow(0 4px 18px rgba(224, 90, 114, 0.3)); }
+.finale-title { filter: drop-shadow(0 4px 18px rgba(224, 90, 114, 0.28)); }
+@keyframes titleShimmer {
+  to { background-position: -220% 0; }
+}
+
+/* glass counter boxes */
+.counter-box {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+/* section title underline that draws itself in */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 70px; height: 4px;
+  margin: 12px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  transform: scaleX(1);
+  transform-origin: center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+.js .section-title.reveal::after { transform: scaleX(0); }
+.js .section-title.reveal.in::after { transform: scaleX(1); }
+
+/* pause the marquee when hovered */
+@media (hover: hover) and (pointer: fine) {
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+}
+
+/* book cover light sweep */
+.book-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.28) 46%, rgba(255, 255, 255, 0.06) 54%, transparent 68%);
+  background-size: 260% 100%;
+  animation: coverSheen 4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes coverSheen {
+  0%, 100% { background-position: 130% 0; }
+  50%      { background-position: -70% 0; }
+}
+.cover-inner { position: relative; z-index: 1; }
+
+/* buttons: hover lift (translate composes with transform scale) */
+.intro-btn,
+.cover-btn,
+.kiss-btn {
+  transition: transform 0.15s, translate 0.25s ease, box-shadow 0.25s ease;
+}
+.intro-btn:hover,
+.kiss-btn:hover {
+  translate: 0 -3px;
+  box-shadow: 0 18px 38px rgba(197, 63, 88, 0.5);
+}
+.cover-btn:hover {
+  translate: 0 -3px;
+  box-shadow: 0 18px 34px rgba(60, 10, 25, 0.4);
+}
+
+/* gift box wiggle on hover (rotate property + float transform compose) */
+@keyframes giftWiggle {
+  0%, 100% { rotate: 0deg; }
+  25%      { rotate: -10deg; }
+  75%      { rotate: 10deg; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .gift-btn:hover {
+    animation: giftFloat 2.4s ease-in-out infinite, giftWiggle 0.55s ease-in-out infinite;
+  }
+}
+
+/* coupon lands like a rubber stamp */
+@keyframes couponIn {
+  0%   { opacity: 0; transform: scale(1.7) rotate(-14deg); }
+  60%  { opacity: 1; transform: scale(0.96) rotate(2deg); }
+  80%  { transform: scale(1.03) rotate(-1.5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-0.6deg); }
+}
+
+/* flip cards: 3D tilt toward cursor + gloss highlight */
+.reason {
+  position: relative;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+.reason::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  z-index: 3;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.55), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.reason:hover::after { opacity: 1; }
+
+/* =====================================================
    REDUCED MOTION
 ===================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -1049,7 +1244,11 @@ button { font-family: inherit; }
   .intro-btn,
   .cover-btn,
   .scroll-hint,
-  .ticker-track { animation: none !important; }
+  .ticker-track,
+  .hero-title,
+  .finale-title,
+  .book-cover::before { animation: none !important; }
+  .scroll-progress-fill::after { animation: none !important; }
   .leaf { transition-duration: 0.01s; }
   .book-cover { transition-duration: 0.01s; }
 }
@@ -1061,7 +1260,8 @@ button { font-family: inherit; }
   body { background: #fff; overflow: visible !important; height: auto !important; }
   .intro, .hearts-bg, .burst, .trail, .ticker,
   .book-controls, .book-hint, .scroll-hint,
-  .heart-zone, .kiss-btn, .gift-btn, .gift-hint { display: none !important; }
+  .heart-zone, .kiss-btn, .gift-btn, .gift-hint,
+  .scroll-progress, .dot-nav { display: none !important; }
   .js .reveal { opacity: 1 !important; translate: none !important; }
   .js .counter-box { opacity: 1 !important; translate: none !important; animation: none !important; }
   .book-cover { display: none !important; }
