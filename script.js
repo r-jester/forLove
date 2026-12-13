@@ -183,6 +183,11 @@ function initParallax() {
 /* newest photos first (desc order) */
 const PAGES = [
   {
+    src: 'images/photo-12.jpg',
+    title: 'Cozy & adorable',
+    text: 'Hoodie, messy hair, no trying at all — still the prettiest girl I know.',
+  },
+  {
     src: 'images/photo-11.jpg',
     title: 'Quiet and sweet',
     text: 'The soft way you concentrate makes my heart so full.',
