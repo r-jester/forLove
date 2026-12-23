@@ -12,8 +12,8 @@ const START_DATE = new Date(2026, 6, 2); // July 2, 2026 (month is 0-based: 6 = 
 /* =====================================================
    FESTIVE PARTICLES (bursts + cursor trail)
 ===================================================== */
-const HEART_EMOJI = ['❤️', '✨', '💛', '❄️', '⭐', '💖'];
-const TRAIL_EMOJI = ['❄️', '✨', '⭐', '💫', '❤️'];
+const HEART_EMOJI = ['❄️', '✨', '💙', '💚', '💎', '⭐', '❄️'];
+const TRAIL_EMOJI = ['❄️', '✨', '💙', '💚', '💎'];
 
 function spawnHearts(x, y, count = 8, opts = {}) {
   if (REDUCED) return;
@@ -201,18 +201,18 @@ function initParallax() {
    CHRISTMAS TREE — twelve wishes unwrapping
 ===================================================== */
 const WISHES = [
-  { icon: '🎁', title: 'My favorite gift is you', text: 'I could unwrap a hundred presents and still pick you every single time.', x: 50, y: 26.4, color: 'red' },
-  { icon: '🌟', title: 'Your smile on Christmas morning', text: "I can't wait to see it — it'll outshine every light on the tree.", x: 42.9, y: 36, color: 'gold' },
-  { icon: '☕', title: 'A slow morning together', text: 'No rush, no plans. Just coffee, you, and the glow of the tree.', x: 55.2, y: 34.8, color: 'green' },
-  { icon: '🤗', title: 'Your hug in the cold', text: 'Winter never felt warm until you. Keep me close all season.', x: 38.6, y: 50, color: 'cream' },
-  { icon: '💋', title: 'One kiss under the mistletoe', text: 'Just one? Okay, maybe two. No promises.', x: 50.5, y: 47.6, color: 'red' },
-  { icon: '💗', title: 'Five months of us', text: 'Our first Christmas, and somehow it already feels like a tradition.', x: 61.4, y: 49.6, color: 'gold' },
-  { icon: '🕯️', title: 'Your laugh by the fire', text: "The best sound of the whole holiday — I'd wrap it up and keep it forever.", x: 31.4, y: 63.6, color: 'green' },
-  { icon: '🍫', title: 'Hot chocolate with you', text: 'Extra marshmallows, one blanket, and your cold hands in mine.', x: 41, y: 60, color: 'cream' },
-  { icon: '✨', title: 'Walking under the lights', text: 'Every street looks prettier with your hand in mine.', x: 56.7, y: 61.6, color: 'red' },
-  { icon: '🥂', title: "Midnight on New Year's Eve", text: 'Countdown to the new year — and my kiss goes to you.', x: 69, y: 63, color: 'gold' },
-  { icon: '🎄', title: 'Us, next Christmas', text: "I'm already looking forward to doing all of this again with you.", x: 33.3, y: 76.4, color: 'green' },
-  { icon: '❤️', title: 'You. Just you.', text: "No ribbon, no wrapping. You're everything I wished for.", x: 63.1, y: 77.2, color: 'cream' },
+  { icon: '🎁', title: 'My favorite gift is you', text: 'I could unwrap a hundred presents and still pick you every single time.', x: 50, y: 26.4, color: 'sky' },
+  { icon: '🌟', title: 'Your smile on Christmas morning', text: "I can't wait to see it — it'll outshine every light on the tree.", x: 42.9, y: 36, color: 'emerald' },
+  { icon: '☕', title: 'A slow morning together', text: 'No rush, no plans. Just coffee, you, and the glow of the tree.', x: 55.2, y: 34.8, color: 'aqua' },
+  { icon: '🤗', title: 'Your hug in the cold', text: 'Winter never felt warm until you. Keep me close all season.', x: 38.6, y: 50, color: 'white' },
+  { icon: '💋', title: 'One kiss under the mistletoe', text: 'Just one? Okay, maybe two. No promises.', x: 50.5, y: 47.6, color: 'sky' },
+  { icon: '💗', title: 'Five months of us', text: 'Our first Christmas, and somehow it already feels like a tradition.', x: 61.4, y: 49.6, color: 'emerald' },
+  { icon: '🕯️', title: 'Your laugh by the fire', text: "The best sound of the whole holiday — I'd wrap it up and keep it forever.", x: 31.4, y: 63.6, color: 'aqua' },
+  { icon: '🍫', title: 'Hot chocolate with you', text: 'Extra marshmallows, one blanket, and your cold hands in mine.', x: 41, y: 60, color: 'white' },
+  { icon: '✨', title: 'Walking under the lights', text: 'Every street looks prettier with your hand in mine.', x: 56.7, y: 61.6, color: 'sky' },
+  { icon: '🥂', title: "Midnight on New Year's Eve", text: 'Countdown to the new year — and my kiss goes to you.', x: 69, y: 63, color: 'emerald' },
+  { icon: '🎄', title: 'Us, next Christmas', text: "I'm already looking forward to doing all of this again with you.", x: 33.3, y: 76.4, color: 'aqua' },
+  { icon: '💙', title: 'You. Just you.', text: "No ribbon, no wrapping. You're everything I wished for.", x: 63.1, y: 77.2, color: 'white' },
 ];
 
 function initTree() {
@@ -513,7 +513,7 @@ function initSnow() {
       drift: (Math.random() - 0.5) * 0.25,
       phase: Math.random() * Math.PI * 2,
       sway: 0.35 + Math.random() * 0.6,
-      alpha: glyph ? 0.35 + Math.random() * 0.4 : 0.3 + Math.random() * 0.55,
+      alpha: glyph ? 0.45 + Math.random() * 0.4 : 0.42 + Math.random() * 0.5,
       glyph,
       rot: Math.random() * Math.PI * 2,
       spin: (Math.random() - 0.5) * 0.9,
@@ -537,7 +537,7 @@ function initSnow() {
     const x = f.x + Math.sin(t * 0.0012 * f.sway + f.phase) * 16;
     ctx.save();
     ctx.globalAlpha = f.alpha;
-    ctx.fillStyle = '#f2f8ff';
+    ctx.fillStyle = '#ffffff';
     if (f.glyph) {
       ctx.translate(x, f.y);
       ctx.rotate(f.rot + t * 0.0004 * f.spin);
@@ -548,7 +548,7 @@ function initSnow() {
     } else {
       ctx.beginPath();
       ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
-      ctx.shadowColor = 'rgba(200, 228, 255, 0.85)';
+      ctx.shadowColor = 'rgba(56, 189, 248, 0.8)';
       ctx.shadowBlur = 6;
       ctx.fill();
     }
