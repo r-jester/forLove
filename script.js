@@ -198,253 +198,78 @@ function initParallax() {
 }
 
 /* =====================================================
-   PHOTO BOOK (page-turn)
+   CHRISTMAS TREE — twelve wishes unwrapping
 ===================================================== */
-/* newest photos first (desc order) */
-const PAGES = [
-  {
-    src: 'images/photo-12.jpg',
-    title: 'Cozy & adorable',
-    text: 'Hoodie, messy hair, no trying at all — still the prettiest girl I know.',
-  },
-  {
-    src: 'images/photo-11.jpg',
-    title: 'Quiet and sweet',
-    text: 'The soft way you concentrate makes my heart so full.',
-  },
-  {
-    src: 'images/photo-10.jpg',
-    title: 'Hard at work',
-    text: 'You focus so seriously — and somehow still look adorable.',
-  },
-  {
-    src: 'images/photo-9.jpg',
-    title: 'Caught me staring',
-    text: "Every time I walk past your desk, I can't help but look twice.",
-  },
-  {
-    src: 'images/photo-8.jpg',
-    title: 'That long, pretty hair',
-    text: 'From behind or up close, every angle of you is my favorite.',
-  },
-  {
-    src: 'images/photo-7.jpg',
-    title: 'Sunshine & sea breeze',
-    text: 'A windy beach day and a little smile — still the most beautiful thing in the frame.',
-  },
-  {
-    src: 'images/photo-0.jpg',
-    title: 'My girl, my everything',
-    text: 'Wherever the day takes you, this smile is my favorite part of it.',
-  },
-  {
-    src: 'images/photo-6.jpg',
-    title: 'My happy place',
-    text: 'If a photo could hold a feeling, this one would feel like coming home.',
-  },
-  {
-    src: 'images/photo-5.jpg',
-    title: 'Pretty without trying',
-    text: "You don't even have to do anything. That's just you, and I'm the lucky one.",
-  },
-  {
-    src: 'images/photo-4.jpg',
-    title: 'Soft eyes, soft heart',
-    text: "I could look into your eyes forever and never get bored.",
-  },
-  {
-    src: 'images/photo-3.jpg',
-    title: 'Just you being you',
-    text: 'No pose, no trying — and still my favorite picture of the whole day.',
-  },
-  {
-    src: 'images/photo-2.jpg',
-    title: 'That little look',
-    text: 'The way you look at the camera still makes my heart do a flip.',
-  },
-  {
-    src: 'images/photo-1.jpg',
-    title: 'My favorite face',
-    text: "No matter the angle, no matter the light — you're always the prettiest thing in the frame.",
-  },
+const WISHES = [
+  { icon: '🎁', title: 'My favorite gift is you', text: 'I could unwrap a hundred presents and still pick you every single time.', x: 50, y: 26.4, color: 'red' },
+  { icon: '🌟', title: 'Your smile on Christmas morning', text: "I can't wait to see it — it'll outshine every light on the tree.", x: 42.9, y: 36, color: 'gold' },
+  { icon: '☕', title: 'A slow morning together', text: 'No rush, no plans. Just coffee, you, and the glow of the tree.', x: 55.2, y: 34.8, color: 'green' },
+  { icon: '🤗', title: 'Your hug in the cold', text: 'Winter never felt warm until you. Keep me close all season.', x: 38.6, y: 50, color: 'cream' },
+  { icon: '💋', title: 'One kiss under the mistletoe', text: 'Just one? Okay, maybe two. No promises.', x: 50.5, y: 47.6, color: 'red' },
+  { icon: '💗', title: 'Five months of us', text: 'Our first Christmas, and somehow it already feels like a tradition.', x: 61.4, y: 49.6, color: 'gold' },
+  { icon: '🕯️', title: 'Your laugh by the fire', text: "The best sound of the whole holiday — I'd wrap it up and keep it forever.", x: 31.4, y: 63.6, color: 'green' },
+  { icon: '🍫', title: 'Hot chocolate with you', text: 'Extra marshmallows, one blanket, and your cold hands in mine.', x: 41, y: 60, color: 'cream' },
+  { icon: '✨', title: 'Walking under the lights', text: 'Every street looks prettier with your hand in mine.', x: 56.7, y: 61.6, color: 'red' },
+  { icon: '🥂', title: "Midnight on New Year's Eve", text: 'Countdown to the new year — and my kiss goes to you.', x: 69, y: 63, color: 'gold' },
+  { icon: '🎄', title: 'Us, next Christmas', text: "I'm already looking forward to doing all of this again with you.", x: 33.3, y: 76.4, color: 'green' },
+  { icon: '❤️', title: 'You. Just you.', text: "No ribbon, no wrapping. You're everything I wished for.", x: 63.1, y: 77.2, color: 'cream' },
 ];
 
-function rectoHTML(i) {
-  const p = PAGES[i];
-  return '<div class="recto"><img src="' + p.src + '" alt="Oun Naiyin — page ' + (i + 1) +
-    '" draggable="false" /><span class="folio">' + (i + 1) + ' / ' + PAGES.length + '</span></div>';
-}
+function initTree() {
+  const wrap = document.getElementById('treeOrnaments');
+  const card = document.getElementById('wishCard');
+  if (!wrap || !card) return;
 
-function versoHTML(i) {
-  const p = PAGES[i];
-  return '<div class="verso">' +
-    '<p class="verso-ornament">❄</p>' +
-    '<h4>' + p.title + '</h4>' +
-    '<p>' + p.text + '</p>' +
-    '<p class="verso-sign">— Virak ❤️</p>' +
-    '<span class="folio">' + (i + 1) + ' / ' + PAGES.length + '</span>' +
-    '</div>';
-}
+  const countEl = document.getElementById('wishCount');
+  const iconEl = document.getElementById('wishIcon');
+  const titleEl = document.getElementById('wishTitle');
+  const textEl = document.getElementById('wishText');
+  let current = 0;
 
-/* mobile: one paper page with photo + caption together */
-function mpageHTML(i) {
-  const p = PAGES[i];
-  return '<div class="mpage">' +
-    '<div class="mpage-photo"><img src="' + p.src + '" alt="Oun Naiyin — page ' + (i + 1) +
-    '" draggable="false" /><span class="folio">' + (i + 1) + ' / ' + PAGES.length + '</span></div>' +
-    '<div class="mpage-caption"><h4>' + p.title + '</h4><p>' + p.text + '</p></div>' +
-    '</div>';
-}
+  const buttons = WISHES.map((w, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tree-orn o-' + w.color;
+    b.style.left = w.x + '%';
+    b.style.top = w.y + '%';
+    b.textContent = String(i + 1).padStart(2, '0');
+    b.setAttribute('aria-label', 'Unwrap wish ' + (i + 1) + ': ' + w.title);
+    b.addEventListener('click', () => select(i, b));
+    wrap.appendChild(b);
+    return b;
+  });
 
-function isMobileLayout() {
-  return window.matchMedia('(max-width: 760px)').matches;
-}
-
-function content(i, kind) {
-  if (isMobileLayout()) return mpageHTML(i);
-  return kind === 'verso' ? versoHTML(i) : rectoHTML(i);
-}
-
-/* preload every photo so page turns never flash a blank image */
-PAGES.forEach((p) => { const im = new Image(); im.src = p.src; });
-
-function initBook() {
-  const book = document.getElementById('book');
-  const coverBtn = document.getElementById('openBookBtn');
-  const leaf = document.getElementById('leaf');
-  const leafFront = document.getElementById('leafFront');
-  const leafBack = document.getElementById('leafBack');
-  const pageLeft = document.getElementById('pageLeft');
-  const pageRight = document.getElementById('pageRight');
-  const frame = document.getElementById('bookFrame');
-  const indicator = document.getElementById('pageIndicator');
-  if (!book || !leaf) return;
-
-  let cur = 0;
-  let isOpen = false;
-  let animating = false;
-
-  function paint(i) {
-    pageRight.innerHTML = content(i, 'recto');
-    pageLeft.innerHTML = content(i, 'verso');
-    leafFront.innerHTML = content(i, 'recto');
-    leafBack.innerHTML = content(i, 'verso');
-    indicator.textContent = (i + 1) + ' / ' + PAGES.length;
+  function show(i) {
+    const w = WISHES[i];
+    countEl.textContent = 'Wish ' + String(i + 1).padStart(2, '0');
+    iconEl.textContent = w.icon;
+    titleEl.textContent = w.title;
+    textEl.textContent = w.text;
   }
-  paint(0);
 
-  function waitTurn() {
-    return new Promise((resolve) => {
-      let done = false;
-      const fin = (e) => {
-        if (e && e.propertyName && e.propertyName !== 'transform') return;
-        if (done) return;
-        done = true;
-        leaf.removeEventListener('transitionend', fin);
-        resolve();
-      };
-      leaf.addEventListener('transitionend', fin);
-      setTimeout(() => fin(), 1000);
+  function select(i, srcEl) {
+    current = (i + WISHES.length) % WISHES.length;
+    buttons.forEach((b, j) => {
+      b.classList.toggle('active', j === current);
+      b.setAttribute('aria-pressed', String(j === current));
     });
+    show(current);
+    card.classList.remove('swap');
+    void card.offsetWidth;
+    card.classList.add('swap');
+    const el = srcEl || buttons[current];
+    if (el) burstFromEl(el, 7, { spread: 150, up: 110, size: 15 });
   }
 
-  function openBook() {
-    if (isOpen) return;
-    isOpen = true;
-    burstFromEl(book, 22, { spread: 420, up: 240, size: 22 });
-    book.classList.add('opening');
-    setTimeout(() => book.classList.add('open'), 950);
-  }
+  const prev = document.getElementById('wishPrev');
+  const next = document.getElementById('wishNext');
+  if (prev) prev.addEventListener('click', () => select(current - 1));
+  if (next) next.addEventListener('click', () => select(current + 1));
 
-  async function turn(dir) {
-    if (!isOpen || animating) return;
-    animating = true;
-    const from = cur;
-    const to = (cur + dir + PAGES.length) % PAGES.length;
-
-    try {
-      if (dir > 0) {
-        // next: current sheet flips left, destination already waiting underneath.
-        // the back of the sheet carries the destination caption so nothing pops on landing.
-        leaf.style.transition = 'none';
-        pageRight.innerHTML = content(to, 'recto');
-        leafBack.innerHTML = content(to, 'verso');
-        void leaf.offsetWidth;
-        leaf.style.transition = '';
-        leaf.classList.add('turning');
-        await waitTurn();
-
-        // land: sheet becomes the new right page, left page matches its back
-        leaf.style.transition = 'none';
-        leafFront.innerHTML = content(to, 'recto');
-        pageLeft.innerHTML = content(to, 'verso');
-        leaf.classList.remove('turning');
-        void leaf.offsetWidth;
-        leaf.style.transition = '';
-      } else {
-        // prev: sheet starts flipped (looks unchanged), swings back to the right
-        leaf.style.transition = 'none';
-        pageRight.innerHTML = content(from, 'recto');
-        pageLeft.innerHTML = content(to, 'verso');
-        leafFront.innerHTML = content(to, 'recto');
-        leafBack.innerHTML = content(from, 'verso');
-        leaf.classList.add('turning'); // jump to -180 with no animation
-        void leaf.offsetWidth;
-        leaf.style.transition = '';
-        leaf.classList.remove('turning'); // animate -180 -> 0
-        await waitTurn();
-      }
-
-      cur = to;
-      indicator.textContent = (cur + 1) + ' / ' + PAGES.length;
-      const r = frame.getBoundingClientRect();
-      spawnHearts(r.left + r.width / 2, r.top + r.height / 2, 6, { spread: 240, up: 130, size: 16 });
-    } finally {
-      animating = false;
-    }
-  }
-
-  coverBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    openBook();
-  });
-
-  document.getElementById('nextBtn').addEventListener('click', () => turn(1));
-  document.getElementById('prevBtn').addEventListener('click', () => turn(-1));
-
-  // tap the photo to go to the next page
-  frame.addEventListener('click', () => turn(1));
-
-  // keyboard arrows
-  document.addEventListener('keydown', (e) => {
-    if (!isOpen) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); turn(1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); turn(-1); }
-  });
-
-  // swipe on phones
-  let touchX = null;
-  frame.addEventListener('touchstart', (e) => {
-    touchX = e.touches[0].clientX;
-  }, { passive: true });
-  frame.addEventListener('touchend', (e) => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    touchX = null;
-    if (Math.abs(dx) > 45) turn(dx < 0 ? 1 : -1);
-  }, { passive: true });
-
-  // re-render instantly when crossing the mobile/desktop breakpoint
-  let wasMobile = isMobileLayout();
-  window.addEventListener('resize', () => {
-    const now = isMobileLayout();
-    if (now === wasMobile || animating) return;
-    wasMobile = now;
-    leaf.style.transition = 'none';
-    leaf.classList.remove('turning');
-    paint(cur);
-    void leaf.offsetWidth;
-    leaf.style.transition = '';
+  buttons.forEach((b, j) => {
+    const active = j === 0;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-pressed', String(active));
   });
 }
 
@@ -462,24 +287,47 @@ function initReasons() {
 }
 
 /* =====================================================
-   SURPRISE COUPON
+   CHRISTMAS VOUCHERS — flip to unwrap
 ===================================================== */
-function initCoupon() {
-  const gift = document.getElementById('giftBtn');
-  const hint = document.getElementById('giftHint');
-  const coupon = document.getElementById('coupon');
-  if (!gift || !coupon) return;
+function initVouchers() {
+  document.querySelectorAll('.voucher').forEach((card) => {
+    card.addEventListener('click', () => {
+      const flipped = card.classList.toggle('flipped');
+      card.setAttribute('aria-pressed', String(flipped));
+      if (flipped) burstFromEl(card, 10, { spread: 200, up: 150, size: 18 });
+    });
+  });
+}
 
-  gift.addEventListener('click', () => {
-    if (gift.classList.contains('opened')) return;
-    burstFromEl(gift, 24, { spread: 320, up: 230, size: 22 });
-    gift.classList.add('opened');
-    hint.classList.add('gone');
+/* =====================================================
+   SEALED LETTER — break the seal
+===================================================== */
+function initEnvelope() {
+  const wrap = document.querySelector('.letter-reveal');
+  const env = document.getElementById('envelope');
+  const seal = document.getElementById('openLetterBtn');
+  if (!wrap || !env || !seal) return;
+
+  let opened = false;
+  function openLetter() {
+    if (opened) return;
+    opened = true;
+    burstFromEl(seal, 24, { spread: 340, up: 240, size: 21 });
+    wrap.classList.add('opening');
+    seal.disabled = true;
     setTimeout(() => {
-      coupon.hidden = false;
-      const r = coupon.getBoundingClientRect();
-      spawnHearts(r.left + r.width / 2, r.top + r.height / 2, 12, { spread: 360, up: 160, size: 18 });
-    }, 320);
+      wrap.classList.add('opened');
+      const letter = document.getElementById('letter');
+      if (letter) {
+        try { letter.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' }); } catch (err) {}
+        burstFromEl(letter, 14, { spread: 380, up: 200, size: 18 });
+      }
+    }, 760);
+  }
+
+  seal.addEventListener('click', openLetter);
+  env.addEventListener('click', (e) => {
+    if (e.target === env || !e.target.closest('#openLetterBtn')) openLetter();
   });
 }
 
@@ -561,11 +409,11 @@ function initDotNav() {
   if (!nav) return;
   const sections = [
     ['hero', 'Home'],
-    ['memories', 'Book'],
-    ['reasons-section', 'Reasons'],
-    ['surprise-section', 'Surprise'],
+    ['tree-section', 'Wishes'],
+    ['reasons-section', 'Tags'],
+    ['vouchers-section', 'Vouchers'],
     ['letter-section', 'Letter'],
-    ['finale', 'Finale'],
+    ['finale', 'Kiss'],
   ];
   const dots = sections.map(([id, label]) => {
     const b = document.createElement('button');
@@ -749,9 +597,10 @@ initIntro();
 initReveals();
 initCounter();
 initParallax();
-initBook();
+initTree();
 initReasons();
-initCoupon();
+initVouchers();
+initEnvelope();
 initButtons();
 initLetterDate();
 initProgress();
