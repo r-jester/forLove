@@ -1,6 +1,6 @@
 /* =========================================================
    OUN NAIYIN · A CHRISTMAS SKY
-   Storybook interactions — Virak & Oun Naiyin
+   Storybook interactions — Virak & Naiyin
 ========================================================= */
 document.documentElement.classList.add('js');
 
@@ -165,7 +165,7 @@ function tickCounter() {
   if (caption.dataset.mode === mode) return;
   caption.dataset.mode = mode;
   caption.textContent = isChristmas
-    ? "it's Christmas Day 🎄 — Merry Christmas, Oun Naiyin 💙"
+    ? "it's Christmas Day 🎄 — Merry Christmas, Naiyin 💙"
     : 'until Christmas morning ❄';
 }
 
@@ -178,18 +178,18 @@ function initCounter() {
    CHAPTER ONE — TWELVE ADVENT WINDOWS
 ========================================================= */
 const WISHES = [
-  { icon: '❄️', title: 'First snow, together', text: 'I want to be the one standing next to you when the first flakes fall and your nose turns pink.' },
-  { icon: '☕', title: 'A slow December morning', text: 'No alarms, two warm cups, one blanket, and nowhere else we need to be.' },
-  { icon: '💋', title: 'One more kiss', text: "Under the mistletoe, by the tree, in the kitchen — I'm not picky. Just kiss me." },
-  { icon: '🕯️', title: 'Candlelight and your laugh', text: 'Your laugh is the best Christmas song I have ever heard. I could play it on repeat.' },
-  { icon: '🧣', title: 'Your hand inside mine', text: "Cold fingers, warm heart. I'd walk anywhere as long as you're beside me." },
-  { icon: '🎁', title: "A gift that's just a reason", text: "I already have the one thing I asked for. It's you — and it's not even wrapped." },
-  { icon: '🍫', title: 'Midnight hot chocolate', text: 'Extra marshmallows, one spoon, and your head resting on my shoulder.' },
-  { icon: '✨', title: 'Every light on the street', text: 'I want to see the whole city glow reflected in your eyes.' },
-  { icon: '🛷', title: 'A silly little adventure', text: 'A snowball fight, matching scarves, and laughing until our cheeks hurt.' },
-  { icon: '🎶', title: 'Our own Christmas song', text: "Something we'll hear years from now and instantly think of this Christmas." },
-  { icon: '🌟', title: 'A kiss at midnight', text: 'When the new year begins, I want my first second to be spent on you.' },
-  { icon: '💙', title: 'You, every Christmas', text: 'Not just this one. Every December after this, I choose you.' },
+  { icon: '❄️', title: 'First snow, together', text: 'You, me, and the first snow.' },
+  { icon: '☕', title: 'A slow December morning', text: 'Warm cups, one blanket, no rush.' },
+  { icon: '💋', title: 'One more kiss', text: 'Under the mistletoe, please.' },
+  { icon: '🕯️', title: 'Candlelight and your laugh', text: 'Your laugh is my favorite song.' },
+  { icon: '🧣', title: 'Your hand inside mine', text: "I'd walk anywhere with you." },
+  { icon: '🎁', title: "A gift that's just a reason", text: "You're the best gift already." },
+  { icon: '🍫', title: 'Midnight hot chocolate', text: 'Extra marshmallows, one spoon.' },
+  { icon: '✨', title: 'Every light on the street', text: 'The whole city glowing with you.' },
+  { icon: '🛷', title: 'A silly little adventure', text: 'Snowballs, scarves, and laughing.' },
+  { icon: '🎶', title: 'Our own Christmas song', text: 'One song that feels like us.' },
+  { icon: '🌟', title: 'A kiss at midnight', text: 'The new year starts with you.' },
+  { icon: '💙', title: 'You, every Christmas', text: 'Every December, I choose you.' },
 ];
 
 function initWindows() {
@@ -258,7 +258,7 @@ function initWindows() {
       }
     }
 
-    if (kickerEl) kickerEl.textContent = 'Window ' + pad(i + 1) + ' · ' + (wasOpen ? 'read again' : 'opened');
+    if (kickerEl) kickerEl.textContent = 'Window ' + pad(i + 1);
     if (iconEl) iconEl.textContent = wish.icon;
     if (titleEl) titleEl.textContent = wish.title;
     if (textEl) textEl.textContent = wish.text;
@@ -296,18 +296,9 @@ function initWindows() {
    CHAPTER TWO — SHOOTING STAR PROMISES
 ========================================================= */
 const PROMISES = [
-  {
-    icon: '💋', title: 'A thousand kisses',
-    text: 'Count them slowly under the mistletoe. No expiry date, no fine print — just me, every Christmas and every ordinary Tuesday too.',
-  },
-  {
-    icon: '🤗', title: 'The longest hug',
-    text: "For the cold days and the heavy ones. I'll hold you until the world feels quiet again — and I won't let go first.",
-  },
-  {
-    icon: '☕', title: 'A whole day, just us',
-    text: 'No phones, no rush. Hot chocolate, fairy lights, your hand in mine, and a whole day that belongs only to you.',
-  },
+  { icon: '💋', title: 'A thousand kisses', text: 'Under the mistletoe — and every day.' },
+  { icon: '🤗', title: 'The longest hug', text: 'Whenever you need one.' },
+  { icon: '☕', title: 'A whole day, just us', text: 'Hot chocolate, fairy lights, you.' },
 ];
 
 function initPromises() {
@@ -332,7 +323,7 @@ function initPromises() {
     });
     if (stage) stage.dataset.tone = String(index);
     const p = PROMISES[index];
-    if (kickerEl) kickerEl.textContent = 'Star ' + pad(index + 1) + ' · a promise from Virak';
+    if (kickerEl) kickerEl.textContent = 'Star ' + pad(index + 1);
     if (iconEl) iconEl.textContent = p.icon;
     if (titleEl) titleEl.textContent = p.title;
     if (textEl) textEl.textContent = p.text;
@@ -343,61 +334,6 @@ function initPromises() {
   }
 
   stars.forEach((btn, i) => btn.addEventListener('click', () => select(i)));
-}
-
-/* =========================================================
-   CHAPTER THREE — FOLDED CARD
-========================================================= */
-function initCard() {
-  const card = document.getElementById('foldCard');
-  const cover = document.getElementById('foldCover');
-  const openBtn = document.getElementById('openCardBtn');
-  const letter = document.getElementById('cardLetter');
-  const foldBtn = document.getElementById('foldCardBtn');
-  if (!card || !cover || !openBtn || !letter) return;
-
-  let opened = false;
-  let opening = false;
-
-  function openCard() {
-    if (opened || opening) return;
-    opening = true;
-    card.classList.add('opening');
-    burstFromEl(openBtn, 16, { spread: 260, up: 180, size: 20 });
-    setTimeout(() => {
-      card.classList.remove('opening');
-      card.classList.add('opened');
-      opened = true;
-      opening = false;
-      openBtn.setAttribute('aria-expanded', 'true');
-      letter.setAttribute('aria-hidden', 'false');
-      burstFromEl(letter, 12, { spread: 340, up: 200, size: 17 });
-    }, REDUCED ? 20 : 500);
-  }
-
-  function closeCard() {
-    if (!opened) return;
-    card.classList.remove('opened');
-    opened = false;
-    openBtn.setAttribute('aria-expanded', 'false');
-    letter.setAttribute('aria-hidden', 'true');
-    try { cover.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' }); } catch (err) {}
-  }
-
-  openBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    openCard();
-  });
-  cover.addEventListener('click', openCard);
-  if (foldBtn) foldBtn.addEventListener('click', closeCard);
-}
-
-function initLetterDate() {
-  const el = document.getElementById('cardDate');
-  if (!el) return;
-  el.textContent = new Date().toLocaleDateString('en-US', {
-    year: 'numeric', month: 'long', day: 'numeric',
-  });
 }
 
 /* =========================================================
@@ -453,7 +389,6 @@ function initDotNav() {
     ['hero', 'Home'],
     ['windows-section', 'Windows'],
     ['promises-section', 'Stars'],
-    ['card-section', 'Card'],
     ['finale', 'Kiss'],
   ];
   const dots = sections.map(([id, label]) => {
@@ -596,8 +531,6 @@ initReveals();
 initCounter();
 initWindows();
 initPromises();
-initCard();
 initButtons();
-initLetterDate();
 initProgress();
 initDotNav();
