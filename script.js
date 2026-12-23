@@ -7,9 +7,6 @@ document.documentElement.classList.add('js');
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE_POINTER = window.matchMedia('(pointer: fine)').matches;
 
-// The day we became "us"
-const START_DATE = new Date(2026, 6, 2); // July 2, 2026
-
 function pad(n) { return String(n).padStart(2, '0'); }
 
 /* =========================================================
@@ -164,17 +161,12 @@ function tickCounter() {
 
   const caption = document.getElementById('counterCaption');
   if (!caption) return;
-  const sinceText = START_DATE.toLocaleDateString('en-US', {
-    year: 'numeric', month: 'long', day: 'numeric',
-  });
   const mode = isChristmas ? 'christmas' : 'normal';
   if (caption.dataset.mode === mode) return;
   caption.dataset.mode = mode;
-  if (isChristmas) {
-    caption.innerHTML = "it's Christmas Day 🎄 · our first Christmas together since <strong>" + sinceText + '</strong>';
-  } else {
-    caption.innerHTML = 'until Christmas morning ❄ our first Christmas together since <strong>' + sinceText + '</strong>';
-  }
+  caption.textContent = isChristmas
+    ? "it's Christmas Day 🎄 — Merry Christmas, Oun Naiyin 💙"
+    : 'until Christmas morning ❄';
 }
 
 function initCounter() {
@@ -183,66 +175,7 @@ function initCounter() {
 }
 
 /* =========================================================
-   CHAPTER ONE — FIVE MONTHS PAPER CHAIN
-========================================================= */
-const MONTHS = [
-  {
-    month: 'July', icon: '✦', title: 'Where it started',
-    text: "July 2 — the day our story quietly began. I didn't know yet how much light you would bring into my life.",
-  },
-  {
-    month: 'August', icon: '☁️', title: 'Getting to know you',
-    text: 'A whole month of little discoveries — your voice, your laugh, and the way you make ordinary days feel special.',
-  },
-  {
-    month: 'September', icon: '🌙', title: 'Falling deeper',
-    text: 'Somewhere between the long talks and the small jokes, my heart stopped keeping count. It just chose you.',
-  },
-  {
-    month: 'October', icon: '💫', title: 'My favorite person',
-    text: 'By autumn it was obvious: every plan felt better with you in it, and every quiet moment felt like home.',
-  },
-  {
-    month: 'November', icon: '❄️', title: 'Five months of us',
-    text: "Five months down and I'd still pick you all over again. Here's to December — our very first Christmas together.",
-  },
-];
-
-function initPaperChain() {
-  const links = Array.from(document.querySelectorAll('.chain-link'));
-  const note = document.getElementById('monthNote');
-  const iconEl = document.getElementById('monthIcon');
-  const metaEl = document.getElementById('monthMeta');
-  const titleEl = document.getElementById('monthTitle');
-  const textEl = document.getElementById('monthText');
-  if (!links.length || !note) return;
-
-  let current = 0;
-
-  function select(index) {
-    if (index === current || !MONTHS[index]) return;
-    current = index;
-    links.forEach((b, i) => {
-      const on = i === current;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
-    const m = MONTHS[index];
-    if (iconEl) iconEl.textContent = m.icon;
-    if (metaEl) metaEl.textContent = 'Month ' + pad(index + 1) + ' · ' + m.month;
-    if (titleEl) titleEl.textContent = m.title;
-    if (textEl) textEl.textContent = m.text;
-    note.classList.remove('swap');
-    void note.offsetWidth;
-    note.classList.add('swap');
-    burstFromEl(links[index], 10, { spread: 190, up: 130, size: 16 });
-  }
-
-  links.forEach((btn, i) => btn.addEventListener('click', () => select(i)));
-}
-
-/* =========================================================
-   CHAPTER TWO — TWELVE ADVENT WINDOWS
+   CHAPTER ONE — TWELVE ADVENT WINDOWS
 ========================================================= */
 const WISHES = [
   { icon: '❄️', title: 'First snow, together', text: 'I want to be the one standing next to you when the first flakes fall and your nose turns pink.' },
@@ -254,7 +187,7 @@ const WISHES = [
   { icon: '🍫', title: 'Midnight hot chocolate', text: 'Extra marshmallows, one spoon, and your head resting on my shoulder.' },
   { icon: '✨', title: 'Every light on the street', text: 'I want to see the whole city glow reflected in your eyes.' },
   { icon: '🛷', title: 'A silly little adventure', text: 'A snowball fight, matching scarves, and laughing until our cheeks hurt.' },
-  { icon: '🎶', title: 'Our own Christmas song', text: "Something we'll hear years from now and instantly think of our first Christmas." },
+  { icon: '🎶', title: 'Our own Christmas song', text: "Something we'll hear years from now and instantly think of this Christmas." },
   { icon: '🌟', title: 'A kiss at midnight', text: 'When the new year begins, I want my first second to be spent on you.' },
   { icon: '💙', title: 'You, every Christmas', text: 'Not just this one. Every December after this, I choose you.' },
 ];
@@ -360,7 +293,7 @@ function initWindows() {
 }
 
 /* =========================================================
-   CHAPTER THREE — SHOOTING STAR PROMISES
+   CHAPTER TWO — SHOOTING STAR PROMISES
 ========================================================= */
 const PROMISES = [
   {
@@ -413,7 +346,7 @@ function initPromises() {
 }
 
 /* =========================================================
-   CHAPTER FOUR — FOLDED CARD
+   CHAPTER THREE — FOLDED CARD
 ========================================================= */
 function initCard() {
   const card = document.getElementById('foldCard');
@@ -518,7 +451,6 @@ function initDotNav() {
   if (!nav) return;
   const sections = [
     ['hero', 'Home'],
-    ['months-section', 'Months'],
     ['windows-section', 'Windows'],
     ['promises-section', 'Stars'],
     ['card-section', 'Card'],
@@ -662,7 +594,6 @@ initSnow();
 initIntro();
 initReveals();
 initCounter();
-initPaperChain();
 initWindows();
 initPromises();
 initCard();
