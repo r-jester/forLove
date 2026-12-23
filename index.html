@@ -3,87 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy 5 Months, Oun Naiyin ❤️</title>
-  <meta name="description" content="A little anniversary site — 5 months of Virak & Oun Naiyin." />
+  <title>Merry Christmas, Oun Naiyin 🎄❤️</title>
+  <meta name="description" content="A little Christmas surprise — made with love by Virak for Oun Naiyin." />
+  <meta name="theme-color" content="#071912" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="christmas.css" />
   <noscript><style>.intro{display:none!important}body.locked{overflow:auto!important;height:auto!important}</style></noscript>
 </head>
 <body class="locked">
 
+  <!-- falling snow -->
+  <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
   <!-- scroll progress -->
   <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-fill" id="scrollFill"></div></div>
 
-  <!-- floating hearts background -->
-  <div class="hearts-bg" aria-hidden="true">
-    <span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span>
-    <span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span>
-    <span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span>
-  </div>
-
   <!-- ================= INTRO / GIFT ================= -->
-  <div class="intro" id="intro" role="dialog" aria-label="Open your surprise">
+  <div class="intro" id="intro" role="dialog" aria-label="Open your Christmas surprise">
     <div class="intro-card">
-      <div class="intro-gift" id="introGift" aria-hidden="true">🎁</div>
-      <p class="intro-for">For Oun Naiyin</p>
-      <h2 class="intro-title">I made something just for you</h2>
-      <button class="intro-btn" id="introBtn" type="button">Open your surprise ✨</button>
-      <p class="intro-from">— from Virak 💕</p>
+      <div class="intro-wreath" aria-hidden="true">
+        <div class="intro-gift" id="introGift">🎁</div>
+      </div>
+      <p class="intro-for">For Oun Naiyin · Christmas 2026</p>
+      <h2 class="intro-title">A little Christmas surprise, just for you</h2>
+      <button class="intro-btn" id="introBtn" type="button">Open your gift 🎄</button>
+      <p class="intro-from">— from Virak ❤️</p>
     </div>
   </div>
 
   <!-- ================= HERO ================= -->
   <header class="hero" id="hero">
+    <!-- string lights -->
+    <div class="lights" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <!-- hanging ornaments -->
+    <div class="ornaments" aria-hidden="true">
+      <span class="orn orn-a"></span>
+      <span class="orn orn-b"></span>
+      <span class="orn orn-c"></span>
+      <span class="orn orn-d"></span>
+    </div>
+
     <p class="hero-from reveal" style="--d:.05s">Virak made this for</p>
     <h1 class="hero-title reveal" style="--d:.15s">Oun Naiyin</h1>
-    <p class="hero-sub reveal" style="--d:.25s">Happy <span class="accent">5 Months</span> Anniversary, my love 💕</p>
-    <p class="hero-note reveal" style="--d:.35s">Five months of laughs, hugs, late-night talks and my favorite person.</p>
+    <p class="hero-sub reveal" style="--d:.25s">Merry <span class="accent">Christmas</span>, my love 🎄</p>
+    <p class="hero-note reveal" style="--d:.35s">A little Christmas magic, made with all my heart — and five months of us.</p>
 
-    <!-- live counter -->
-    <div class="counter" id="counter" aria-label="Time together">
-      <div class="counter-box" style="--i:0"><span class="num" id="cMonths">5</span><span class="lbl">Months</span></div>
-      <div class="counter-box" style="--i:1"><span class="num" id="cDays">0</span><span class="lbl">Days</span></div>
-      <div class="counter-box" style="--i:2"><span class="num" id="cHours">0</span><span class="lbl">Hours</span></div>
-      <div class="counter-box" style="--i:3"><span class="num" id="cMins">0</span><span class="lbl">Minutes</span></div>
-      <div class="counter-box" style="--i:4"><span class="num" id="cSecs">0</span><span class="lbl">Seconds</span></div>
+    <!-- Christmas countdown -->
+    <div class="counter" id="counter" aria-label="Countdown to Christmas">
+      <div class="counter-box" style="--i:0"><span class="num" id="cDays">0</span><span class="lbl">Days</span></div>
+      <div class="counter-box" style="--i:1"><span class="num" id="cHours">0</span><span class="lbl">Hours</span></div>
+      <div class="counter-box" style="--i:2"><span class="num" id="cMins">0</span><span class="lbl">Minutes</span></div>
+      <div class="counter-box" style="--i:3"><span class="num" id="cSecs">0</span><span class="lbl">Seconds</span></div>
     </div>
-    <p class="counter-caption reveal" style="--d:.75s">together since <strong id="sinceDate">July 2, 2026</strong> — and counting 💗</p>
+    <p class="counter-caption reveal" id="counterCaption" style="--d:.75s">until Christmas morning 🎄 · our first Christmas together since <strong id="sinceDate">July 2, 2026</strong></p>
 
     <div class="heart-zone reveal" style="--d:.85s">
-      <button class="heart-btn" id="heartBtn" type="button" aria-label="Tap for hearts">💖</button>
+      <button class="heart-btn" id="heartBtn" type="button" aria-label="Tap for Christmas magic">💝</button>
       <p class="heart-hint">tap me</p>
     </div>
 
-    <a class="scroll-hint reveal" style="--d:.95s" href="#memories">Open our book ↓</a>
+    <a class="scroll-hint reveal" style="--d:.95s" href="#memories">Open our Christmas book ↓</a>
   </header>
 
   <!-- ================= TICKER ================= -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
-      <span>I love you ✦ You're my favorite person ✦ Five months of us ✦ My happy place ✦ Forever to go ✦ You + Me ✦</span>
-      <span>I love you ✦ You're my favorite person ✦ Five months of us ✦ My happy place ✦ Forever to go ✦ You + Me ✦</span>
+      <span>Merry Christmas ✦ You're my favorite gift ✦ Five months of us ✦ My happy place ✦ Forever to go ✦ You + Me ✦</span>
+      <span>Merry Christmas ✦ You're my favorite gift ✦ Five months of us ✦ My happy place ✦ Forever to go ✦ You + Me ✦</span>
     </div>
   </div>
 
   <!-- ================= PHOTO BOOK ================= -->
   <section class="section" id="memories">
-    <h2 class="section-title reveal">Our Little Book 📖</h2>
-    <p class="section-sub reveal" style="--d:.1s">Turn the pages — every page is one of my favorite pictures of you.</p>
+    <h2 class="section-title reveal">Our Christmas Book 📖</h2>
+    <p class="section-sub reveal" style="--d:.1s">Turn the pages — every photo is one of my favorite pictures of you.</p>
 
     <div class="book-wrap reveal" style="--d:.15s">
       <div class="book" id="book">
 
         <!-- closed cover -->
         <div class="book-cover" id="bookCover">
+          <div class="cover-emblem" aria-hidden="true">✦ ❄ ✦</div>
           <div class="cover-inner">
-            <p class="cover-small">Our memories · 2026</p>
+            <p class="cover-small">Our memories · Christmas 2026</p>
             <h3 class="cover-title">Oun Naiyin &amp; Virak</h3>
-            <p class="cover-sub">Five months of us — a little photo book</p>
+            <p class="cover-sub">A little Christmas photo book — thirteen pages of us</p>
             <button class="cover-btn" id="openBookBtn" type="button">Open the book 📖</button>
           </div>
+          <div class="cover-corner cover-corner-tl" aria-hidden="true"></div>
+          <div class="cover-corner cover-corner-br" aria-hidden="true"></div>
         </div>
 
         <!-- pages -->
@@ -111,44 +127,44 @@
 
   <!-- ================= REASONS (flip cards) ================= -->
   <section class="section" id="reasons-section">
-    <h2 class="section-title reveal">6 Reasons I Love You 💗</h2>
-    <p class="section-sub reveal" style="--d:.1s">Tap a card to flip it.</p>
+    <h2 class="section-title reveal">6 Reasons You're My Best Gift 🎁</h2>
+    <p class="section-sub reveal" style="--d:.1s">Tap a card to unwrap it.</p>
 
     <div class="reasons">
       <button class="reason reveal" style="--d:.05s" type="button" aria-pressed="false">
         <span class="reason-inner">
-          <span class="reason-face reason-front"><span class="reason-num">01</span><span class="reason-h">Your smile</span><span class="reason-tap">tap to flip</span></span>
+          <span class="reason-face reason-front"><span class="reason-num">01</span><span class="reason-h">Your smile</span><span class="reason-tap">tap to unwrap</span></span>
           <span class="reason-face reason-back">It lights up my whole day — even from a photo.</span>
         </span>
       </button>
       <button class="reason reveal" style="--d:.12s" type="button" aria-pressed="false">
         <span class="reason-inner">
-          <span class="reason-face reason-front"><span class="reason-num">02</span><span class="reason-h">Your hugs</span><span class="reason-tap">tap to flip</span></span>
-          <span class="reason-face reason-back">My favorite place in the whole world — you know this already.</span>
+          <span class="reason-face reason-front"><span class="reason-num">02</span><span class="reason-h">Your hugs</span><span class="reason-tap">tap to unwrap</span></span>
+          <span class="reason-face reason-back">My favorite place in the whole world — especially when it's cold outside.</span>
         </span>
       </button>
       <button class="reason reveal" style="--d:.19s" type="button" aria-pressed="false">
         <span class="reason-inner">
-          <span class="reason-face reason-front"><span class="reason-num">03</span><span class="reason-h">Your laugh</span><span class="reason-tap">tap to flip</span></span>
-          <span class="reason-face reason-back">The sound I want to hear every single day.</span>
+          <span class="reason-face reason-front"><span class="reason-num">03</span><span class="reason-h">Your laugh</span><span class="reason-tap">tap to unwrap</span></span>
+          <span class="reason-face reason-back">The sound I want to hear every single day — my favorite Christmas carol.</span>
         </span>
       </button>
       <button class="reason reveal" style="--d:.26s" type="button" aria-pressed="false">
         <span class="reason-inner">
-          <span class="reason-face reason-front"><span class="reason-num">04</span><span class="reason-h">Your eyes</span><span class="reason-tap">tap to flip</span></span>
-          <span class="reason-face reason-back">Soft, serious, and the prettiest thing I've ever seen.</span>
+          <span class="reason-face reason-front"><span class="reason-num">04</span><span class="reason-h">Your eyes</span><span class="reason-tap">tap to unwrap</span></span>
+          <span class="reason-face reason-back">Soft, serious, and the prettiest thing I've ever seen — brighter than any tree.</span>
         </span>
       </button>
       <button class="reason reveal" style="--d:.33s" type="button" aria-pressed="false">
         <span class="reason-inner">
-          <span class="reason-face reason-front"><span class="reason-num">05</span><span class="reason-h">Your patience</span><span class="reason-tap">tap to flip</span></span>
+          <span class="reason-face reason-front"><span class="reason-num">05</span><span class="reason-h">Your patience</span><span class="reason-tap">tap to unwrap</span></span>
           <span class="reason-face reason-back">Loving you feels as easy as breathing.</span>
         </span>
       </button>
       <button class="reason reveal" style="--d:.4s" type="button" aria-pressed="false">
         <span class="reason-inner">
-          <span class="reason-face reason-front"><span class="reason-num">06</span><span class="reason-h">Just you</span><span class="reason-tap">tap to flip</span></span>
-          <span class="reason-face reason-back">No reason needed. Everything about you is enough.</span>
+          <span class="reason-face reason-front"><span class="reason-num">06</span><span class="reason-h">Just you</span><span class="reason-tap">tap to unwrap</span></span>
+          <span class="reason-face reason-back">No reason needed. Everything about you is enough — you're my favorite gift.</span>
         </span>
       </button>
     </div>
@@ -156,47 +172,50 @@
 
   <!-- ================= SURPRISE COUPON ================= -->
   <section class="section" id="surprise-section">
-    <h2 class="section-title reveal">One More Thing… 🎁</h2>
-    <p class="section-sub reveal" style="--d:.1s">I hid a little surprise in here for you.</p>
+    <h2 class="section-title reveal">One More Gift… 🎁</h2>
+    <p class="section-sub reveal" style="--d:.1s">I hid a little Christmas surprise in here for you.</p>
 
     <div class="surprise reveal" style="--d:.15s">
-      <button class="gift-btn" id="giftBtn" type="button" aria-label="Open your coupon">🎁</button>
+      <button class="gift-btn" id="giftBtn" type="button" aria-label="Open your Christmas coupon">🎁</button>
       <p class="gift-hint" id="giftHint">tap the gift</p>
       <div class="coupon" id="coupon" hidden>
-        <p class="coupon-label">Love Coupon</p>
+        <p class="coupon-label">Christmas Coupon</p>
         <p class="coupon-text">Good for <strong>1 kiss + 1 warm hug</strong></p>
-        <p class="coupon-small">Redeemable anytime · no expiry · no take-backs 💕</p>
-        <p class="coupon-from">— Virak, with love</p>
+        <p class="coupon-small">Redeemable anytime · under the mistletoe · no expiry · no take-backs 💕</p>
+        <p class="coupon-from">— Virak, with love 🎄</p>
       </div>
     </div>
   </section>
 
   <!-- ================= LETTER ================= -->
   <section class="section" id="letter-section">
-    <h2 class="section-title reveal">A Letter For You ✉️</h2>
+    <h2 class="section-title reveal">A Christmas Letter For You ✉️</h2>
     <p class="section-sub reveal" style="--d:.1s">From my heart to yours.</p>
 
     <article class="letter reveal" style="--d:.15s">
       <p class="sender">Virak</p>
-      <p class="date" id="letterDate">December 1, 2026</p>
+      <p class="date" id="letterDate">December 25, 2026</p>
       <p class="recipient">For Oun Naiyin</p>
-      <p class="subject">Happy 5 months of us 💕</p>
+      <p class="subject">Merry Christmas, my love 🎄💕</p>
 
       <p>Dear my love,</p>
 
-      <p>Five months ago we started this beautiful little story, and every single
-         day since then has been my favorite chapter. Thank you for being mine.</p>
+      <p>This is our first Christmas together, and I wanted to give you something
+         that stays. Five months ago we started this beautiful little story, and
+         every single day since then has been my favorite chapter. Thank you for
+         being mine.</p>
 
       <p>All I want from you is one kiss and one warm hug — nothing more,
-         nothing less.</p>
+         nothing less. Maybe under the Christmas lights, with the tree glowing
+         and the world quiet around us.</p>
 
       <p>Because being close to you, even for a moment, makes everything feel
          right. Your hug is my favorite place in the whole world, and your kiss
          makes my whole day better.</p>
 
-      <p>Here's to five months of us — and to every month still waiting for us
-         ahead. I'm the luckiest person just to have you, and I can't wait to
-         hold you.</p>
+      <p>So this Christmas, I'm not wishing for anything under the tree. I already
+         have my favorite gift — you. Here's to our first Christmas, to five months
+         of us, and to every December still waiting for us ahead.</p>
 
       <p class="signoff">With all my love,</p>
       <p class="signature">Virak</p>
@@ -206,16 +225,16 @@
   <!-- ================= FINALE ================= -->
   <section class="section finale" id="finale">
     <p class="finale-small reveal">and always remember…</p>
-    <h2 class="finale-title reveal" style="--d:.1s">Happy 5 Months,<br />Oun Naiyin</h2>
+    <h2 class="finale-title reveal" style="--d:.1s">Merry Christmas,<br />Oun Naiyin</h2>
     <div class="reveal" style="--d:.2s">
-      <button class="kiss-btn" id="kissBtn" type="button">Send you a kiss 😘</button>
+      <button class="kiss-btn" id="kissBtn" type="button">Send you a Christmas kiss 😘</button>
     </div>
   </section>
 
   <!-- ================= FOOTER ================= -->
   <footer class="footer">
-    <p>Made with ❤️ by Virak for Oun Naiyin</p>
-    <p class="footer-small">5 months down, forever to go 💗</p>
+    <p>Made with ❤️ &amp; a little Christmas magic by Virak for Oun Naiyin</p>
+    <p class="footer-small">Merry Christmas — 5 months down, forever to go 💗</p>
   </footer>
 
   <!-- side dot navigation -->

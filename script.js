@@ -1,5 +1,5 @@
 /* =====================================================
-   Happy 5 Months — Virak & Oun Naiyin
+   Christmas Edition — Virak & Oun Naiyin
    ===================================================== */
 document.documentElement.classList.add('js');
 
@@ -10,9 +10,10 @@ const FINE_POINTER = window.matchMedia('(pointer: fine)').matches;
 const START_DATE = new Date(2026, 6, 2); // July 2, 2026 (month is 0-based: 6 = July) — 5-month anniversary on Dec 2, 2026
 
 /* =====================================================
-   HEART PARTICLES (bursts + cursor trail)
+   FESTIVE PARTICLES (bursts + cursor trail)
 ===================================================== */
-const HEART_EMOJI = ['❤️', '💕', '💗', '💖', '💘', '🩷'];
+const HEART_EMOJI = ['❤️', '✨', '💛', '❄️', '⭐', '💖'];
+const TRAIL_EMOJI = ['❄️', '✨', '⭐', '💫', '❤️'];
 
 function spawnHearts(x, y, count = 8, opts = {}) {
   if (REDUCED) return;
@@ -63,7 +64,7 @@ function initTrail() {
     last = now;
     const t = document.createElement('span');
     t.className = 'trail';
-    t.textContent = HEART_EMOJI[(Math.random() * HEART_EMOJI.length) | 0];
+    t.textContent = TRAIL_EMOJI[(Math.random() * TRAIL_EMOJI.length) | 0];
     t.style.left = e.clientX + 'px';
     t.style.top = e.clientY + 'px';
     t.style.fontSize = 12 + Math.random() * 8 + 'px';
@@ -123,25 +124,44 @@ function initReveals() {
 }
 
 /* =====================================================
-   LIVE COUNTER
+   CHRISTMAS COUNTDOWN
 ===================================================== */
 function pad(n) { return String(n).padStart(2, '0'); }
 
+function christmasTarget(now) {
+  const year = now.getFullYear();
+  const endOfDay = new Date(year, 11, 26, 0, 0, 0, 0);
+  if (now >= endOfDay) return new Date(year + 1, 11, 25, 0, 0, 0, 0);
+  return new Date(year, 11, 25, 0, 0, 0, 0);
+}
+
 function tickCounter() {
   const now = new Date();
+  const target = christmasTarget(now);
+  const isChristmas = now.getFullYear() === target.getFullYear()
+    && now.getMonth() === 11 && now.getDate() === 25;
+  const msLeft = isChristmas ? 0 : Math.max(0, target - now);
 
-  let months = (now.getFullYear() - START_DATE.getFullYear()) * 12
-    + (now.getMonth() - START_DATE.getMonth());
-  if (now.getDate() < START_DATE.getDate()) months -= 1;
-
-  const monthAnchor = new Date(START_DATE.getFullYear(), START_DATE.getMonth() + months, START_DATE.getDate());
-  const msLeft = now - monthAnchor;
-
-  document.getElementById('cMonths').textContent = months;
   document.getElementById('cDays').textContent = Math.floor(msLeft / 86400000);
   document.getElementById('cHours').textContent = pad(Math.floor(msLeft / 3600000) % 24);
   document.getElementById('cMins').textContent = pad(Math.floor(msLeft / 60000) % 60);
   document.getElementById('cSecs').textContent = pad(Math.floor(msLeft / 1000) % 60);
+
+  const caption = document.getElementById('counterCaption');
+  if (caption) {
+    const since = document.getElementById('sinceDate');
+    if (isChristmas && !caption.dataset.christmas) {
+      caption.dataset.christmas = '1';
+      caption.innerHTML = 'It\'s Christmas Day 🎄 · our first Christmas together since <strong id="sinceDate">'
+        + START_DATE.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+        + '</strong>';
+    } else if (!isChristmas && caption.dataset.christmas) {
+      delete caption.dataset.christmas;
+      caption.innerHTML = 'until Christmas morning 🎄 · our first Christmas together since <strong id="sinceDate">'
+        + START_DATE.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+        + '</strong>';
+    }
+  }
 }
 
 function initCounter() {
@@ -258,10 +278,10 @@ function rectoHTML(i) {
 function versoHTML(i) {
   const p = PAGES[i];
   return '<div class="verso">' +
-    '<p class="verso-ornament">❦</p>' +
+    '<p class="verso-ornament">❄</p>' +
     '<h4>' + p.title + '</h4>' +
     '<p>' + p.text + '</p>' +
-    '<p class="verso-sign">— Virak 💕</p>' +
+    '<p class="verso-sign">— Virak ❤️</p>' +
     '<span class="folio">' + (i + 1) + ' / ' + PAGES.length + '</span>' +
     '</div>';
 }
@@ -624,8 +644,107 @@ function initLetterDate() {
 }
 
 /* =====================================================
+   FALLING SNOW (canvas)
+===================================================== */
+function initSnow() {
+  const canvas = document.getElementById('snow');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let w = 0, h = 0, flakes = [], raf = null, last = 0;
+
+  function makeFlake(initial) {
+    const glyph = Math.random() > 0.76;
+    return {
+      x: Math.random() * w,
+      y: initial ? Math.random() * h : -14,
+      r: glyph ? 1.2 + Math.random() * 1.6 : 0.9 + Math.random() * 2.2,
+      vy: 0.28 + Math.random() * 0.8,
+      drift: (Math.random() - 0.5) * 0.25,
+      phase: Math.random() * Math.PI * 2,
+      sway: 0.35 + Math.random() * 0.6,
+      alpha: glyph ? 0.35 + Math.random() * 0.4 : 0.3 + Math.random() * 0.55,
+      glyph,
+      rot: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.9,
+    };
+  }
+
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.round(w * DPR);
+    canvas.height = Math.round(h * DPR);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const count = Math.round(Math.min(90, Math.max(30, (w * h) / 19000)));
+    flakes = Array.from({ length: count }, () => makeFlake(true));
+    if (REDUCED) drawAll(0);
+  }
+
+  function drawFlake(f, t) {
+    const x = f.x + Math.sin(t * 0.0012 * f.sway + f.phase) * 16;
+    ctx.save();
+    ctx.globalAlpha = f.alpha;
+    ctx.fillStyle = '#f2f8ff';
+    if (f.glyph) {
+      ctx.translate(x, f.y);
+      ctx.rotate(f.rot + t * 0.0004 * f.spin);
+      ctx.font = (f.r * 8 + 5).toFixed(1) + 'px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('❄', 0, 0);
+    } else {
+      ctx.beginPath();
+      ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+      ctx.shadowColor = 'rgba(200, 228, 255, 0.85)';
+      ctx.shadowBlur = 6;
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawAll(t) {
+    ctx.clearRect(0, 0, w, h);
+    for (const f of flakes) drawFlake(f, t);
+  }
+
+  function frame(t) {
+    const dt = Math.min(50, t - last || 16);
+    last = t;
+    ctx.clearRect(0, 0, w, h);
+    for (const f of flakes) {
+      f.y += f.vy * dt * 0.06;
+      f.x += f.drift * dt * 0.06;
+      f.rot += f.spin * dt * 0.0004;
+      if (f.y > h + 16) {
+        f.y = -14;
+        f.x = Math.random() * w;
+      }
+      if (f.x < -20) f.x = w + 10;
+      if (f.x > w + 20) f.x = -10;
+      drawFlake(f, t);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(raf);
+    resize();
+    if (!REDUCED) { last = 0; raf = requestAnimationFrame(frame); }
+  }, { passive: true });
+
+  if (!REDUCED) raf = requestAnimationFrame(frame);
+}
+
+/* =====================================================
    INIT
 ===================================================== */
+initSnow();
 initIntro();
 initReveals();
 initCounter();
