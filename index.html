@@ -2,263 +2,249 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Christmas Sky for Naiyin ❄️</title>
-  <meta name="description" content="A little Christmas gift from Virak for Naiyin." />
-  <meta name="theme-color" content="#0f8fd0" />
-  <meta property="og:title" content="A Christmas Sky for Naiyin ❄️" />
-  <meta property="og:description" content="A little Christmas surprise, made just for you." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A Winter Night for Naiyin 🌙</title>
+  <meta name="description" content="A little Christmas story from Virak, made just for Naiyin." />
+  <meta name="theme-color" content="#0a1430" />
+  <meta property="og:title" content="A Winter Night for Naiyin 🌙" />
+  <meta property="og:description" content="A little Christmas story, made just for you." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❄️</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>" />
   <link rel="stylesheet" href="christmas.css" />
-  <noscript><style>.music-btn,.tree-star,.intro,.snow,.scroll-progress,.dot-nav{display:none!important}body.locked{overflow:auto!important;height:auto!important}.reveal{opacity:1!important;translate:none!important}</style></noscript>
+  <noscript><style>.opening,.music-btn,.chapter-rail,.snow{display:none!important}body.locked{overflow:auto!important;height:auto!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="locked">
 
-  <!-- falling snow -->
   <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+  <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
 
-  <!-- reading progress -->
-  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-fill" id="scrollFill"></div></div>
-
-  <!-- ================= INTRO ================= -->
-  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Open your Christmas surprise">
-    <div class="intro-inner">
-      <div class="snow-globe intro-globe" id="introGlobe" aria-hidden="true">
-        <div class="globe-orb">
-          <div class="globe-snow"></div>
-          <span class="globe-star">✦</span>
-          <span class="globe-hill gh-back"></span>
-          <span class="globe-hill gh-front"></span>
-          <span class="globe-house"><i class="gh-roof"></i><i class="gh-body"><b></b><b></b></i></span>
-          <span class="globe-pine gp-1"></span>
-          <span class="globe-pine gp-2"></span>
-          <span class="globe-shine"></span>
+  <!-- ================= OPENING — SEALED ENVELOPE ================= -->
+  <div class="opening" id="opening" role="dialog" aria-modal="true" aria-label="Open your Christmas letter">
+    <div class="opening-stars" aria-hidden="true"></div>
+    <div class="opening-inner">
+      <p class="opening-kicker">Christmas 2026</p>
+      <div class="envelope" id="envelope">
+        <div class="env-back" aria-hidden="true"></div>
+        <div class="env-letter" aria-hidden="true">
+          <span class="env-letter-hand">Merry Christmas</span>
+          <span class="env-letter-name">Naiyin</span>
         </div>
-        <div class="globe-base"></div>
+        <div class="env-front" aria-hidden="true"><span class="env-to">for Naiyin</span></div>
+        <div class="env-flap" aria-hidden="true"></div>
+        <button class="env-seal" id="sealBtn" type="button" aria-label="Break the seal and open">
+          <span aria-hidden="true">N</span>
+        </button>
       </div>
-      <p class="intro-kicker">Christmas 2026 · from Virak</p>
-      <h2 class="intro-title">A little Christmas surprise for Naiyin</h2>
-      <button class="intro-btn" id="introBtn" type="button">Shake the snow globe <span aria-hidden="true">❄</span></button>
-      <p class="intro-from">— Virak 💙</p>
+      <p class="opening-hint">Tap the seal to open <span aria-hidden="true">✦</span></p>
+      <p class="opening-sound">Turn your sound on 🔊</p>
     </div>
   </div>
 
-  <!-- ================= HERO ================= -->
+  <!-- ================= HERO — WINTER NIGHT VILLAGE ================= -->
   <header class="hero" id="hero">
-    <div class="topbar" aria-hidden="true">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-stars" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
+
+    <nav class="topbar" aria-label="Site">
       <span class="brand">V <i>♥</i> N</span>
-      <span class="topbar-note">a Christmas gift</span>
-    </div>
+      <span class="topbar-note">a winter story</span>
+    </nav>
 
     <div class="hero-copy">
-      <p class="eyebrow reveal" style="--d:.05s"><span aria-hidden="true">✦</span> Christmas 2026 · from Virak</p>
-      <h1 class="hero-name reveal" style="--d:.12s"><em>Naiyin</em></h1>
-      <p class="hero-lead reveal" style="--d:.2s">A little Christmas gift, made just for you.</p>
+      <p class="kicker reveal">Christmas 2026 · from Virak</p>
+      <h1 class="hero-title reveal" style="--d:.1s">Merry Christmas,<br /><em>Naiyin</em></h1>
+      <p class="hero-lead reveal" style="--d:.2s">A little winter story, made just for you.</p>
 
-      <div class="sky-clock reveal" id="counter" style="--d:.28s" aria-label="Countdown to Christmas">
-        <div class="clock-unit"><span class="clock-num" id="cDays">0</span><span class="clock-lbl">days</span></div>
-        <span class="clock-sep" aria-hidden="true">:</span>
-        <div class="clock-unit"><span class="clock-num" id="cHours">0</span><span class="clock-lbl">hours</span></div>
-        <span class="clock-sep" aria-hidden="true">:</span>
-        <div class="clock-unit"><span class="clock-num" id="cMins">0</span><span class="clock-lbl">mins</span></div>
-        <span class="clock-sep" aria-hidden="true">:</span>
-        <div class="clock-unit"><span class="clock-num" id="cSecs">0</span><span class="clock-lbl">secs</span></div>
+      <div class="countdown reveal" id="countdown" style="--d:.28s" aria-label="Countdown to Christmas">
+        <div><b id="cDays">0</b><span>days</span></div>
+        <div><b id="cHours">00</b><span>hrs</span></div>
+        <div><b id="cMins">00</b><span>min</span></div>
+        <div><b id="cSecs">00</b><span>sec</span></div>
       </div>
-      <p class="clock-caption reveal" id="counterCaption" style="--d:.34s">until Christmas morning ❄</p>
+      <p class="today-pill reveal" id="todayPill" style="--d:.28s" hidden>🎄 It's Christmas Day</p>
 
-      <div class="hero-actions reveal" style="--d:.42s">
-        <button class="magic-btn" id="heartBtn" type="button">Send a little magic <span aria-hidden="true">✨</span></button>
-        <a class="hero-link" href="#windows-section">Explore <span aria-hidden="true">↓</span></a>
-      </div>
+      <a class="begin-btn reveal" href="#frost" style="--d:.36s">Begin the story <span aria-hidden="true">↓</span></a>
     </div>
 
-    <div class="hero-visual reveal" style="--d:.25s" aria-hidden="true">
-      <div class="snow-globe hero-globe">
-        <div class="globe-orb">
-          <div class="globe-snow"></div>
-          <span class="globe-star">✦</span>
-          <span class="globe-hill gh-back"></span>
-          <span class="globe-hill gh-front"></span>
-          <span class="globe-house"><i class="gh-roof"></i><i class="gh-body"><b></b><b></b></i></span>
-          <span class="globe-pine gp-1"></span>
-          <span class="globe-pine gp-2"></span>
-          <span class="globe-shine"></span>
-        </div>
-        <div class="globe-base"></div>
-      </div>
-      <span class="float-chip chip-a">made just for you</span>
-      <span class="float-chip chip-b">Christmas 2026 ❄</span>
-    </div>
+    <svg class="village" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <path class="hill-far" d="M0 150 Q240 90 520 140 T1040 120 T1440 135 V260 H0 Z" />
+      <g class="houses">
+        <path d="M130 170 l40 -38 l40 38 v50 h-80 z" /><path d="M250 180 l30 -28 l30 28 v40 h-60 z" />
+        <path d="M560 160 l46 -42 l46 42 v60 h-92 z" /><path d="M690 176 l32 -30 l32 30 v44 h-64 z" />
+        <path d="M980 166 l42 -40 l42 40 v54 h-84 z" /><path d="M1110 180 l30 -28 l30 28 v40 h-60 z" />
+        <path d="M1260 170 l38 -36 l38 36 v50 h-76 z" />
+        <rect x="602" y="96" width="10" height="26" />
+      </g>
+      <g class="windows">
+        <rect x="148" y="182" width="12" height="12" /><rect x="180" y="182" width="12" height="12" />
+        <rect x="273" y="190" width="14" height="12" />
+        <rect x="580" y="174" width="14" height="14" /><rect x="618" y="174" width="14" height="14" /><rect x="599" y="198" width="14" height="22" />
+        <rect x="714" y="188" width="16" height="12" />
+        <rect x="998" y="180" width="14" height="14" /><rect x="1032" y="180" width="14" height="14" />
+        <rect x="1133" y="190" width="14" height="12" />
+        <rect x="1278" y="182" width="12" height="12" /><rect x="1306" y="182" width="12" height="12" />
+      </g>
+      <g class="pines">
+        <path d="M60 220 l22 -60 l22 60 z" /><path d="M380 220 l26 -74 l26 74 z" /><path d="M430 220 l18 -50 l18 50 z" />
+        <path d="M820 220 l24 -66 l24 66 z" /><path d="M870 220 l18 -48 l18 48 z" /><path d="M1200 220 l20 -56 l20 56 z" />
+        <path d="M1380 220 l24 -68 l24 68 z" />
+      </g>
+      <path class="ground" d="M0 214 Q360 196 720 212 T1440 206 V260 H0 Z" />
+    </svg>
   </header>
 
   <main>
 
-    <!-- ================= TWELVE WINDOWS — ADVENT CALENDAR ================= -->
-    <section class="section windows-section" id="windows-section">
-      <div class="section-head">
-        <h2 class="section-title reveal">Twelve little <em>windows</em></h2>
-        <p class="section-sub reveal" style="--d:.08s">Tap to open a tiny wish.</p>
-      </div>
+    <!-- ================= I — WIPE THE FROST ================= -->
+    <section class="chapter" id="frost">
+      <header class="chapter-head">
+        <p class="chapter-num reveal">Chapter I</p>
+        <h2 class="chapter-title reveal" style="--d:.06s">Wipe the <em>frosty window</em></h2>
+        <p class="chapter-sub reveal" style="--d:.12s">Rub the glass with your finger.</p>
+      </header>
 
-      <div class="advent-board reveal" style="--d:.15s">
-        <div class="advent-top">
-          <div class="advent-calendar-mark" aria-hidden="true"><span>DEC</span><strong>25</strong></div>
-          <div class="advent-progress-wrap">
-            <p class="advent-status"><span id="windowCount">0</span> / 12 opened</p>
-            <div class="advent-progress" aria-hidden="true"><span id="windowFill"></span></div>
+      <div class="window-frame reveal" style="--d:.16s">
+        <div class="window-glass" id="frostGlass">
+          <div class="window-scene">
+            <span class="ws-candle" aria-hidden="true"><i></i></span>
+            <p class="ws-text">You make every winter <em>warm</em>.</p>
+            <p class="ws-sign">— Virak</p>
           </div>
+          <canvas class="frost-canvas" id="frostCanvas" aria-hidden="true"></canvas>
+          <span class="window-cross" aria-hidden="true"></span>
         </div>
-        <div class="advent-grid" id="adventGrid" role="group" aria-label="Twelve Christmas windows"></div>
-        <p class="advent-complete" id="adventComplete" hidden>All twelve open — Merry Christmas! 💙</p>
+        <div class="window-sill" aria-hidden="true"></div>
+      </div>
+      <div class="chapter-actions">
+        <p class="frost-meter" aria-live="polite"><span id="frostPct">0</span>% clear</p>
+        <button class="ghost-btn" id="frostMelt" type="button">Melt it for me ✦</button>
       </div>
     </section>
 
-    <!-- ================= OUR TREE — HANG THE ORNAMENTS ================= -->
-    <section class="section tree-section" id="tree-section">
-      <div class="section-head">
-        <h2 class="section-title reveal">Decorate <em>our tree</em></h2>
-        <p class="section-sub reveal" style="--d:.08s">Tap each glowing spot to hang a bauble.</p>
-      </div>
+    <!-- ================= II — CATCH THE SNOWFLAKES ================= -->
+    <section class="chapter" id="catch">
+      <header class="chapter-head">
+        <p class="chapter-num reveal">Chapter II</p>
+        <h2 class="chapter-title reveal" style="--d:.06s">Catch <em>8 snowflakes</em></h2>
+        <p class="chapter-sub reveal" style="--d:.12s">Each one is a reason I love you.</p>
+      </header>
 
-      <div class="tree-board reveal" style="--d:.15s">
-        <div class="tree-wrap" id="treeWrap">
-          <button class="tree-star" id="treeStar" type="button" disabled aria-label="Tree star: hang every bauble first">
-            <span aria-hidden="true">★</span>
-          </button>
-          <svg class="tree-svg" viewBox="0 0 300 360" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="tgA" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#34d399" /><stop offset="1" stop-color="#0d9488" />
-              </linearGradient>
-              <linearGradient id="tgB" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#2dd4bf" /><stop offset="1" stop-color="#0f766e" />
-              </linearGradient>
-            </defs>
-            <rect x="133" y="318" width="34" height="36" rx="5" fill="#9a6b47" />
-            <path d="M150 210 L268 330 Q150 348 32 330 Z" fill="url(#tgB)" />
-            <path d="M150 118 L242 240 Q150 258 58 240 Z" fill="url(#tgA)" />
-            <path d="M150 30 L212 146 Q150 162 88 146 Z" fill="url(#tgB)" />
-            <path class="tree-garland" d="M98 140 Q150 172 206 132 M72 230 Q150 270 232 222 M48 318 Q150 362 256 306" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" />
-          </svg>
-          <div class="tree-lights" aria-hidden="true">
-            <i style="--x:40%;--y:30%"></i><i style="--x:61%;--y:35%"></i><i style="--x:30%;--y:58%"></i>
-            <i style="--x:52%;--y:55%"></i><i style="--x:73%;--y:60%"></i><i style="--x:20%;--y:85%"></i>
-            <i style="--x:44%;--y:82%"></i><i style="--x:66%;--y:86%"></i><i style="--x:84%;--y:82%"></i>
-          </div>
-          <div class="tree-spots" id="treeSpots" role="group" aria-label="Bauble spots on the tree"></div>
+      <div class="catch-card reveal" style="--d:.16s">
+        <div class="catch-top">
+          <span class="catch-count"><b id="catchCount">0</b> / 8</span>
+          <div class="catch-bar" aria-hidden="true"><i id="catchFill"></i></div>
         </div>
-
-        <div class="tree-side">
-          <p class="tree-count"><span id="baubleCount">0</span> / 8 baubles</p>
-          <p class="tree-reason" id="treeReason" aria-live="polite">I love you because…</p>
-          <p class="tree-done" id="treeDone" hidden>You light up my whole year. 💙</p>
+        <div class="catch-field" id="catchField" role="group" aria-label="Falling snowflakes: tap to catch">
+          <button class="catch-start" id="catchStart" type="button">Start catching ❄</button>
         </div>
+        <ul class="reason-list" id="reasonList" aria-live="polite"></ul>
+        <p class="catch-done" id="catchDone" hidden>You caught them all. You caught me too. 💛</p>
       </div>
     </section>
 
-    <!-- ================= THREE WISHES — SHOOTING STARS ================= -->
-    <section class="section promises-section" id="promises-section">
-      <div class="section-head">
-        <h2 class="section-title reveal">Three wishes on <em>shooting stars</em></h2>
-        <p class="section-sub reveal" style="--d:.08s">Tap a star.</p>
+    <!-- ================= III — LIGHT THE STRING ================= -->
+    <section class="chapter" id="lights">
+      <header class="chapter-head">
+        <p class="chapter-num reveal">Chapter III</p>
+        <h2 class="chapter-title reveal" style="--d:.06s">Turn on the <em>fairy lights</em></h2>
+        <p class="chapter-sub reveal" style="--d:.12s">Tap every bulb.</p>
+      </header>
+
+      <div class="lights-card reveal" style="--d:.16s">
+        <svg class="lights-wire" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 20 Q250 130 500 60 T1000 30" />
+        </svg>
+        <div class="bulbs" id="bulbs" role="group" aria-label="Fairy light bulbs"></div>
+        <p class="lights-msg" id="lightsMsg" aria-live="polite">Seven little lights…</p>
       </div>
+    </section>
 
-      <div class="sky-stage reveal" id="skyStage" style="--d:.15s" data-tone="0">
-        <span class="stage-moon" aria-hidden="true"></span>
-        <div class="stage-stars" aria-hidden="true"></div>
-        <div class="stage-hills" aria-hidden="true"><i></i><i></i></div>
+    <!-- ================= IV — CHRISTMAS COUPONS ================= -->
+    <section class="chapter" id="coupons">
+      <header class="chapter-head">
+        <p class="chapter-num reveal">Chapter IV</p>
+        <h2 class="chapter-title reveal" style="--d:.06s">Your Christmas <em>coupons</em></h2>
+        <p class="chapter-sub reveal" style="--d:.12s">Claim them. They never expire.</p>
+      </header>
 
-        <div class="stars-row" role="group" aria-label="Three Christmas wishes">
-          <button class="star-wish is-active" type="button" data-index="0" aria-pressed="true">
-            <span class="star-glyph" aria-hidden="true">✦</span>
-            <span class="star-label">A thousand kisses</span>
-            <span class="star-cta">tap the star</span>
-          </button>
-          <button class="star-wish" type="button" data-index="1" aria-pressed="false">
-            <span class="star-glyph" aria-hidden="true">★</span>
-            <span class="star-label">The longest hug</span>
-            <span class="star-cta">tap the star</span>
-          </button>
-          <button class="star-wish" type="button" data-index="2" aria-pressed="false">
-            <span class="star-glyph" aria-hidden="true">✧</span>
-            <span class="star-label">A whole day, just us</span>
-            <span class="star-cta">tap the star</span>
-          </button>
-        </div>
-
-        <article class="promise-panel" id="promisePanel" aria-live="polite">
-          <p class="promise-kicker" id="promiseKicker">Star 01</p>
-          <div class="promise-icon" id="promiseIcon" aria-hidden="true">💋</div>
-          <h3 id="promiseTitle">A thousand kisses</h3>
-          <p class="promise-text" id="promiseText">Under the mistletoe — and every day.</p>
-          <p class="promise-sign">— Virak</p>
+      <div class="coupons" id="couponList">
+        <article class="coupon reveal" style="--d:.1s" data-id="breakfast">
+          <span class="coupon-icon" aria-hidden="true">🥞</span>
+          <div class="coupon-body">
+            <h3>Breakfast in bed</h3>
+            <p>Made by me, served with a kiss.</p>
+          </div>
+          <button class="coupon-claim" type="button">Claim</button>
+          <span class="coupon-stamp" aria-hidden="true">Claimed ♥</span>
+        </article>
+        <article class="coupon reveal" style="--d:.18s" data-id="movie">
+          <span class="coupon-icon" aria-hidden="true">🎬</span>
+          <div class="coupon-body">
+            <h3>Movie night</h3>
+            <p>You pick. Blanket and snacks on me.</p>
+          </div>
+          <button class="coupon-claim" type="button">Claim</button>
+          <span class="coupon-stamp" aria-hidden="true">Claimed ♥</span>
+        </article>
+        <article class="coupon reveal" style="--d:.26s" data-id="hugs">
+          <span class="coupon-icon" aria-hidden="true">🤗</span>
+          <div class="coupon-body">
+            <h3>Unlimited hugs</h3>
+            <p>Any time, any day. No limit.</p>
+          </div>
+          <button class="coupon-claim" type="button">Claim</button>
+          <span class="coupon-stamp" aria-hidden="true">Claimed ♥</span>
         </article>
       </div>
+      <p class="coupon-fine reveal">Valid forever · signed, Virak</p>
+      <p class="coupon-done" id="couponsDone" hidden>All three claimed — show Virak to redeem. 💌</p>
     </section>
 
-    <!-- ================= FINALE ================= -->
+    <!-- ================= FINALE — HOLD TO SEND A KISS ================= -->
     <section class="finale" id="finale">
-      <span class="finale-star fs-a" aria-hidden="true">✦</span>
-      <span class="finale-star fs-b" aria-hidden="true">✧</span>
-      <span class="finale-star fs-c" aria-hidden="true">✦</span>
+      <div class="aurora aurora-low" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="finale-inner">
-        <h2 class="finale-title reveal">Merry Christmas,<br /><em>Naiyin</em></h2>
-        <p class="finale-sub reveal" style="--d:.1s">One last gift. Tap to unwrap.</p>
+        <p class="chapter-num reveal">The end… almost</p>
+        <h2 class="finale-title reveal" style="--d:.06s">One last thing</h2>
+        <p class="chapter-sub reveal" style="--d:.12s">Press and hold the heart.</p>
 
-        <div class="gift-stage reveal" style="--d:.16s">
-          <button class="gift-box" id="giftBox" type="button" aria-label="Unwrap your last gift">
-            <span class="gift-lid" aria-hidden="true"><i class="gift-bow"></i></span>
-            <span class="gift-base" aria-hidden="true"></span>
-            <span class="gift-tag" aria-hidden="true">for N</span>
-          </button>
-          <div class="gift-note" id="giftNote" aria-live="polite" hidden>
-            <p class="gift-note-big">I love you.</p>
-            <p class="gift-note-small">Today, tomorrow, every Christmas.</p>
-          </div>
-        </div>
+        <button class="hold-heart reveal" id="holdHeart" type="button" style="--d:.18s" aria-label="Press and hold to send a kiss">
+          <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <circle class="hold-track" cx="60" cy="60" r="54" />
+            <circle class="hold-ring" id="holdRing" cx="60" cy="60" r="54" />
+          </svg>
+          <span class="hold-icon" aria-hidden="true">♥</span>
+        </button>
+        <p class="hold-hint" id="holdHint">hold…</p>
 
-        <div class="kiss-wrap" id="kissWrap">
-          <button class="kiss-btn" id="kissBtn" type="button">Send Virak a kiss <span aria-hidden="true">😘</span></button>
+        <div class="love-letter" id="loveLetter" hidden>
+          <p class="ll-big">I love you, <em>Naiyin</em>.</p>
+          <p class="ll-small">Merry Christmas, my love.</p>
+          <p class="ll-sign">— Virak</p>
+          <button class="ghost-btn ghost-light" id="replayBtn" type="button">More fireworks ✦</button>
         </div>
-        <p class="kiss-reply" id="kissReply" aria-live="polite">Kiss received 😘 — Merry Christmas, my love. 💙</p>
       </div>
-      <div class="finale-hills" aria-hidden="true"><span></span><span></span></div>
     </section>
   </main>
 
-  <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
     <p class="footer-mark">V <i>♥</i> N</p>
-    <p class="footer-line">Made by Virak for Naiyin · Christmas 2026</p>
+    <p>Made by Virak for Naiyin · Christmas 2026</p>
+    <button class="footer-replay" id="replayEnvelopeBtn" type="button">Open the envelope again ✉</button>
   </footer>
 
-  <!-- fireworks layer (finale) -->
-  <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+  <!-- chapter rail -->
+  <nav class="chapter-rail" id="chapterRail" aria-label="Chapters"></nav>
 
   <!-- music toggle -->
   <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Play Christmas music">
-    <span class="music-icon" aria-hidden="true">♪</span><span class="music-text">Music</span>
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="music-text">Music</span>
   </button>
-
-  <!-- side dot navigation -->
-  <nav class="dot-nav" id="dotNav" aria-label="Page sections"></nav>
-
-  <!-- ================= WISH DIALOG ================= -->
-  <dialog class="wish-dialog" id="wishDialog" aria-labelledby="wishTitle">
-    <div class="dialog-card">
-      <button class="dialog-close" id="wishClose" type="button" aria-label="Close window">×</button>
-      <p class="dialog-kicker" id="wishKicker">Window 01</p>
-      <div class="dialog-icon" id="wishIcon" aria-hidden="true">❄️</div>
-      <h3 class="dialog-title" id="wishTitle">First snow, together</h3>
-      <p class="dialog-text" id="wishText">You, me, and the first snow.</p>
-      <p class="dialog-sign">— Virak</p>
-      <button class="dialog-next" id="wishNextWindow" type="button">Open another window →</button>
-    </div>
-  </dialog>
 
   <script src="script.js"></script>
 </body>

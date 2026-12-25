@@ -1,466 +1,66 @@
 /* =========================================================
-   OUN NAIYIN · A CHRISTMAS SKY
-   Storybook interactions — Virak & Naiyin
-========================================================= */
+   A WINTER NIGHT FOR NAIYIN — Christmas 2026
+   Interactive winter storybook by Virak for Naiyin
+   ========================================================= */
 document.documentElement.classList.add('js');
 
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const FINE_POINTER = window.matchMedia('(pointer: fine)').matches;
+const COUPON_STORAGE_KEY = 'naiyin-xmas-coupons-2026';
 
 function pad(n) { return String(n).padStart(2, '0'); }
 
 /* =========================================================
-   FESTIVE PARTICLES
-========================================================= */
-const HEART_EMOJI = ['❄️', '✨', '💙', '💚', '⭐', '💎'];
-const TRAIL_EMOJI = ['❄️', '✨', '💙', '💚', '★'];
+   SPARKLE BURSTS
+   ========================================================= */
+const SPARKS = ['✦', '❄', '♥', '✨', '✧'];
 
-function spawnHearts(x, y, count = 8, opts = {}) {
+function spawnBurst(x, y, count = 10, opts = {}) {
   if (REDUCED) return;
-  const spread = opts.spread || 200;
-  const up = opts.up || 150;
+  const spread = opts.spread || 180;
+  const up = opts.up || 130;
+  const base = opts.size || 16;
   for (let i = 0; i < count; i++) {
     const s = document.createElement('span');
     s.className = 'burst';
-    s.textContent = HEART_EMOJI[(Math.random() * HEART_EMOJI.length) | 0];
-    const tx = (Math.random() - 0.5) * spread;
-    const ty = -40 - Math.random() * up;
-    const rot = (Math.random() - 0.5) * 100;
-    const size = (opts.size || 20) + Math.random() * 16;
+    s.textContent = SPARKS[(Math.random() * SPARKS.length) | 0];
     s.style.left = x + 'px';
     s.style.top = y + 'px';
-    s.style.setProperty('--tx', tx.toFixed(0) + 'px');
-    s.style.setProperty('--ty', ty.toFixed(0) + 'px');
-    s.style.setProperty('--rot', rot.toFixed(0) + 'deg');
+    s.style.color = ['#f8d37c', '#ffffff', '#f6a4bd', '#9fd8ff', '#89f0d0'][(Math.random() * 5) | 0];
+    s.style.setProperty('--tx', ((Math.random() - 0.5) * spread).toFixed(0) + 'px');
+    s.style.setProperty('--ty', (-36 - Math.random() * up).toFixed(0) + 'px');
+    s.style.setProperty('--rot', ((Math.random() - 0.5) * 110).toFixed(0) + 'deg');
     s.style.setProperty('--s', (0.7 + Math.random() * 0.7).toFixed(2));
-    s.style.fontSize = size + 'px';
-    s.style.animationDelay = (Math.random() * 0.18).toFixed(2) + 's';
+    s.style.fontSize = (base + Math.random() * 12).toFixed(0) + 'px';
+    s.style.animationDelay = (Math.random() * 0.14).toFixed(2) + 's';
     document.body.appendChild(s);
-    setTimeout(() => s.remove(), 1700);
+    setTimeout(() => s.remove(), 1500);
   }
 }
 
 function burstFromEl(el, count, opts) {
   if (!el) return;
   const r = el.getBoundingClientRect();
-  spawnHearts(r.left + r.width / 2, r.top + r.height / 2, count, opts);
-}
-
-// tiny burst on any click
-let lastClickBurst = 0;
-document.addEventListener('click', (e) => {
-  const now = Date.now();
-  if (now - lastClickBurst < 280) return;
-  lastClickBurst = now;
-  spawnHearts(e.clientX, e.clientY, 4, { spread: 110, up: 90, size: 14 });
-}, { passive: true });
-
-// cursor sparkle trail (desktop, started after intro)
-function initTrail() {
-  if (REDUCED || !FINE_POINTER) return;
-  let last = 0;
-  document.addEventListener('pointermove', (e) => {
-    const now = Date.now();
-    if (now - last < 95) return;
-    last = now;
-    const t = document.createElement('span');
-    t.className = 'trail';
-    t.textContent = TRAIL_EMOJI[(Math.random() * TRAIL_EMOJI.length) | 0];
-    t.style.left = e.clientX + 'px';
-    t.style.top = e.clientY + 'px';
-    t.style.fontSize = 11 + Math.random() * 8 + 'px';
-    t.style.setProperty('--tx', ((Math.random() - 0.5) * 50).toFixed(0) + 'px');
-    t.style.setProperty('--rot', ((Math.random() - 0.5) * 60).toFixed(0) + 'deg');
-    document.body.appendChild(t);
-    setTimeout(() => t.remove(), 1000);
-  }, { passive: true });
+  spawnBurst(r.left + r.width / 2, r.top + r.height / 2, count, opts);
 }
 
 /* =========================================================
-   INTRO — shake the snow globe
-========================================================= */
-function initIntro() {
-  const intro = document.getElementById('intro');
-  const globe = document.getElementById('introGlobe');
-  const btn = document.getElementById('introBtn');
-  if (!intro || !btn) {
-    document.body.classList.remove('locked');
-    initTrail();
-    return;
-  }
-
-  let opened = false;
-  function openSurprise() {
-    if (opened) return;
-    opened = true;
-    if (globe) globe.classList.add('is-shaking');
-    Music.start();
-    burstFromEl(globe, 24, { spread: 320, up: 230, size: 23 });
-    setTimeout(() => {
-      intro.classList.add('leaving');
-    }, REDUCED ? 20 : 540);
-    setTimeout(() => {
-      intro.remove();
-      document.body.classList.remove('locked');
-      window.scrollTo(0, 0);
-      initTrail();
-    }, REDUCED ? 80 : 1240);
-  }
-
-  btn.addEventListener('click', openSurprise);
-  if (globe) globe.addEventListener('click', openSurprise);
-  try { btn.focus({ preventScroll: true }); } catch (err) {}
-}
-
-/* =========================================================
-   SCROLL REVEALS
-========================================================= */
-function initReveals() {
-  const els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    els.forEach((el) => el.classList.add('in'));
-    return;
-  }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) {
-        en.target.classList.add('in');
-        io.unobserve(en.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
-  els.forEach((el) => io.observe(el));
-}
-
-/* =========================================================
-   CHRISTMAS COUNTDOWN
-========================================================= */
-function christmasTarget(now) {
-  const year = now.getFullYear();
-  const afterChristmas = new Date(year, 11, 26, 0, 0, 0, 0);
-  if (now >= afterChristmas) return new Date(year + 1, 11, 25, 0, 0, 0, 0);
-  return new Date(year, 11, 25, 0, 0, 0, 0);
-}
-
-function tickCounter() {
-  const now = new Date();
-  const target = christmasTarget(now);
-  const isChristmas = now.getFullYear() === target.getFullYear()
-    && now.getMonth() === 11 && now.getDate() === 25;
-  const msLeft = isChristmas ? 0 : Math.max(0, target - now);
-
-  const d = document.getElementById('cDays');
-  const h = document.getElementById('cHours');
-  const m = document.getElementById('cMins');
-  const s = document.getElementById('cSecs');
-  if (!d || !h || !m || !s) return;
-
-  d.textContent = Math.floor(msLeft / 86400000);
-  h.textContent = pad(Math.floor(msLeft / 3600000) % 24);
-  m.textContent = pad(Math.floor(msLeft / 60000) % 60);
-  s.textContent = pad(Math.floor(msLeft / 1000) % 60);
-
-  const caption = document.getElementById('counterCaption');
-  if (!caption) return;
-  const mode = isChristmas ? 'christmas' : 'normal';
-  if (caption.dataset.mode === mode) return;
-  caption.dataset.mode = mode;
-  caption.textContent = isChristmas
-    ? "It's Christmas Day 🎄 Merry Christmas, Naiyin 💙"
-    : 'until Christmas morning ❄';
-  caption.classList.toggle('is-christmas', isChristmas);
-  const clock = document.getElementById('counter');
-  if (clock) clock.hidden = isChristmas;
-}
-
-function initCounter() {
-  tickCounter();
-  setInterval(tickCounter, 1000);
-}
-
-/* =========================================================
-   CHAPTER ONE — TWELVE ADVENT WINDOWS
-========================================================= */
-const WISHES = [
-  { icon: '❄️', title: 'First snow, together', text: 'You, me, and the first snow.' },
-  { icon: '☕', title: 'A slow December morning', text: 'Warm cups, one blanket, no rush.' },
-  { icon: '💋', title: 'One more kiss', text: 'Under the mistletoe, please.' },
-  { icon: '🕯️', title: 'Candlelight and your laugh', text: 'Your laugh is my favorite song.' },
-  { icon: '🧣', title: 'Your hand inside mine', text: "I'd walk anywhere with you." },
-  { icon: '🎁', title: "A gift that's just a reason", text: "You're the best gift already." },
-  { icon: '🍫', title: 'Midnight hot chocolate', text: 'Extra marshmallows, one spoon.' },
-  { icon: '✨', title: 'Every light on the street', text: 'The whole city glowing with you.' },
-  { icon: '🛷', title: 'A silly little adventure', text: 'Snowballs, scarves, and laughing.' },
-  { icon: '🎶', title: 'Our own Christmas song', text: 'One song that feels like us.' },
-  { icon: '🌟', title: 'A kiss at midnight', text: 'The new year starts with you.' },
-  { icon: '💙', title: 'You, every Christmas', text: 'Every December, I choose you.' },
-];
-
-function initWindows() {
-  const grid = document.getElementById('adventGrid');
-  if (!grid) return;
-  const dialog = document.getElementById('wishDialog');
-  const closeBtn = document.getElementById('wishClose');
-  const nextBtn = document.getElementById('wishNextWindow');
-  const kickerEl = document.getElementById('wishKicker');
-  const iconEl = document.getElementById('wishIcon');
-  const titleEl = document.getElementById('wishTitle');
-  const textEl = document.getElementById('wishText');
-  const countEl = document.getElementById('windowCount');
-  const fillEl = document.getElementById('windowFill');
-  const completeEl = document.getElementById('adventComplete');
-  if (!dialog) return;
-
-  const opened = new Set();
-  const buttons = [];
-
-  WISHES.forEach((wish, i) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'advent-window';
-    btn.dataset.index = String(i);
-    btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-label', 'Open window ' + pad(i + 1) + ': ' + wish.title);
-    btn.innerHTML =
-      '<span class="win-inside" aria-hidden="true">' + wish.icon + '</span>' +
-      '<span class="win-door" aria-hidden="true"><span class="win-num">' + pad(i + 1) +
-      '</span><span class="win-word">open</span></span>';
-    btn.addEventListener('click', () => openWindow(i));
-    grid.appendChild(btn);
-    buttons.push(btn);
-  });
-
-  function updateProgress() {
-    if (countEl) countEl.textContent = String(opened.size);
-    if (fillEl) fillEl.style.width = ((opened.size / WISHES.length) * 100).toFixed(2) + '%';
-    if (completeEl) completeEl.hidden = opened.size < WISHES.length;
-  }
-
-  function nextUnopened(after) {
-    for (let step = 1; step <= WISHES.length; step++) {
-      const idx = (after + step) % WISHES.length;
-      if (!opened.has(idx)) return idx;
-    }
-    return -1;
-  }
-
-  function openWindow(i) {
-    const wish = WISHES[i];
-    const btn = buttons[i];
-    if (!wish || !btn) return;
-    const wasOpen = opened.has(i);
-
-    if (!wasOpen) {
-      opened.add(i);
-      btn.classList.add('is-open');
-      btn.setAttribute('aria-expanded', 'true');
-      btn.setAttribute('aria-label', 'Window ' + pad(i + 1) + ' opened: ' + wish.title);
-      updateProgress();
-      burstFromEl(btn, 10, { spread: 200, up: 140, size: 16 });
-      if (opened.size === WISHES.length && completeEl) {
-        setTimeout(() => burstFromEl(completeEl, 16, { spread: 320, up: 180, size: 20 }), 260);
-      }
-    }
-
-    if (kickerEl) kickerEl.textContent = 'Window ' + pad(i + 1);
-    if (iconEl) iconEl.textContent = wish.icon;
-    if (titleEl) titleEl.textContent = wish.title;
-    if (textEl) textEl.textContent = wish.text;
-
-    const nextIdx = nextUnopened(i);
-    if (nextBtn) {
-      nextBtn.dataset.next = String(nextIdx);
-      nextBtn.textContent = nextIdx === -1 ? 'Close' : 'Open another window →';
-    }
-    if (!dialog.open) {
-      if (typeof dialog.showModal === 'function') dialog.showModal();
-      else dialog.setAttribute('open', '');
-    }
-  }
-
-  if (closeBtn) closeBtn.addEventListener('click', () => dialog.close());
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      const next = Number(nextBtn.dataset.next);
-      if (next >= 0) openWindow(next);
-      else dialog.close();
-    });
-  }
-  dialog.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close();
-  });
-  dialog.addEventListener('close', () => {
-    if (dialog.hasAttribute('open') && typeof dialog.close !== 'function') dialog.removeAttribute('open');
-  });
-
-  updateProgress();
-}
-
-/* =========================================================
-   CHAPTER TWO — DECORATE OUR TREE
-========================================================= */
-const BAUBLES = [
-  { x: 43, y: 31, color: '#38bdf8', word: 'you make me laugh' },
-  { x: 58, y: 37, color: '#f472b6', word: "you're so kind" },
-  { x: 32, y: 56, color: '#fbbf24', word: 'your smile' },
-  { x: 54, y: 60, color: '#a78bfa', word: 'you believe in me' },
-  { x: 71, y: 57, color: '#f87171', word: 'you feel like home' },
-  { x: 24, y: 83, color: '#34d399', word: "you're beautiful" },
-  { x: 50, y: 86, color: '#60a5fa', word: 'you never give up' },
-  { x: 76, y: 82, color: '#fb923c', word: "you're you" },
-];
-
-function initTree() {
-  const spotsEl = document.getElementById('treeSpots');
-  const star = document.getElementById('treeStar');
-  const wrap = document.getElementById('treeWrap');
-  const countEl = document.getElementById('baubleCount');
-  const reasonEl = document.getElementById('treeReason');
-  const doneEl = document.getElementById('treeDone');
-  if (!spotsEl || !star || !wrap) return;
-
-  let hung = 0;
-  BAUBLES.forEach((b, i) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'tree-spot';
-    btn.style.setProperty('--x', b.x + '%');
-    btn.style.setProperty('--y', b.y + '%');
-    btn.style.setProperty('--c', b.color);
-    btn.setAttribute('aria-label', 'Hang bauble ' + (i + 1));
-    btn.innerHTML = '<span class="bauble" aria-hidden="true"></span>';
-    btn.addEventListener('click', () => {
-      if (btn.classList.contains('is-hung')) {
-        if (reasonEl) reasonEl.innerHTML = 'I love you because <strong></strong>';
-        if (reasonEl) reasonEl.querySelector('strong').textContent = b.word;
-        return;
-      }
-      btn.classList.add('is-hung');
-      btn.setAttribute('aria-label', 'Bauble ' + (i + 1) + ': ' + b.word);
-      hung++;
-      if (countEl) countEl.textContent = String(hung);
-      if (reasonEl) {
-        reasonEl.innerHTML = 'I love you because <strong></strong>';
-        reasonEl.querySelector('strong').textContent = b.word;
-        reasonEl.classList.remove('pop'); void reasonEl.offsetWidth; reasonEl.classList.add('pop');
-      }
-      Music.chime(i);
-      burstFromEl(btn, 7, { spread: 140, up: 100, size: 14 });
-      if (hung === BAUBLES.length) {
-        star.disabled = false;
-        star.classList.add('is-ready');
-        star.setAttribute('aria-label', 'Tap the star to light the tree');
-        if (doneEl) { doneEl.hidden = false; doneEl.textContent = 'Now tap the star ★'; }
-      }
-    });
-    spotsEl.appendChild(btn);
-  });
-
-  star.addEventListener('click', () => {
-    if (star.disabled) return;
-    const first = !wrap.classList.contains('is-lit');
-    wrap.classList.add('is-lit');
-    star.classList.remove('is-ready');
-    star.classList.add('is-lit');
-    star.setAttribute('aria-label', 'The tree is lit');
-    if (doneEl) doneEl.textContent = 'You light up my whole year. 💙';
-    if (first) Music.sparkle();
-    burstFromEl(star, 22, { spread: 340, up: 220, size: 20 });
-  });
-}
-
-/* =========================================================
-   FINALE — UNWRAP THE LAST GIFT + FIREWORKS
-========================================================= */
-const Fireworks = (() => {
-  const canvas = document.getElementById('fireworks');
-  const ctx = canvas && canvas.getContext('2d');
-  const COLORS = ['#7dd3fc', '#6ee7b7', '#ffffff', '#f9a8d4', '#fde68a', '#a5b4fc'];
-  let parts = [], raf = null, w = 0, h = 0;
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
-
-  function size() {
-    if (!canvas) return;
-    w = window.innerWidth; h = window.innerHeight;
-    canvas.width = Math.round(w * DPR); canvas.height = Math.round(h * DPR);
-    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  }
-  function burst(x, y) {
-    const color = COLORS[(Math.random() * COLORS.length) | 0];
-    const n = 46;
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2 + Math.random() * 0.2;
-      const sp = 1.6 + Math.random() * 3.2;
-      parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, decay: 0.011 + Math.random() * 0.012, color: Math.random() > 0.8 ? '#ffffff' : color, r: 1.4 + Math.random() * 1.6 });
-    }
-  }
-  function frame() {
-    ctx.clearRect(0, 0, w, h);
-    ctx.globalCompositeOperation = 'lighter';
-    parts = parts.filter((p) => p.life > 0);
-    for (const p of parts) {
-      p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.035;
-      p.x += p.vx; p.y += p.vy; p.life -= p.decay;
-      ctx.globalAlpha = Math.max(0, p.life);
-      ctx.fillStyle = p.color;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.globalAlpha = 1;
-    if (parts.length) raf = requestAnimationFrame(frame);
-    else { raf = null; ctx.clearRect(0, 0, w, h); }
-  }
-  function show(rounds = 7) {
-    if (REDUCED || !ctx) return;
-    size();
-    for (let i = 0; i < rounds; i++) {
-      setTimeout(() => {
-        burst(w * (0.15 + Math.random() * 0.7), h * (0.12 + Math.random() * 0.4));
-        if (!raf) raf = requestAnimationFrame(frame);
-      }, i * 380);
-    }
-  }
-  window.addEventListener('resize', () => { if (raf) size(); }, { passive: true });
-  return { show };
-})();
-
-function initGift() {
-  const box = document.getElementById('giftBox');
-  const note = document.getElementById('giftNote');
-  const kissWrap = document.getElementById('kissWrap');
-  if (!box) return;
-  box.addEventListener('click', () => {
-    if (box.classList.contains('is-open')) { Fireworks.show(3); return; }
-    box.classList.add('is-open');
-    box.setAttribute('aria-label', 'Gift unwrapped');
-    Music.sparkle();
-    burstFromEl(box, 30, { spread: 420, up: 300, size: 24 });
-    setTimeout(() => {
-      if (note) note.hidden = false;
-      if (kissWrap) kissWrap.classList.add('is-visible');
-      Fireworks.show(8);
-    }, REDUCED ? 0 : 650);
-  });
-}
-
-/* =========================================================
-   MUSIC — a soft music-box "Jingle Bells" (public domain),
-   synthesised live with Web Audio. No audio files needed.
-========================================================= */
+   MUSIC BOX — gentle synthesized "Jingle Bells" + chimes
+   ========================================================= */
 const Music = (() => {
   const AC = window.AudioContext || window.webkitAudioContext;
   const btn = document.getElementById('musicBtn');
-  const N = { G3: 196, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99 };
-  // [note, beats]
+  const N = {
+    G3: 196, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392,
+    A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99,
+  };
   const SONG = [
     ['E4',1],['E4',1],['E4',2], ['E4',1],['E4',1],['E4',2],
-    ['E4',1],['G4',1],['C4',1.5],['D4',.5], ['E4',4],
-    ['F4',1],['F4',1],['F4',1.5],['F4',.5], ['F4',1],['E4',1],['E4',1],['E4',.5],['E4',.5],
+    ['E4',1],['G4',1],['C4',1.5],['D4',0.5], ['E4',4],
+    ['F4',1],['F4',1],['F4',1.5],['F4',0.5], ['F4',1],['E4',1],['E4',1],['E4',0.5],['E4',0.5],
     ['E4',1],['D4',1],['D4',1],['E4',1], ['D4',2],['G4',2],
     ['E4',1],['E4',1],['E4',2], ['E4',1],['E4',1],['E4',2],
-    ['E4',1],['G4',1],['C4',1.5],['D4',.5], ['E4',4],
-    ['F4',1],['F4',1],['F4',1.5],['F4',.5], ['F4',1],['E4',1],['E4',1],['E4',.5],['E4',.5],
+    ['E4',1],['G4',1],['C4',1.5],['D4',0.5], ['E4',4],
+    ['F4',1],['F4',1],['F4',1.5],['F4',0.5], ['F4',1],['E4',1],['E4',1],['E4',0.5],['E4',0.5],
     ['G4',1],['G4',1],['F4',1],['D4',1], ['C4',4],
   ];
   const BASS = ['C4','C4','C4','C4','F4','C4','G3','G3','C4','C4','C4','C4','F4','C4','G3','C4'];
@@ -482,10 +82,10 @@ const Music = (() => {
   function bell(freq, t, dur, vol, out) {
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     g.connect(out || master);
-    [[1, 1], [2, 0.32], [3.01, 0.12]].forEach(([mult, amp]) => {
+    [[1, 1], [2, 0.28], [3.01, 0.1]].forEach(([mult, amp]) => {
       const o = ctx.createOscillator();
       const og = ctx.createGain();
       o.type = 'sine';
@@ -497,13 +97,12 @@ const Music = (() => {
   }
 
   function schedule() {
-    while (nextTime < ctx.currentTime + 0.25) {
+    while (nextTime < ctx.currentTime + 0.26) {
       const [note, beats] = SONG[idx];
-      bell(N[note] * 2, nextTime, Math.max(0.6, beats * BEAT * 1.6), 0.22);
-      // soft bass on each bar (4 beats)
+      bell(N[note] * 2, nextTime, Math.max(0.6, beats * BEAT * 1.6), 0.2);
       if (Math.abs(beatPos % 4) < 0.001) {
         const bar = Math.floor(beatPos / 4) % BASS.length;
-        bell(N[BASS[bar]] / 2, nextTime, 1.6, 0.12);
+        bell(N[BASS[bar]] / 2, nextTime, 1.5, 0.11);
       }
       nextTime += beats * BEAT;
       beatPos += beats;
@@ -512,12 +111,13 @@ const Music = (() => {
     }
   }
 
-  function setBtn() {
+  function syncBtn() {
     if (!btn) return;
     btn.classList.toggle('is-playing', playing);
     btn.setAttribute('aria-pressed', String(playing));
     btn.setAttribute('aria-label', playing ? 'Pause Christmas music' : 'Play Christmas music');
-    btn.querySelector('.music-text').textContent = playing ? 'Pause' : 'Music';
+    const txt = btn.querySelector('.music-text');
+    if (txt) txt.textContent = playing ? 'Pause' : 'Music';
   }
 
   function start() {
@@ -525,11 +125,11 @@ const Music = (() => {
     playing = true;
     master.gain.cancelScheduledValues(ctx.currentTime);
     master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), ctx.currentTime);
-    master.gain.exponentialRampToValueAtTime(0.5, ctx.currentTime + 1.2);
+    master.gain.exponentialRampToValueAtTime(0.45, ctx.currentTime + 1.1);
     nextTime = ctx.currentTime + 0.15;
     schedule();
     timer = setInterval(schedule, 90);
-    setBtn();
+    syncBtn();
   }
 
   function stop() {
@@ -538,21 +138,20 @@ const Music = (() => {
     clearInterval(timer);
     master.gain.cancelScheduledValues(ctx.currentTime);
     master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
-    master.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.4);
-    setBtn();
+    master.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+    syncBtn();
   }
 
-  // little effect sounds, play even when the song is paused
   function fx(notes, gap) {
     if (!ensure()) return;
     const out = ctx.createGain();
-    out.gain.value = 0.5;
+    out.gain.value = 0.45;
     out.connect(ctx.destination);
-    notes.forEach((n, i) => bell(N[n] * 2, ctx.currentTime + 0.02 + i * gap, 1.2, 0.16, out));
+    notes.forEach((n, i) => bell(N[n] * 2, ctx.currentTime + 0.02 + i * gap, 1.1, 0.16, out));
   }
-  const CHIMES = ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5'];
-  function chime(i) { fx([CHIMES[i % CHIMES.length]], 0); }
-  function sparkle() { fx(['C4', 'E4', 'G4', 'C5', 'E5', 'G5'], 0.07); }
+  const SCALE = ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5'];
+  function chime(i) { fx([SCALE[i % SCALE.length]], 0); }
+  function sparkle() { fx(['C4', 'E4', 'G4', 'C5', 'E5', 'G5'], 0.065); }
 
   if (btn) {
     if (!AC) btn.hidden = true;
@@ -563,145 +162,82 @@ const Music = (() => {
     if (document.hidden) ctx.suspend();
     else if (playing) ctx.resume();
   });
+
   return { start, stop, chime, sparkle };
 })();
 
 /* =========================================================
-   CHAPTER THREE — SHOOTING STAR PROMISES
-========================================================= */
-const PROMISES = [
-  { icon: '💋', title: 'A thousand kisses', text: 'Under the mistletoe — and every day.' },
-  { icon: '🤗', title: 'The longest hug', text: 'Whenever you need one.' },
-  { icon: '☕', title: 'A whole day, just us', text: 'Hot chocolate, fairy lights, you.' },
-];
+   FIREWORKS
+   ========================================================= */
+const Fireworks = (() => {
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas && canvas.getContext('2d');
+  const COLORS = ['#f8d37c', '#f6a4bd', '#9fd8ff', '#89f0d0', '#ffffff', '#ffd07d'];
+  let parts = [], raf = null, w = 0, h = 0;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
 
-function initPromises() {
-  const stars = Array.from(document.querySelectorAll('.star-wish'));
-  const panel = document.getElementById('promisePanel');
-  const kickerEl = document.getElementById('promiseKicker');
-  const iconEl = document.getElementById('promiseIcon');
-  const titleEl = document.getElementById('promiseTitle');
-  const textEl = document.getElementById('promiseText');
-  const stage = document.getElementById('skyStage');
-  if (!stars.length || !panel) return;
-
-  let current = 0;
-
-  function select(index) {
-    if (index === current || !PROMISES[index]) return;
-    current = index;
-    stars.forEach((b, i) => {
-      const on = i === current;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
-    if (stage) stage.dataset.tone = String(index);
-    const p = PROMISES[index];
-    if (kickerEl) kickerEl.textContent = 'Star ' + pad(index + 1);
-    if (iconEl) iconEl.textContent = p.icon;
-    if (titleEl) titleEl.textContent = p.title;
-    if (textEl) textEl.textContent = p.text;
-    panel.classList.remove('swap');
-    void panel.offsetWidth;
-    panel.classList.add('swap');
-    burstFromEl(stars[index], 12, { spread: 220, up: 160, size: 17 });
+  function size() {
+    if (!canvas) return;
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.round(w * DPR); canvas.height = Math.round(h * DPR);
+    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
-
-  stars.forEach((btn, i) => btn.addEventListener('click', () => select(i)));
-}
+  function burst(x, y) {
+    const color = COLORS[(Math.random() * COLORS.length) | 0];
+    const n = 50;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.18;
+      const sp = 1.5 + Math.random() * 3.4;
+      parts.push({
+        x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        life: 1,
+        decay: 0.011 + Math.random() * 0.012,
+        color: Math.random() > 0.78 ? '#ffffff' : color,
+        r: 1.4 + Math.random() * 1.8,
+      });
+    }
+  }
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    parts = parts.filter((p) => p.life > 0);
+    for (const p of parts) {
+      p.vx *= 0.985;
+      p.vy = p.vy * 0.985 + 0.036;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life -= p.decay;
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    if (parts.length) raf = requestAnimationFrame(frame);
+    else { raf = null; ctx.clearRect(0, 0, w, h); }
+  }
+  function show(rounds = 7) {
+    if (REDUCED || !ctx) return;
+    size();
+    for (let i = 0; i < rounds; i++) {
+      setTimeout(() => {
+        burst(w * (0.14 + Math.random() * 0.72), h * (0.14 + Math.random() * 0.38));
+        if (!raf) raf = requestAnimationFrame(frame);
+      }, i * 360);
+    }
+  }
+  window.addEventListener('resize', () => { if (raf) size(); }, { passive: true });
+  return { show };
+})();
 
 /* =========================================================
-   MAGIC & KISS BUTTONS
-========================================================= */
-function initButtons() {
-  const heartBtn = document.getElementById('heartBtn');
-  if (heartBtn) {
-    heartBtn.addEventListener('click', () => {
-      burstFromEl(heartBtn, 18, { spread: 320, up: 240, size: 24 });
-    });
-  }
-
-  const kissBtn = document.getElementById('kissBtn');
-  const reply = document.getElementById('kissReply');
-  if (kissBtn) {
-    let sent = false;
-    kissBtn.addEventListener('click', () => {
-      burstFromEl(kissBtn, 26, { spread: 460, up: 320, size: 26 });
-      setTimeout(() => burstFromEl(kissBtn, 18, { spread: 380, up: 280, size: 22 }), 300);
-      if (!sent) {
-        sent = true;
-        kissBtn.innerHTML = 'Kiss sent <span aria-hidden="true">💋</span>';
-        if (reply) reply.classList.add('is-visible');
-      }
-    });
-  }
-}
-
-/* =========================================================
-   SCROLL PROGRESS & DOT NAV
-========================================================= */
-function initProgress() {
-  const fill = document.getElementById('scrollFill');
-  if (!fill) return;
-  let ticking = false;
-  const update = () => {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    fill.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0).toFixed(2) + '%';
-    ticking = false;
-  };
-  window.addEventListener('scroll', () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  window.addEventListener('resize', update, { passive: true });
-  update();
-}
-
-function initDotNav() {
-  const nav = document.getElementById('dotNav');
-  if (!nav) return;
-  const sections = [
-    ['hero', 'Home'],
-    ['windows-section', 'Windows'],
-    ['tree-section', 'Tree'],
-    ['promises-section', 'Stars'],
-    ['finale', 'Gift'],
-  ];
-  const dots = sections.map(([id, label]) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('aria-label', 'Go to ' + label);
-    b.innerHTML = '<span class="dot-label">' + label + '</span>';
-    b.addEventListener('click', () => {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
-    });
-    nav.appendChild(b);
-    return { id, b };
-  });
-
-  let ticking = false;
-  const update = () => {
-    const y = window.scrollY + window.innerHeight * 0.38;
-    let active = 0;
-    dots.forEach(({ id }, i) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      if (top <= y) active = i;
-    });
-    dots.forEach(({ b }, i) => b.classList.toggle('active', i === active));
-    ticking = false;
-  };
-  window.addEventListener('scroll', () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  window.addEventListener('resize', update, { passive: true });
-  update();
-}
-
-/* =========================================================
-   FALLING SNOW (canvas)
-========================================================= */
+   FALLING SNOW CANVAS
+   ========================================================= */
 function initSnow() {
   const canvas = document.getElementById('snow');
   if (!canvas) return;
@@ -711,103 +247,636 @@ function initSnow() {
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
   let w = 0, h = 0, flakes = [], raf = null, last = 0;
 
-  function makeFlake(initial) {
-    const glyph = Math.random() > 0.76;
+  function makeFlake(init) {
+    const gold = Math.random() > 0.84;
     return {
       x: Math.random() * w,
-      y: initial ? Math.random() * h : -14,
-      r: glyph ? 1.2 + Math.random() * 1.6 : 0.9 + Math.random() * 2.2,
-      vy: 0.28 + Math.random() * 0.8,
-      drift: (Math.random() - 0.5) * 0.25,
+      y: init ? Math.random() * h : -12,
+      r: gold ? 1.0 + Math.random() * 1.5 : 0.9 + Math.random() * 2.1,
+      vy: 0.28 + Math.random() * 0.65,
+      drift: (Math.random() - 0.5) * 0.24,
       phase: Math.random() * Math.PI * 2,
-      sway: 0.35 + Math.random() * 0.6,
-      alpha: glyph ? 0.42 + Math.random() * 0.4 : 0.4 + Math.random() * 0.48,
-      glyph,
-      rot: Math.random() * Math.PI * 2,
-      spin: (Math.random() - 0.5) * 0.9,
+      sway: 0.35 + Math.random() * 0.55,
+      alpha: gold ? 0.45 + Math.random() * 0.4 : 0.35 + Math.random() * 0.48,
+      gold,
     };
   }
-
   function resize() {
-    w = window.innerWidth;
-    h = window.innerHeight;
-    canvas.width = Math.round(w * DPR);
-    canvas.height = Math.round(h * DPR);
-    canvas.style.width = w + 'px';
-    canvas.style.height = h + 'px';
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.round(w * DPR); canvas.height = Math.round(h * DPR);
+    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const count = Math.round(Math.min(92, Math.max(30, (w * h) / 19000)));
+    const count = Math.round(Math.min(88, Math.max(32, (w * h) / 19000)));
     flakes = Array.from({ length: count }, () => makeFlake(true));
-    if (REDUCED) drawAll(0);
+    if (REDUCED) draw(0);
   }
-
-  function drawFlake(f, t) {
-    const x = f.x + Math.sin(t * 0.0012 * f.sway + f.phase) * 16;
-    ctx.save();
-    ctx.globalAlpha = f.alpha;
-    ctx.fillStyle = '#ffffff';
-    if (f.glyph) {
-      ctx.translate(x, f.y);
-      ctx.rotate(f.rot + t * 0.0004 * f.spin);
-      ctx.font = (f.r * 8 + 5).toFixed(1) + 'px Georgia, serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('❄', 0, 0);
-    } else {
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+    for (const f of flakes) {
+      const x = f.x + Math.sin(t * 0.0011 * f.sway + f.phase) * 14;
+      ctx.globalAlpha = f.alpha;
+      ctx.fillStyle = f.gold ? '#f8d37c' : '#eef5ff';
       ctx.beginPath();
       ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
-      ctx.shadowColor = 'rgba(56, 189, 248, 0.8)';
-      ctx.shadowBlur = 6;
       ctx.fill();
     }
-    ctx.restore();
+    ctx.globalAlpha = 1;
   }
-
-  function drawAll(t) {
-    ctx.clearRect(0, 0, w, h);
-    for (const f of flakes) drawFlake(f, t);
-  }
-
   function frame(t) {
     const dt = Math.min(50, t - last || 16);
     last = t;
-    ctx.clearRect(0, 0, w, h);
     for (const f of flakes) {
-      f.y += f.vy * dt * 0.06;
-      f.x += f.drift * dt * 0.06;
-      f.rot += f.spin * dt * 0.0004;
-      if (f.y > h + 16) {
-        f.y = -14;
-        f.x = Math.random() * w;
-      }
-      if (f.x < -20) f.x = w + 10;
-      if (f.x > w + 20) f.x = -10;
-      drawFlake(f, t);
+      f.y += f.vy * dt * 0.058;
+      f.x += f.drift * dt * 0.058;
+      if (f.y > h + 14) { f.y = -12; f.x = Math.random() * w; }
+      if (f.x < -16) f.x = w + 10;
+      if (f.x > w + 16) f.x = -10;
     }
+    draw(t);
     raf = requestAnimationFrame(frame);
   }
-
   resize();
   window.addEventListener('resize', () => {
     cancelAnimationFrame(raf);
     resize();
     if (!REDUCED) { last = 0; raf = requestAnimationFrame(frame); }
   }, { passive: true });
-
   if (!REDUCED) raf = requestAnimationFrame(frame);
 }
 
 /* =========================================================
+   HERO TWINKLING STARS
+   ========================================================= */
+function initHeroStars() {
+  const wrap = document.querySelector('.hero-stars');
+  if (!wrap) return;
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < 42; i++) {
+    const s = document.createElement('i');
+    const sz = (1.2 + Math.random() * 2.2).toFixed(1);
+    s.style.width = sz + 'px';
+    s.style.height = sz + 'px';
+    s.style.left = (Math.random() * 100).toFixed(2) + '%';
+    s.style.top = (Math.random() * 72).toFixed(2) + '%';
+    s.style.setProperty('--d', (2.2 + Math.random() * 3.4).toFixed(2) + 's');
+    s.style.setProperty('--dl', (Math.random() * 3).toFixed(2) + 's');
+    frag.appendChild(s);
+  }
+  wrap.appendChild(frag);
+}
+
+/* =========================================================
+   OPENING — SEALED VELVET ENVELOPE (+ replay)
+   ========================================================= */
+function initOpening() {
+  const opening = document.getElementById('opening');
+  const env = document.getElementById('envelope');
+  const seal = document.getElementById('sealBtn');
+  const replay = document.getElementById('replayEnvelopeBtn');
+  if (!opening || !env || !seal) {
+    document.body.classList.remove('locked');
+    return;
+  }
+
+  let busy = false;
+  function openEnvelope() {
+    if (busy) return;
+    busy = true;
+    env.classList.add('is-open');
+    Music.sparkle();
+    setTimeout(() => Music.start(), 260);
+    burstFromEl(seal, 22, { spread: 300, up: 220, size: 18 });
+    setTimeout(() => opening.classList.add('leaving'), REDUCED ? 20 : 880);
+    setTimeout(() => {
+      document.body.classList.remove('locked');
+      busy = false;
+    }, REDUCED ? 50 : 1580);
+  }
+
+  function reopen() {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    env.classList.remove('is-open');
+    opening.classList.remove('leaving');
+    document.body.classList.add('locked');
+    busy = false;
+  }
+
+  seal.addEventListener('click', openEnvelope);
+  env.addEventListener('click', (e) => {
+    if (!e.target.closest('#sealBtn')) openEnvelope();
+  });
+  if (replay) replay.addEventListener('click', reopen);
+}
+
+/* =========================================================
+   SCROLL REVEALS
+   ========================================================= */
+function initReveals() {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  els.forEach((el) => io.observe(el));
+}
+
+/* =========================================================
+   COUNTDOWN (switches cleanly to "It's Christmas Day")
+   ========================================================= */
+function initCountdown() {
+  const box = document.getElementById('countdown');
+  const pill = document.getElementById('todayPill');
+  const d = document.getElementById('cDays');
+  const h = document.getElementById('cHours');
+  const m = document.getElementById('cMins');
+  const s = document.getElementById('cSecs');
+  if (!box || !d) return;
+
+  function tick() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const isXmas = now.getMonth() === 11 && now.getDate() === 25;
+    if (isXmas) {
+      box.hidden = true;
+      if (pill) pill.hidden = false;
+      return;
+    }
+    const target = now >= new Date(year, 11, 26)
+      ? new Date(year + 1, 11, 25)
+      : new Date(year, 11, 25);
+    const ms = Math.max(0, target - now);
+    box.hidden = false;
+    if (pill) pill.hidden = true;
+    d.textContent = String(Math.floor(ms / 86400000));
+    h.textContent = pad(Math.floor(ms / 3600000) % 24);
+    m.textContent = pad(Math.floor(ms / 60000) % 60);
+    s.textContent = pad(Math.floor(ms / 1000) % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
+/* =========================================================
+   CHAPTER I — WIPE THE FROSTY WINDOW
+   ========================================================= */
+function initFrost() {
+  const glass = document.getElementById('frostGlass');
+  const canvas = document.getElementById('frostCanvas');
+  const pctEl = document.getElementById('frostPct');
+  const meltBtn = document.getElementById('frostMelt');
+  if (!glass || !canvas) return;
+
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return;
+
+  let w = 0, h = 0, wiping = false, melted = false, lastCheck = 0;
+
+  function paintFrost() {
+    const r = glass.getBoundingClientRect();
+    w = Math.max(240, Math.round(r.width));
+    h = Math.max(180, Math.round(r.height));
+    canvas.width = w;
+    canvas.height = h;
+    ctx.globalCompositeOperation = 'source-over';
+
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#c8e4f7');
+    g.addColorStop(0.5, '#deeffa');
+    g.addColorStop(1, '#b8d7ef');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle crystalline grain
+    for (let i = 0; i < 650; i++) {
+      ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.48)' : 'rgba(130,175,215,0.22)';
+      const sz = 1 + Math.random() * 2.4;
+      ctx.fillRect(Math.random() * w, Math.random() * h, sz, sz);
+    }
+
+    // Soft etched snowflake hints
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+    ctx.lineWidth = 1.4;
+    [[0.22, 0.28, 22], [0.76, 0.26, 18], [0.28, 0.74, 16], [0.78, 0.72, 24]].forEach(([px, py, rad]) => {
+      const cx = w * px, cy = h * py;
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+        ctx.stroke();
+      }
+    });
+
+    // Soft prompt word inside frost
+    ctx.fillStyle = 'rgba(54, 88, 128, 0.48)';
+    ctx.font = '600 13px "Outfit", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('WIPE ME ❄', w * 0.25, h * 0.75 + 5); // lower-left pane, clear of the window bars
+  }
+
+  function melt() {
+    if (melted) return;
+    melted = true;
+    canvas.classList.add('is-melted');
+    if (pctEl) pctEl.textContent = '100';
+    Music.sparkle();
+    burstFromEl(glass, 16, { spread: 240, up: 160, size: 16 });
+  }
+
+  function checkProgress() {
+    if (melted) return;
+    const now = Date.now();
+    if (now - lastCheck < 180) return;
+    lastCheck = now;
+    try {
+      const data = ctx.getImageData(0, 0, w, h).data;
+      let clear = 0, total = 0;
+      for (let i = 3; i < data.length; i += 64) {
+        total++;
+        if (data[i] < 40) clear++;
+      }
+      const pct = Math.min(100, Math.round((clear / Math.max(1, total)) * 100));
+      if (pctEl) pctEl.textContent = String(pct);
+      if (pct >= 62) melt();
+    } catch (err) {}
+  }
+
+  function eraseAt(clientX, clientY) {
+    if (melted) return;
+    const r = canvas.getBoundingClientRect();
+    const x = ((clientX - r.left) / r.width) * w;
+    const y = ((clientY - r.top) / r.height) * h;
+    ctx.globalCompositeOperation = 'destination-out';
+    const rg = ctx.createRadialGradient(x, y, 8, x, y, 36);
+    rg.addColorStop(0, 'rgba(0,0,0,1)');
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rg;
+    ctx.beginPath();
+    ctx.arc(x, y, 36, 0, Math.PI * 2);
+    ctx.fill();
+    checkProgress();
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    wiping = true;
+    eraseAt(e.clientX, e.clientY);
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (wiping) eraseAt(e.clientX, e.clientY);
+  });
+  window.addEventListener('pointerup', () => { wiping = false; });
+  window.addEventListener('pointercancel', () => { wiping = false; });
+
+  if (meltBtn) meltBtn.addEventListener('click', melt);
+  paintFrost();
+}
+
+/* =========================================================
+   CHAPTER II — CATCH 8 SNOWFLAKES
+   ========================================================= */
+const CATCH_REASONS = [
+  'Your warm smile',
+  'Your kind heart',
+  'Your sweet laugh',
+  'Your cozy hugs',
+  'How you care',
+  'Your gentle voice',
+  'Every tiny moment',
+  'Simply being you',
+];
+
+function initCatch() {
+  const field = document.getElementById('catchField');
+  const startBtn = document.getElementById('catchStart');
+  const countEl = document.getElementById('catchCount');
+  const fillEl = document.getElementById('catchFill');
+  const listEl = document.getElementById('reasonList');
+  const doneEl = document.getElementById('catchDone');
+  if (!field || !startBtn) return;
+
+  let caught = 0, active = false, spawned = 0, timers = [];
+
+  function spawnFlake() {
+    if (!active || caught >= CATCH_REASONS.length) return;
+    const reasonIdx = spawned % CATCH_REASONS.length;
+    spawned++;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'flake-btn';
+    btn.textContent = '❄';
+    btn.setAttribute('aria-label', 'Catch snowflake');
+    const left = 12 + Math.random() * 76;
+    const startY = -12;
+    btn.style.left = left.toFixed(1) + '%';
+    btn.style.top = startY + '%';
+    field.appendChild(btn);
+
+    let y = startY;
+    let driftPhase = Math.random() * Math.PI * 2;
+    let done = false;
+    const speed = 0.24 + Math.random() * 0.14;
+
+    function tick() {
+      if (done || !active) return;
+      y += speed;
+      driftPhase += 0.035;
+      btn.style.top = y.toFixed(1) + '%';
+      btn.style.left = (left + Math.sin(driftPhase) * 4).toFixed(1) + '%';
+      if (y > 112) {
+        btn.remove();
+        done = true;
+        if (caught < CATCH_REASONS.length) spawnFlake();
+      } else {
+        requestAnimationFrame(tick);
+      }
+    }
+    requestAnimationFrame(tick);
+
+    btn.addEventListener('click', () => {
+      if (done) return;
+      done = true;
+      btn.classList.add('is-caught');
+      setTimeout(() => btn.remove(), 260);
+
+      const reason = CATCH_REASONS[caught];
+      caught++;
+      if (countEl) countEl.textContent = String(caught);
+      if (fillEl) fillEl.style.width = ((caught / CATCH_REASONS.length) * 100).toFixed(1) + '%';
+      if (listEl && reason) {
+        const li = document.createElement('li');
+        li.textContent = reason;
+        listEl.appendChild(li);
+      }
+      Music.chime(caught - 1);
+      burstFromEl(btn, 7, { spread: 130, up: 100, size: 14 });
+
+      if (caught >= CATCH_REASONS.length) {
+        active = false;
+        timers.forEach(clearInterval);
+        field.querySelectorAll('.flake-btn').forEach((f) => f.remove());
+        if (doneEl) doneEl.hidden = false;
+        Music.sparkle();
+        burstFromEl(field, 18, { spread: 300, up: 180, size: 18 });
+      } else {
+        spawnFlake();
+      }
+    });
+  }
+
+  startBtn.addEventListener('click', () => {
+    if (active) return;
+    active = true;
+    startBtn.hidden = true;
+    spawnFlake();
+    setTimeout(spawnFlake, 650);
+    setTimeout(spawnFlake, 1300);
+  });
+}
+
+/* =========================================================
+   CHAPTER III — TURN ON THE FAIRY LIGHTS
+   ========================================================= */
+const BULB_DATA = [
+  { drop: -18, c: '#ffd97d', c2: '#f59e0b', glow: 'rgba(255,217,125,0.45)', msg: 'First spark — just like meeting you.' },
+  { drop: 18,  c: '#f6a4bd', c2: '#e14b76', glow: 'rgba(246,164,189,0.45)', msg: 'Soft and bright, like your laugh.' },
+  { drop: 30,  c: '#9fd8ff', c2: '#38bdf8', glow: 'rgba(159,216,255,0.45)', msg: 'Calm and safe, like your hug.' },
+  { drop: 6,   c: '#89f0d0', c2: '#10b981', glow: 'rgba(137,240,208,0.45)', msg: 'Fresh hope for every new year.' },
+  { drop: -14, c: '#ffe8a8', c2: '#eab308', glow: 'rgba(255,232,168,0.45)', msg: 'Warm nights with my favorite person.' },
+  { drop: 12,  c: '#f9b4c9', c2: '#db2777', glow: 'rgba(249,180,201,0.45)', msg: 'Every kiss stays with me.' },
+  { drop: -4,  c: '#fff7d6', c2: '#f59e0b', glow: 'rgba(255,247,214,0.52)', msg: 'All lit — you glow brighter than them all. ✨' },
+];
+
+function initFairyLights() {
+  const wrap = document.getElementById('bulbs');
+  const card = wrap && wrap.closest('.lights-card');
+  const msgEl = document.getElementById('lightsMsg');
+  if (!wrap) return;
+
+  let lit = 0;
+  BULB_DATA.forEach((b, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bulb';
+    btn.style.setProperty('--drop', b.drop + 'px');
+    btn.style.setProperty('--bc', b.c);
+    btn.style.setProperty('--bc2', b.c2);
+    btn.style.setProperty('--bglow', b.glow);
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Turn on light ' + (i + 1));
+    btn.innerHTML = '<span class="bulb-cap" aria-hidden="true"></span><span class="bulb-glass" aria-hidden="true"></span>';
+
+    btn.addEventListener('click', () => {
+      if (!btn.classList.contains('is-lit')) {
+        btn.classList.add('is-lit');
+        btn.setAttribute('aria-pressed', 'true');
+        lit++;
+        Music.chime(i);
+        burstFromEl(btn, 6, { spread: 120, up: 90, size: 13 });
+      } else {
+        Music.chime(i);
+      }
+      if (msgEl) msgEl.textContent = lit === BULB_DATA.length ? BULB_DATA[6].msg : b.msg;
+      if (lit === BULB_DATA.length && card && !card.classList.contains('all-lit')) {
+        card.classList.add('all-lit');
+        Music.sparkle();
+        burstFromEl(card, 16, { spread: 300, up: 180, size: 16 });
+      }
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+/* =========================================================
+   CHAPTER IV — CHRISTMAS COUPONS (saved in localStorage)
+   ========================================================= */
+function initCoupons() {
+  const cards = Array.from(document.querySelectorAll('#couponList .coupon'));
+  const doneEl = document.getElementById('couponsDone');
+  if (!cards.length) return;
+
+  let saved = [];
+  try {
+    const raw = localStorage.getItem(COUPON_STORAGE_KEY);
+    if (raw) saved = JSON.parse(raw);
+    if (!Array.isArray(saved)) saved = [];
+  } catch (err) { saved = []; }
+
+  function syncDone() {
+    if (!doneEl) return;
+    const all = cards.every((c) => c.classList.contains('is-claimed'));
+    doneEl.hidden = !all;
+  }
+
+  cards.forEach((card) => {
+    const id = card.dataset.id;
+    const btn = card.querySelector('.coupon-claim');
+    if (id && saved.includes(id)) card.classList.add('is-claimed');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        if (card.classList.contains('is-claimed')) return;
+        card.classList.add('is-claimed');
+        if (id && !saved.includes(id)) {
+          saved.push(id);
+          try { localStorage.setItem(COUPON_STORAGE_KEY, JSON.stringify(saved)); } catch (err) {}
+        }
+        Music.chime(5);
+        burstFromEl(card, 12, { spread: 200, up: 140, size: 16 });
+        syncDone();
+      });
+    }
+  });
+  syncDone();
+}
+
+/* =========================================================
+   FINALE — PRESS & HOLD HEART
+   ========================================================= */
+function initHoldHeart() {
+  const btn = document.getElementById('holdHeart');
+  const ring = document.getElementById('holdRing');
+  const hint = document.getElementById('holdHint');
+  const letter = document.getElementById('loveLetter');
+  const replay = document.getElementById('replayBtn');
+  if (!btn || !ring) return;
+
+  const CIRC = 2 * Math.PI * 54;
+  let holding = false, done = false, progress = 0, raf = null, last = 0;
+
+  function setRing(p) {
+    ring.style.strokeDashoffset = (CIRC * (1 - p)).toFixed(2);
+  }
+
+  function complete() {
+    done = true;
+    holding = false;
+    progress = 1;
+    setRing(1);
+    btn.classList.remove('is-holding');
+    if (hint) hint.textContent = 'sent with all my love ♥';
+    if (letter) letter.hidden = false;
+    Music.sparkle();
+    burstFromEl(btn, 28, { spread: 420, up: 280, size: 22 });
+    Fireworks.show(9);
+  }
+
+  function step(t) {
+    if (done) return;
+    if (last === null) last = t;
+    // real elapsed time (capped at 250ms so a tab switch can't jump it) — keeps the
+    // hold at ~1.15s even on slow phones where frames take longer than 60ms
+    const dt = Math.max(0, Math.min(250, t - last));
+    last = t;
+    if (holding) {
+      progress = Math.min(1, progress + dt / 1150);
+      if (hint) hint.textContent = progress > 0.6 ? 'almost there…' : 'keep holding…';
+      if (progress >= 1) { complete(); return; }
+    } else {
+      progress = Math.max(0, progress - dt / 500);
+      if (progress === 0 && hint) hint.textContent = 'hold…';
+    }
+    setRing(progress);
+    if (holding || progress > 0) raf = requestAnimationFrame(step);
+    else raf = null;
+  }
+
+  function startHold(e) {
+    if (done) { Fireworks.show(4); return; }
+    if (e && e.cancelable) e.preventDefault();
+    holding = true;
+    btn.classList.add('is-holding');
+    last = null;
+    if (!raf) raf = requestAnimationFrame(step);
+  }
+  function endHold() {
+    if (done) return;
+    holding = false;
+    btn.classList.remove('is-holding');
+  }
+
+  btn.addEventListener('pointerdown', startHold);
+  window.addEventListener('pointerup', endHold);
+  window.addEventListener('pointercancel', endHold);
+  btn.addEventListener('keydown', (e) => {
+    if ((e.key === ' ' || e.key === 'Enter') && !holding) startHold(e);
+  });
+  btn.addEventListener('keyup', (e) => {
+    if (e.key === ' ' || e.key === 'Enter') endHold();
+  });
+
+  if (replay) {
+    replay.addEventListener('click', () => {
+      Music.sparkle();
+      Fireworks.show(7);
+    });
+  }
+}
+
+/* =========================================================
+   CHAPTER RAIL
+   ========================================================= */
+function initRail() {
+  const rail = document.getElementById('chapterRail');
+  if (!rail) return;
+  const items = [
+    ['hero', 'Start'],
+    ['frost', 'Frost'],
+    ['catch', 'Catch'],
+    ['lights', 'Lights'],
+    ['coupons', 'Coupons'],
+    ['finale', 'Heart'],
+  ];
+  const buttons = items.map(([id, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Go to ' + label);
+    b.innerHTML = '<span class="rail-lbl">' + label + '</span>';
+    b.addEventListener('click', () => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+    });
+    rail.appendChild(b);
+    return { id, b };
+  });
+
+  let ticking = false;
+  function update() {
+    const y = window.scrollY + window.innerHeight * 0.36;
+    let active = 0;
+    buttons.forEach(({ id }, i) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      if (top <= y) active = i;
+    });
+    buttons.forEach(({ b }, i) => b.classList.toggle('active', i === active));
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+}
+
+/* =========================================================
    INIT
-========================================================= */
+   ========================================================= */
+initHeroStars();
 initSnow();
-initIntro();
+initOpening();
 initReveals();
-initCounter();
-initWindows();
-initTree();
-initPromises();
-initGift();
-initButtons();
-initProgress();
-initDotNav();
+initCountdown();
+initFrost();
+initCatch();
+initFairyLights();
+initCoupons();
+initHoldHeart();
+initRail();
