@@ -2,224 +2,173 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy 5 Months, Oun Naiyin ❤️</title>
-  <meta name="description" content="A little anniversary site — 5 months of Virak & Oun Naiyin." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Six Months of Us · Naiyin ♥</title>
+  <meta name="description" content="Happy 6 months, Naiyin. A little anniversary issue from Virak." />
+  <meta name="theme-color" content="#f7efe6" />
+  <meta property="og:title" content="Six Months of Us ♥" />
+  <meta property="og:description" content="Happy 6 months, Naiyin. Made by Virak." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/web/photo-12.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,600&family=Jost:wght@300;400;500;600&family=Reenie+Beanie&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤍</text></svg>" />
   <link rel="stylesheet" href="styles.css" />
-  <noscript><style>.intro{display:none!important}body.locked{overflow:auto!important;height:auto!important}</style></noscript>
+  <noscript><style>.opening{display:none!important}body.locked{overflow:auto!important;height:auto!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="locked">
 
-  <!-- scroll progress -->
-  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-fill" id="scrollFill"></div></div>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
-  <!-- floating hearts background -->
-  <div class="hearts-bg" aria-hidden="true">
-    <span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span>
-    <span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span>
-    <span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span>
-  </div>
-
-  <!-- ================= INTRO / GIFT ================= -->
-  <div class="intro" id="intro" role="dialog" aria-label="Open your surprise">
-    <div class="intro-card">
-      <div class="intro-gift" id="introGift" aria-hidden="true">🎁</div>
-      <p class="intro-for">For Oun Naiyin</p>
-      <h2 class="intro-title">I made something just for you</h2>
-      <button class="intro-btn" id="introBtn" type="button">Open your surprise ✨</button>
-      <p class="intro-from">— from Virak 💕</p>
+  <!-- ================= OPENING — BLOW OUT THE CANDLE ================= -->
+  <div class="opening" id="opening" role="dialog" aria-modal="true" aria-label="Make a wish to begin">
+    <div class="opening-inner">
+      <p class="opening-kicker">2 July 2026 → 2 January 2027</p>
+      <div class="cake" id="cake" aria-hidden="true">
+        <div class="candle">
+          <span class="flame" id="flame"></span>
+          <span class="smoke"></span>
+          <span class="candle-six">6</span>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-body"><i></i><i></i><i></i></div>
+        <div class="cake-plate"></div>
+      </div>
+      <h1 class="opening-title">Make a wish, <em>Naiyin</em></h1>
+      <button class="pill-btn" id="blowBtn" type="button">Blow out the candle <span aria-hidden="true">🕯️</span></button>
     </div>
   </div>
 
-  <!-- ================= HERO ================= -->
-  <header class="hero" id="hero">
-    <p class="hero-from reveal" style="--d:.05s">Virak made this for</p>
-    <h1 class="hero-title reveal" style="--d:.15s">Oun Naiyin</h1>
-    <p class="hero-sub reveal" style="--d:.25s">Happy <span class="accent">5 Months</span> Anniversary, my love 💕</p>
-    <p class="hero-note reveal" style="--d:.35s">Five months of laughs, hugs, late-night talks and my favorite person.</p>
-
-    <!-- live counter -->
-    <div class="counter" id="counter" aria-label="Time together">
-      <div class="counter-box" style="--i:0"><span class="num" id="cMonths">5</span><span class="lbl">Months</span></div>
-      <div class="counter-box" style="--i:1"><span class="num" id="cDays">0</span><span class="lbl">Days</span></div>
-      <div class="counter-box" style="--i:2"><span class="num" id="cHours">0</span><span class="lbl">Hours</span></div>
-      <div class="counter-box" style="--i:3"><span class="num" id="cMins">0</span><span class="lbl">Minutes</span></div>
-      <div class="counter-box" style="--i:4"><span class="num" id="cSecs">0</span><span class="lbl">Seconds</span></div>
-    </div>
-    <p class="counter-caption reveal" style="--d:.75s">together since <strong id="sinceDate">July 2, 2026</strong> — and counting 💗</p>
-
-    <div class="heart-zone reveal" style="--d:.85s">
-      <button class="heart-btn" id="heartBtn" type="button" aria-label="Tap for hearts">💖</button>
-      <p class="heart-hint">tap me</p>
+  <!-- ================= COVER ================= -->
+  <header class="cover" id="cover">
+    <div class="masthead">
+      <span>V <i>&amp;</i> N</span>
+      <span class="masthead-mid">The “Us” Issue · Vol. 06</span>
+      <span>Jan 2027</span>
     </div>
 
-    <a class="scroll-hint reveal" style="--d:.95s" href="#memories">Open our book ↓</a>
+    <div class="cover-grid">
+      <div class="cover-copy">
+        <p class="eyebrow reveal">Happy anniversary</p>
+        <h2 class="cover-title reveal" style="--d:.08s">
+          <span class="big-six" aria-hidden="true">6</span>
+          <span class="cover-words">months<br />of <em>us</em></span>
+        </h2>
+        <p class="cover-lead reveal" style="--d:.16s">Half a year of you, Naiyin. My favorite half yet.</p>
+
+        <div class="stats reveal" style="--d:.24s" aria-label="Time together">
+          <div><b id="sDays">0</b><span>days</span></div>
+          <div><b id="sHours">0</b><span>hours</span></div>
+          <div><b id="sMins">0</b><span>minutes</span></div>
+          <div><b id="sSecs">00</b><span>seconds</span></div>
+        </div>
+        <p class="stats-caption reveal" id="statsCaption" style="--d:.3s">together since 2 July 2026</p>
+
+        <a class="text-link reveal" href="#roll" style="--d:.36s">Open our film roll <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="cover-photos reveal" style="--d:.2s" aria-hidden="true">
+        <figure class="polaroid p1"><img src="images/web/photo-7.jpg" alt="" /><figcaption>sea breeze</figcaption></figure>
+        <figure class="polaroid p2"><img src="images/web/photo-12.jpg" alt="" /><figcaption>my girl ♥</figcaption></figure>
+        <figure class="polaroid p3"><img src="images/web/photo-0.jpg" alt="" /><figcaption>that smile</figcaption></figure>
+        <span class="tape t1"></span><span class="tape t2"></span>
+      </div>
+    </div>
   </header>
 
-  <!-- ================= TICKER ================= -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>I love you ✦ You're my favorite person ✦ Five months of us ✦ My happy place ✦ Forever to go ✦ You + Me ✦</span>
-      <span>I love you ✦ You're my favorite person ✦ Five months of us ✦ My happy place ✦ Forever to go ✦ You + Me ✦</span>
-    </div>
-  </div>
+  <main>
+    <!-- ================= FILM ROLL — SWIPE STACK ================= -->
+    <section class="section" id="roll">
+      <header class="section-head">
+        <p class="section-num reveal">01 — Our film roll</p>
+        <h2 class="section-title reveal" style="--d:.06s">Thirteen frames <em>of you</em></h2>
+        <p class="section-sub reveal" style="--d:.12s">Swipe the photo, or use the arrows. Tap to see it big.</p>
+      </header>
 
-  <!-- ================= PHOTO BOOK ================= -->
-  <section class="section" id="memories">
-    <h2 class="section-title reveal">Our Little Book 📖</h2>
-    <p class="section-sub reveal" style="--d:.1s">Turn the pages — every page is one of my favorite pictures of you.</p>
+      <div class="stack-wrap reveal" style="--d:.16s">
+        <button class="round-btn" id="prevPhoto" type="button" aria-label="Previous photo">←</button>
+        <div class="stack" id="stack" aria-live="polite"></div>
+        <button class="round-btn" id="nextPhoto" type="button" aria-label="Next photo">→</button>
+      </div>
+      <p class="stack-count reveal"><span id="photoNum">1</span> / <span id="photoTotal">13</span></p>
+      <div class="filmstrip reveal" id="filmstrip" role="group" aria-label="Jump to a photo"></div>
+    </section>
 
-    <div class="book-wrap reveal" style="--d:.15s">
-      <div class="book" id="book">
+    <!-- ================= LOVE JAR ================= -->
+    <section class="section" id="jar-section">
+      <header class="section-head">
+        <p class="section-num reveal">02 — The love jar</p>
+        <h2 class="section-title reveal" style="--d:.06s">Six notes, <em>six reasons</em></h2>
+        <p class="section-sub reveal" style="--d:.12s">Tap the jar to pull out a note.</p>
+      </header>
 
-        <!-- closed cover -->
-        <div class="book-cover" id="bookCover">
-          <div class="cover-inner">
-            <p class="cover-small">Our memories · 2026</p>
-            <h3 class="cover-title">Oun Naiyin &amp; Virak</h3>
-            <p class="cover-sub">Five months of us — a little photo book</p>
-            <button class="cover-btn" id="openBookBtn" type="button">Open the book 📖</button>
-          </div>
+      <div class="jar-layout">
+        <button class="jar reveal" id="jar" type="button" aria-label="Pull a note from the love jar">
+          <span class="jar-lid" aria-hidden="true"></span>
+          <span class="jar-glass" aria-hidden="true">
+            <i style="--x:18%;--y:62%;--r:-18deg;--c:#f6c9c0"></i>
+            <i style="--x:52%;--y:70%;--r:14deg;--c:#fbe3b9"></i>
+            <i style="--x:34%;--y:44%;--r:32deg;--c:#d8e6d2"></i>
+            <i style="--x:62%;--y:48%;--r:-26deg;--c:#f3d3e2"></i>
+            <i style="--x:26%;--y:80%;--r:8deg;--c:#fbe3b9"></i>
+            <i style="--x:58%;--y:84%;--r:-10deg;--c:#f6c9c0"></i>
+          </span>
+          <span class="jar-label" aria-hidden="true">reasons<br />♥</span>
+        </button>
+        <div class="notes" id="notes" aria-live="polite">
+          <p class="notes-empty" id="notesEmpty">Your notes will land here…</p>
         </div>
-
-        <!-- pages -->
-        <div class="book-frame" id="bookFrame">
-          <div class="book-stage">
-            <div class="page-left" id="pageLeft"></div>
-            <div class="page-right" id="pageRight"></div>
-            <div class="spine" aria-hidden="true"></div>
-            <div class="leaf" id="leaf">
-              <div class="leaf-face leaf-front" id="leafFront"></div>
-              <div class="leaf-face leaf-back" id="leafBack"></div>
-            </div>
-          </div>
-        </div>
       </div>
+      <p class="jar-count reveal"><span id="noteCount">0</span> / 6 notes</p>
+    </section>
 
-      <div class="book-controls">
-        <button class="book-nav" id="prevBtn" type="button" aria-label="Previous page">‹</button>
-        <span class="page-indicator" id="pageIndicator">1 / 13</span>
-        <button class="book-nav" id="nextBtn" type="button" aria-label="Next page">›</button>
+    <!-- ================= LETTER ================= -->
+    <section class="section" id="letter">
+      <header class="section-head">
+        <p class="section-num reveal">03 — A letter</p>
+        <h2 class="section-title reveal" style="--d:.06s">From me, <em>to you</em></h2>
+      </header>
+
+      <article class="letter reveal" style="--d:.1s">
+        <p class="letter-date">2 January 2027</p>
+        <p class="letter-hi">Dear Naiyin,</p>
+        <p>Six months ago, I got lucky. Since then, you have made ordinary days feel special — the quiet ones, the busy ones, all of them.</p>
+        <p>Thank you for your smile, your patience, and for choosing me every day. I don't say it enough, but I notice everything you do.</p>
+        <p>Here's to our first half year — and to every month still waiting for us.</p>
+        <p class="letter-sign">Always yours,<br /><span>Virak</span></p>
+        <span class="letter-stamp" aria-hidden="true">6<small>months</small></span>
+      </article>
+    </section>
+
+    <!-- ================= FINALE ================= -->
+    <section class="finale" id="finale">
+      <p class="section-num reveal">04 — One question</p>
+      <h2 class="finale-title reveal" style="--d:.06s">Six more months?<br /><em>And then forever?</em></h2>
+      <div class="answer-row reveal" style="--d:.14s" id="answerRow">
+        <button class="pill-btn pill-dark" id="yesBtn" type="button">Yes ♥</button>
+        <button class="pill-btn pill-ghost" id="noBtn" type="button">No</button>
       </div>
-      <p class="book-hint">tap the photo or swipe to turn the page</p>
-    </div>
-  </section>
-
-  <!-- ================= REASONS (flip cards) ================= -->
-  <section class="section" id="reasons-section">
-    <h2 class="section-title reveal">6 Reasons I Love You 💗</h2>
-    <p class="section-sub reveal" style="--d:.1s">Tap a card to flip it.</p>
-
-    <div class="reasons">
-      <button class="reason reveal" style="--d:.05s" type="button" aria-pressed="false">
-        <span class="reason-inner">
-          <span class="reason-face reason-front"><span class="reason-num">01</span><span class="reason-h">Your smile</span><span class="reason-tap">tap to flip</span></span>
-          <span class="reason-face reason-back">It lights up my whole day — even from a photo.</span>
-        </span>
-      </button>
-      <button class="reason reveal" style="--d:.12s" type="button" aria-pressed="false">
-        <span class="reason-inner">
-          <span class="reason-face reason-front"><span class="reason-num">02</span><span class="reason-h">Your hugs</span><span class="reason-tap">tap to flip</span></span>
-          <span class="reason-face reason-back">My favorite place in the whole world — you know this already.</span>
-        </span>
-      </button>
-      <button class="reason reveal" style="--d:.19s" type="button" aria-pressed="false">
-        <span class="reason-inner">
-          <span class="reason-face reason-front"><span class="reason-num">03</span><span class="reason-h">Your laugh</span><span class="reason-tap">tap to flip</span></span>
-          <span class="reason-face reason-back">The sound I want to hear every single day.</span>
-        </span>
-      </button>
-      <button class="reason reveal" style="--d:.26s" type="button" aria-pressed="false">
-        <span class="reason-inner">
-          <span class="reason-face reason-front"><span class="reason-num">04</span><span class="reason-h">Your eyes</span><span class="reason-tap">tap to flip</span></span>
-          <span class="reason-face reason-back">Soft, serious, and the prettiest thing I've ever seen.</span>
-        </span>
-      </button>
-      <button class="reason reveal" style="--d:.33s" type="button" aria-pressed="false">
-        <span class="reason-inner">
-          <span class="reason-face reason-front"><span class="reason-num">05</span><span class="reason-h">Your patience</span><span class="reason-tap">tap to flip</span></span>
-          <span class="reason-face reason-back">Loving you feels as easy as breathing.</span>
-        </span>
-      </button>
-      <button class="reason reveal" style="--d:.4s" type="button" aria-pressed="false">
-        <span class="reason-inner">
-          <span class="reason-face reason-front"><span class="reason-num">06</span><span class="reason-h">Just you</span><span class="reason-tap">tap to flip</span></span>
-          <span class="reason-face reason-back">No reason needed. Everything about you is enough.</span>
-        </span>
-      </button>
-    </div>
-  </section>
-
-  <!-- ================= SURPRISE COUPON ================= -->
-  <section class="section" id="surprise-section">
-    <h2 class="section-title reveal">One More Thing… 🎁</h2>
-    <p class="section-sub reveal" style="--d:.1s">I hid a little surprise in here for you.</p>
-
-    <div class="surprise reveal" style="--d:.15s">
-      <button class="gift-btn" id="giftBtn" type="button" aria-label="Open your coupon">🎁</button>
-      <p class="gift-hint" id="giftHint">tap the gift</p>
-      <div class="coupon" id="coupon" hidden>
-        <p class="coupon-label">Love Coupon</p>
-        <p class="coupon-text">Good for <strong>1 kiss + 1 warm hug</strong></p>
-        <p class="coupon-small">Redeemable anytime · no expiry · no take-backs 💕</p>
-        <p class="coupon-from">— Virak, with love</p>
+      <div class="finale-answer" id="finaleAnswer" hidden>
+        <p class="fa-big">I knew it.</p>
+        <p class="fa-small">Happy 6 months, my love.</p>
+        <button class="pill-btn pill-dark" id="kissBtn" type="button">Send Virak a kiss 😘</button>
+        <p class="kiss-reply" id="kissReply" aria-live="polite"></p>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- ================= LETTER ================= -->
-  <section class="section" id="letter-section">
-    <h2 class="section-title reveal">A Letter For You ✉️</h2>
-    <p class="section-sub reveal" style="--d:.1s">From my heart to yours.</p>
-
-    <article class="letter reveal" style="--d:.15s">
-      <p class="sender">Virak</p>
-      <p class="date" id="letterDate">December 1, 2026</p>
-      <p class="recipient">For Oun Naiyin</p>
-      <p class="subject">Happy 5 months of us 💕</p>
-
-      <p>Dear my love,</p>
-
-      <p>Five months ago we started this beautiful little story, and every single
-         day since then has been my favorite chapter. Thank you for being mine.</p>
-
-      <p>All I want from you is one kiss and one warm hug — nothing more,
-         nothing less.</p>
-
-      <p>Because being close to you, even for a moment, makes everything feel
-         right. Your hug is my favorite place in the whole world, and your kiss
-         makes my whole day better.</p>
-
-      <p>Here's to five months of us — and to every month still waiting for us
-         ahead. I'm the luckiest person just to have you, and I can't wait to
-         hold you.</p>
-
-      <p class="signoff">With all my love,</p>
-      <p class="signature">Virak</p>
-    </article>
-  </section>
-
-  <!-- ================= FINALE ================= -->
-  <section class="section finale" id="finale">
-    <p class="finale-small reveal">and always remember…</p>
-    <h2 class="finale-title reveal" style="--d:.1s">Happy 5 Months,<br />Oun Naiyin</h2>
-    <div class="reveal" style="--d:.2s">
-      <button class="kiss-btn" id="kissBtn" type="button">Send you a kiss 😘</button>
-    </div>
-  </section>
-
-  <!-- ================= FOOTER ================= -->
   <footer class="footer">
-    <p>Made with ❤️ by Virak for Oun Naiyin</p>
-    <p class="footer-small">5 months down, forever to go 💗</p>
+    <p class="footer-mark">V <i>&amp;</i> N</p>
+    <p>Made by Virak for Naiyin · six months and counting</p>
   </footer>
 
-  <!-- side dot navigation -->
-  <nav class="dot-nav" id="dotNav" aria-label="Page sections"></nav>
+  <!-- ================= LIGHTBOX ================= -->
+  <dialog class="lightbox" id="lightbox" aria-label="Photo">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close photo">×</button>
+    <img id="lbImg" src="" alt="" />
+    <p class="lb-caption" id="lbCaption"></p>
+  </dialog>
 
   <script src="script.js"></script>
 </body>
