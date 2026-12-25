@@ -94,6 +94,7 @@ function initIntro() {
     if (opened) return;
     opened = true;
     if (globe) globe.classList.add('is-shaking');
+    Music.start();
     burstFromEl(globe, 24, { spread: 320, up: 230, size: 23 });
     setTimeout(() => {
       intro.classList.add('leaving');
@@ -165,8 +166,11 @@ function tickCounter() {
   if (caption.dataset.mode === mode) return;
   caption.dataset.mode = mode;
   caption.textContent = isChristmas
-    ? "it's Christmas Day 🎄 — Merry Christmas, Naiyin 💙"
+    ? "It's Christmas Day 🎄 Merry Christmas, Naiyin 💙"
     : 'until Christmas morning ❄';
+  caption.classList.toggle('is-christmas', isChristmas);
+  const clock = document.getElementById('counter');
+  if (clock) clock.hidden = isChristmas;
 }
 
 function initCounter() {
@@ -293,7 +297,277 @@ function initWindows() {
 }
 
 /* =========================================================
-   CHAPTER TWO — SHOOTING STAR PROMISES
+   CHAPTER TWO — DECORATE OUR TREE
+========================================================= */
+const BAUBLES = [
+  { x: 43, y: 31, color: '#38bdf8', word: 'you make me laugh' },
+  { x: 58, y: 37, color: '#f472b6', word: "you're so kind" },
+  { x: 32, y: 56, color: '#fbbf24', word: 'your smile' },
+  { x: 54, y: 60, color: '#a78bfa', word: 'you believe in me' },
+  { x: 71, y: 57, color: '#f87171', word: 'you feel like home' },
+  { x: 24, y: 83, color: '#34d399', word: "you're beautiful" },
+  { x: 50, y: 86, color: '#60a5fa', word: 'you never give up' },
+  { x: 76, y: 82, color: '#fb923c', word: "you're you" },
+];
+
+function initTree() {
+  const spotsEl = document.getElementById('treeSpots');
+  const star = document.getElementById('treeStar');
+  const wrap = document.getElementById('treeWrap');
+  const countEl = document.getElementById('baubleCount');
+  const reasonEl = document.getElementById('treeReason');
+  const doneEl = document.getElementById('treeDone');
+  if (!spotsEl || !star || !wrap) return;
+
+  let hung = 0;
+  BAUBLES.forEach((b, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tree-spot';
+    btn.style.setProperty('--x', b.x + '%');
+    btn.style.setProperty('--y', b.y + '%');
+    btn.style.setProperty('--c', b.color);
+    btn.setAttribute('aria-label', 'Hang bauble ' + (i + 1));
+    btn.innerHTML = '<span class="bauble" aria-hidden="true"></span>';
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('is-hung')) {
+        if (reasonEl) reasonEl.innerHTML = 'I love you because <strong></strong>';
+        if (reasonEl) reasonEl.querySelector('strong').textContent = b.word;
+        return;
+      }
+      btn.classList.add('is-hung');
+      btn.setAttribute('aria-label', 'Bauble ' + (i + 1) + ': ' + b.word);
+      hung++;
+      if (countEl) countEl.textContent = String(hung);
+      if (reasonEl) {
+        reasonEl.innerHTML = 'I love you because <strong></strong>';
+        reasonEl.querySelector('strong').textContent = b.word;
+        reasonEl.classList.remove('pop'); void reasonEl.offsetWidth; reasonEl.classList.add('pop');
+      }
+      Music.chime(i);
+      burstFromEl(btn, 7, { spread: 140, up: 100, size: 14 });
+      if (hung === BAUBLES.length) {
+        star.disabled = false;
+        star.classList.add('is-ready');
+        star.setAttribute('aria-label', 'Tap the star to light the tree');
+        if (doneEl) { doneEl.hidden = false; doneEl.textContent = 'Now tap the star ★'; }
+      }
+    });
+    spotsEl.appendChild(btn);
+  });
+
+  star.addEventListener('click', () => {
+    if (star.disabled) return;
+    const first = !wrap.classList.contains('is-lit');
+    wrap.classList.add('is-lit');
+    star.classList.remove('is-ready');
+    star.classList.add('is-lit');
+    star.setAttribute('aria-label', 'The tree is lit');
+    if (doneEl) doneEl.textContent = 'You light up my whole year. 💙';
+    if (first) Music.sparkle();
+    burstFromEl(star, 22, { spread: 340, up: 220, size: 20 });
+  });
+}
+
+/* =========================================================
+   FINALE — UNWRAP THE LAST GIFT + FIREWORKS
+========================================================= */
+const Fireworks = (() => {
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas && canvas.getContext('2d');
+  const COLORS = ['#7dd3fc', '#6ee7b7', '#ffffff', '#f9a8d4', '#fde68a', '#a5b4fc'];
+  let parts = [], raf = null, w = 0, h = 0;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  function size() {
+    if (!canvas) return;
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.round(w * DPR); canvas.height = Math.round(h * DPR);
+    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function burst(x, y) {
+    const color = COLORS[(Math.random() * COLORS.length) | 0];
+    const n = 46;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.2;
+      const sp = 1.6 + Math.random() * 3.2;
+      parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, decay: 0.011 + Math.random() * 0.012, color: Math.random() > 0.8 ? '#ffffff' : color, r: 1.4 + Math.random() * 1.6 });
+    }
+  }
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    parts = parts.filter((p) => p.life > 0);
+    for (const p of parts) {
+      p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.035;
+      p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    if (parts.length) raf = requestAnimationFrame(frame);
+    else { raf = null; ctx.clearRect(0, 0, w, h); }
+  }
+  function show(rounds = 7) {
+    if (REDUCED || !ctx) return;
+    size();
+    for (let i = 0; i < rounds; i++) {
+      setTimeout(() => {
+        burst(w * (0.15 + Math.random() * 0.7), h * (0.12 + Math.random() * 0.4));
+        if (!raf) raf = requestAnimationFrame(frame);
+      }, i * 380);
+    }
+  }
+  window.addEventListener('resize', () => { if (raf) size(); }, { passive: true });
+  return { show };
+})();
+
+function initGift() {
+  const box = document.getElementById('giftBox');
+  const note = document.getElementById('giftNote');
+  const kissWrap = document.getElementById('kissWrap');
+  if (!box) return;
+  box.addEventListener('click', () => {
+    if (box.classList.contains('is-open')) { Fireworks.show(3); return; }
+    box.classList.add('is-open');
+    box.setAttribute('aria-label', 'Gift unwrapped');
+    Music.sparkle();
+    burstFromEl(box, 30, { spread: 420, up: 300, size: 24 });
+    setTimeout(() => {
+      if (note) note.hidden = false;
+      if (kissWrap) kissWrap.classList.add('is-visible');
+      Fireworks.show(8);
+    }, REDUCED ? 0 : 650);
+  });
+}
+
+/* =========================================================
+   MUSIC — a soft music-box "Jingle Bells" (public domain),
+   synthesised live with Web Audio. No audio files needed.
+========================================================= */
+const Music = (() => {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const btn = document.getElementById('musicBtn');
+  const N = { G3: 196, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99 };
+  // [note, beats]
+  const SONG = [
+    ['E4',1],['E4',1],['E4',2], ['E4',1],['E4',1],['E4',2],
+    ['E4',1],['G4',1],['C4',1.5],['D4',.5], ['E4',4],
+    ['F4',1],['F4',1],['F4',1.5],['F4',.5], ['F4',1],['E4',1],['E4',1],['E4',.5],['E4',.5],
+    ['E4',1],['D4',1],['D4',1],['E4',1], ['D4',2],['G4',2],
+    ['E4',1],['E4',1],['E4',2], ['E4',1],['E4',1],['E4',2],
+    ['E4',1],['G4',1],['C4',1.5],['D4',.5], ['E4',4],
+    ['F4',1],['F4',1],['F4',1.5],['F4',.5], ['F4',1],['E4',1],['E4',1],['E4',.5],['E4',.5],
+    ['G4',1],['G4',1],['F4',1],['D4',1], ['C4',4],
+  ];
+  const BASS = ['C4','C4','C4','C4','F4','C4','G3','G3','C4','C4','C4','C4','F4','C4','G3','C4'];
+  const BEAT = 0.36;
+  let ctx = null, master = null, playing = false, timer = null, idx = 0, nextTime = 0, beatPos = 0;
+
+  function ensure() {
+    if (!AC) return false;
+    if (!ctx) {
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.0001;
+      master.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return true;
+  }
+
+  function bell(freq, t, dur, vol, out) {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    g.connect(out || master);
+    [[1, 1], [2, 0.32], [3.01, 0.12]].forEach(([mult, amp]) => {
+      const o = ctx.createOscillator();
+      const og = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.value = freq * mult;
+      og.gain.value = amp;
+      o.connect(og); og.connect(g);
+      o.start(t); o.stop(t + dur + 0.05);
+    });
+  }
+
+  function schedule() {
+    while (nextTime < ctx.currentTime + 0.25) {
+      const [note, beats] = SONG[idx];
+      bell(N[note] * 2, nextTime, Math.max(0.6, beats * BEAT * 1.6), 0.22);
+      // soft bass on each bar (4 beats)
+      if (Math.abs(beatPos % 4) < 0.001) {
+        const bar = Math.floor(beatPos / 4) % BASS.length;
+        bell(N[BASS[bar]] / 2, nextTime, 1.6, 0.12);
+      }
+      nextTime += beats * BEAT;
+      beatPos += beats;
+      idx++;
+      if (idx >= SONG.length) { idx = 0; beatPos = 0; nextTime += BEAT * 2; }
+    }
+  }
+
+  function setBtn() {
+    if (!btn) return;
+    btn.classList.toggle('is-playing', playing);
+    btn.setAttribute('aria-pressed', String(playing));
+    btn.setAttribute('aria-label', playing ? 'Pause Christmas music' : 'Play Christmas music');
+    btn.querySelector('.music-text').textContent = playing ? 'Pause' : 'Music';
+  }
+
+  function start() {
+    if (playing || !ensure()) return;
+    playing = true;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), ctx.currentTime);
+    master.gain.exponentialRampToValueAtTime(0.5, ctx.currentTime + 1.2);
+    nextTime = ctx.currentTime + 0.15;
+    schedule();
+    timer = setInterval(schedule, 90);
+    setBtn();
+  }
+
+  function stop() {
+    if (!playing) return;
+    playing = false;
+    clearInterval(timer);
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+    master.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.4);
+    setBtn();
+  }
+
+  // little effect sounds, play even when the song is paused
+  function fx(notes, gap) {
+    if (!ensure()) return;
+    const out = ctx.createGain();
+    out.gain.value = 0.5;
+    out.connect(ctx.destination);
+    notes.forEach((n, i) => bell(N[n] * 2, ctx.currentTime + 0.02 + i * gap, 1.2, 0.16, out));
+  }
+  const CHIMES = ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5'];
+  function chime(i) { fx([CHIMES[i % CHIMES.length]], 0); }
+  function sparkle() { fx(['C4', 'E4', 'G4', 'C5', 'E5', 'G5'], 0.07); }
+
+  if (btn) {
+    if (!AC) btn.hidden = true;
+    btn.addEventListener('click', () => (playing ? stop() : start()));
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!ctx) return;
+    if (document.hidden) ctx.suspend();
+    else if (playing) ctx.resume();
+  });
+  return { start, stop, chime, sparkle };
+})();
+
+/* =========================================================
+   CHAPTER THREE — SHOOTING STAR PROMISES
 ========================================================= */
 const PROMISES = [
   { icon: '💋', title: 'A thousand kisses', text: 'Under the mistletoe — and every day.' },
@@ -388,8 +662,9 @@ function initDotNav() {
   const sections = [
     ['hero', 'Home'],
     ['windows-section', 'Windows'],
+    ['tree-section', 'Tree'],
     ['promises-section', 'Stars'],
-    ['finale', 'Kiss'],
+    ['finale', 'Gift'],
   ];
   const dots = sections.map(([id, label]) => {
     const b = document.createElement('button');
@@ -530,7 +805,9 @@ initIntro();
 initReveals();
 initCounter();
 initWindows();
+initTree();
 initPromises();
+initGift();
 initButtons();
 initProgress();
 initDotNav();

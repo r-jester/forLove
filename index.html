@@ -6,12 +6,15 @@
   <title>A Christmas Sky for Naiyin ❄️</title>
   <meta name="description" content="A little Christmas gift from Virak for Naiyin." />
   <meta name="theme-color" content="#0f8fd0" />
+  <meta property="og:title" content="A Christmas Sky for Naiyin ❄️" />
+  <meta property="og:description" content="A little Christmas surprise, made just for you." />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❄️</text></svg>" />
   <link rel="stylesheet" href="christmas.css" />
-  <noscript><style>.intro,.snow,.scroll-progress,.dot-nav{display:none!important}body.locked{overflow:auto!important;height:auto!important}.reveal{opacity:1!important;translate:none!important}</style></noscript>
+  <noscript><style>.music-btn,.tree-star,.intro,.snow,.scroll-progress,.dot-nav{display:none!important}body.locked{overflow:auto!important;height:auto!important}.reveal{opacity:1!important;translate:none!important}</style></noscript>
 </head>
 <body class="locked">
 
@@ -114,6 +117,49 @@
       </div>
     </section>
 
+    <!-- ================= OUR TREE — HANG THE ORNAMENTS ================= -->
+    <section class="section tree-section" id="tree-section">
+      <div class="section-head">
+        <h2 class="section-title reveal">Decorate <em>our tree</em></h2>
+        <p class="section-sub reveal" style="--d:.08s">Tap each glowing spot to hang a bauble.</p>
+      </div>
+
+      <div class="tree-board reveal" style="--d:.15s">
+        <div class="tree-wrap" id="treeWrap">
+          <button class="tree-star" id="treeStar" type="button" disabled aria-label="Tree star: hang every bauble first">
+            <span aria-hidden="true">★</span>
+          </button>
+          <svg class="tree-svg" viewBox="0 0 300 360" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="tgA" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#34d399" /><stop offset="1" stop-color="#0d9488" />
+              </linearGradient>
+              <linearGradient id="tgB" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2dd4bf" /><stop offset="1" stop-color="#0f766e" />
+              </linearGradient>
+            </defs>
+            <rect x="133" y="318" width="34" height="36" rx="5" fill="#9a6b47" />
+            <path d="M150 210 L268 330 Q150 348 32 330 Z" fill="url(#tgB)" />
+            <path d="M150 118 L242 240 Q150 258 58 240 Z" fill="url(#tgA)" />
+            <path d="M150 30 L212 146 Q150 162 88 146 Z" fill="url(#tgB)" />
+            <path class="tree-garland" d="M98 140 Q150 172 206 132 M72 230 Q150 270 232 222 M48 318 Q150 362 256 306" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" />
+          </svg>
+          <div class="tree-lights" aria-hidden="true">
+            <i style="--x:40%;--y:30%"></i><i style="--x:61%;--y:35%"></i><i style="--x:30%;--y:58%"></i>
+            <i style="--x:52%;--y:55%"></i><i style="--x:73%;--y:60%"></i><i style="--x:20%;--y:85%"></i>
+            <i style="--x:44%;--y:82%"></i><i style="--x:66%;--y:86%"></i><i style="--x:84%;--y:82%"></i>
+          </div>
+          <div class="tree-spots" id="treeSpots" role="group" aria-label="Bauble spots on the tree"></div>
+        </div>
+
+        <div class="tree-side">
+          <p class="tree-count"><span id="baubleCount">0</span> / 8 baubles</p>
+          <p class="tree-reason" id="treeReason" aria-live="polite">I love you because…</p>
+          <p class="tree-done" id="treeDone" hidden>You light up my whole year. 💙</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= THREE WISHES — SHOOTING STARS ================= -->
     <section class="section promises-section" id="promises-section">
       <div class="section-head">
@@ -161,8 +207,21 @@
       <span class="finale-star fs-c" aria-hidden="true">✦</span>
       <div class="finale-inner">
         <h2 class="finale-title reveal">Merry Christmas,<br /><em>Naiyin</em></h2>
-        <p class="finale-sub reveal" style="--d:.1s">Sending you all my love. 💙</p>
-        <div class="reveal" style="--d:.18s">
+        <p class="finale-sub reveal" style="--d:.1s">One last gift. Tap to unwrap.</p>
+
+        <div class="gift-stage reveal" style="--d:.16s">
+          <button class="gift-box" id="giftBox" type="button" aria-label="Unwrap your last gift">
+            <span class="gift-lid" aria-hidden="true"><i class="gift-bow"></i></span>
+            <span class="gift-base" aria-hidden="true"></span>
+            <span class="gift-tag" aria-hidden="true">for N</span>
+          </button>
+          <div class="gift-note" id="giftNote" aria-live="polite" hidden>
+            <p class="gift-note-big">I love you.</p>
+            <p class="gift-note-small">Today, tomorrow, every Christmas.</p>
+          </div>
+        </div>
+
+        <div class="kiss-wrap" id="kissWrap">
           <button class="kiss-btn" id="kissBtn" type="button">Send Virak a kiss <span aria-hidden="true">😘</span></button>
         </div>
         <p class="kiss-reply" id="kissReply" aria-live="polite">Kiss received 😘 — Merry Christmas, my love. 💙</p>
@@ -176,6 +235,14 @@
     <p class="footer-mark">V <i>♥</i> N</p>
     <p class="footer-line">Made by Virak for Naiyin · Christmas 2026</p>
   </footer>
+
+  <!-- fireworks layer (finale) -->
+  <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+
+  <!-- music toggle -->
+  <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Play Christmas music">
+    <span class="music-icon" aria-hidden="true">♪</span><span class="music-text">Music</span>
+  </button>
 
   <!-- side dot navigation -->
   <nav class="dot-nav" id="dotNav" aria-label="Page sections"></nav>
