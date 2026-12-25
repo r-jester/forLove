@@ -3,172 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Six Months of Us · Naiyin ♥</title>
-  <meta name="description" content="Happy 6 months, Naiyin. A little anniversary issue from Virak." />
-  <meta name="theme-color" content="#f7efe6" />
-  <meta property="og:title" content="Six Months of Us ♥" />
-  <meta property="og:description" content="Happy 6 months, Naiyin. Made by Virak." />
+  <title>Happy New Year, Naiyin ✨ 2027</title>
+  <meta name="description" content="Hello 2027. A little New Year's surprise from Virak for Naiyin." />
+  <meta name="theme-color" content="#0b0a10" />
+  <meta property="og:title" content="Happy New Year, Naiyin ✨" />
+  <meta property="og:description" content="Hello 2027. Made by Virak." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="images/web/photo-12.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,600&family=Jost:wght@300;400;500;600&family=Reenie+Beanie&display=swap" rel="stylesheet" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤍</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Unbounded:wght@400;600;800&family=Figtree:wght@300;400;500;600&family=Sacramento&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥂</text></svg>" />
   <link rel="stylesheet" href="styles.css" />
   <noscript><style>.opening{display:none!important}body.locked{overflow:auto!important;height:auto!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="locked">
 
-  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+  <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
 
-  <!-- ================= OPENING — BLOW OUT THE CANDLE ================= -->
-  <div class="opening" id="opening" role="dialog" aria-modal="true" aria-label="Make a wish to begin">
+  <!-- ================= OPENING — FLIP THE YEAR ================= -->
+  <div class="opening" id="opening" role="dialog" aria-modal="true" aria-label="Turn the year to begin">
     <div class="opening-inner">
-      <p class="opening-kicker">2 July 2026 → 2 January 2027</p>
-      <div class="cake" id="cake" aria-hidden="true">
-        <div class="candle">
-          <span class="flame" id="flame"></span>
-          <span class="smoke"></span>
-          <span class="candle-six">6</span>
-        </div>
-        <div class="cake-top"></div>
-        <div class="cake-body"><i></i><i></i><i></i></div>
-        <div class="cake-plate"></div>
-      </div>
-      <h1 class="opening-title">Make a wish, <em>Naiyin</em></h1>
-      <button class="pill-btn" id="blowBtn" type="button">Blow out the candle <span aria-hidden="true">🕯️</span></button>
+      <p class="kicker">For Naiyin · from Virak</p>
+      <button class="flip-year" id="flipYear" type="button" aria-label="Tap to turn 2026 into 2027">
+        <span class="digit">2</span><span class="digit">0</span><span class="digit">2</span>
+        <span class="digit last" id="lastDigit">
+          <span class="face face-old">6</span>
+          <span class="face face-new">7</span>
+        </span>
+      </button>
+      <p class="opening-hint" id="openingHint">Tap the clock to turn the year</p>
     </div>
   </div>
 
-  <!-- ================= COVER ================= -->
-  <header class="cover" id="cover">
-    <div class="masthead">
-      <span>V <i>&amp;</i> N</span>
-      <span class="masthead-mid">The “Us” Issue · Vol. 06</span>
-      <span>Jan 2027</span>
-    </div>
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="hero">
+    <nav class="topbar" aria-label="Site">
+      <span class="brand">V <i>✦</i> N</span>
+      <span class="topbar-note">new year · 2027</span>
+    </nav>
 
-    <div class="cover-grid">
-      <div class="cover-copy">
-        <p class="eyebrow reveal">Happy anniversary</p>
-        <h2 class="cover-title reveal" style="--d:.08s">
-          <span class="big-six" aria-hidden="true">6</span>
-          <span class="cover-words">months<br />of <em>us</em></span>
-        </h2>
-        <p class="cover-lead reveal" style="--d:.16s">Half a year of you, Naiyin. My favorite half yet.</p>
+    <div class="hero-inner">
+      <p class="kicker reveal">Goodbye 2026 · hello 2027</p>
+      <h1 class="hero-title reveal" style="--d:.1s">
+        <span class="ht-small">Happy New Year,</span>
+        <span class="ht-name">Naiyin</span>
+      </h1>
 
-        <div class="stats reveal" style="--d:.24s" aria-label="Time together">
-          <div><b id="sDays">0</b><span>days</span></div>
-          <div><b id="sHours">0</b><span>hours</span></div>
-          <div><b id="sMins">0</b><span>minutes</span></div>
-          <div><b id="sSecs">00</b><span>seconds</span></div>
-        </div>
-        <p class="stats-caption reveal" id="statsCaption" style="--d:.3s">together since 2 July 2026</p>
-
-        <a class="text-link reveal" href="#roll" style="--d:.36s">Open our film roll <span aria-hidden="true">→</span></a>
+      <div class="count reveal" id="count" style="--d:.2s" aria-label="Countdown to midnight, 1 January 2027">
+        <div><b id="cD">0</b><span>days</span></div>
+        <div><b id="cH">00</b><span>hours</span></div>
+        <div><b id="cM">00</b><span>min</span></div>
+        <div><b id="cS">00</b><span>sec</span></div>
       </div>
+      <p class="count-caption reveal" id="countCaption" style="--d:.26s">until midnight ✦</p>
 
-      <div class="cover-photos reveal" style="--d:.2s" aria-hidden="true">
-        <figure class="polaroid p1"><img src="images/web/photo-7.jpg" alt="" /><figcaption>sea breeze</figcaption></figure>
-        <figure class="polaroid p2"><img src="images/web/photo-12.jpg" alt="" /><figcaption>my girl ♥</figcaption></figure>
-        <figure class="polaroid p3"><img src="images/web/photo-0.jpg" alt="" /><figcaption>that smile</figcaption></figure>
-        <span class="tape t1"></span><span class="tape t2"></span>
-      </div>
+      <a class="gold-btn reveal" href="#goodbye" style="--d:.32s">Start the year <span aria-hidden="true">↓</span></a>
     </div>
+    <div class="big-year" aria-hidden="true">2027</div>
   </header>
 
   <main>
-    <!-- ================= FILM ROLL — SWIPE STACK ================= -->
-    <section class="section" id="roll">
-      <header class="section-head">
-        <p class="section-num reveal">01 — Our film roll</p>
-        <h2 class="section-title reveal" style="--d:.06s">Thirteen frames <em>of you</em></h2>
-        <p class="section-sub reveal" style="--d:.12s">Swipe the photo, or use the arrows. Tap to see it big.</p>
-      </header>
-
-      <div class="stack-wrap reveal" style="--d:.16s">
-        <button class="round-btn" id="prevPhoto" type="button" aria-label="Previous photo">←</button>
-        <div class="stack" id="stack" aria-live="polite"></div>
-        <button class="round-btn" id="nextPhoto" type="button" aria-label="Next photo">→</button>
+    <!-- ================= GOODBYE 2026 ================= -->
+    <section class="section goodbye" id="goodbye">
+      <p class="num reveal">i.</p>
+      <h2 class="section-title reveal" style="--d:.06s">Thank you, <em>2026</em></h2>
+      <p class="goodbye-text reveal" style="--d:.12s">For the year that gave me you.</p>
+      <div class="year-strip reveal" style="--d:.18s" aria-hidden="true">
+        <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+        <span class="hl">Jul ♥</span><span class="on">Aug</span><span class="on">Sep</span><span class="on">Oct</span><span class="on">Nov</span><span class="on">Dec</span>
       </div>
-      <p class="stack-count reveal"><span id="photoNum">1</span> / <span id="photoTotal">13</span></p>
-      <div class="filmstrip reveal" id="filmstrip" role="group" aria-label="Jump to a photo"></div>
+      <p class="strip-caption reveal" style="--d:.22s">July: the best thing that happened all year.</p>
     </section>
 
-    <!-- ================= LOVE JAR ================= -->
-    <section class="section" id="jar-section">
-      <header class="section-head">
-        <p class="section-num reveal">02 — The love jar</p>
-        <h2 class="section-title reveal" style="--d:.06s">Six notes, <em>six reasons</em></h2>
-        <p class="section-sub reveal" style="--d:.12s">Tap the jar to pull out a note.</p>
-      </header>
+    <!-- ================= WISH LANTERNS ================= -->
+    <section class="section" id="lanterns">
+      <p class="num reveal">ii.</p>
+      <h2 class="section-title reveal" style="--d:.06s">Five wishes <em>for 2027</em></h2>
+      <p class="section-sub reveal" style="--d:.12s">Tap a lantern to let it fly.</p>
 
-      <div class="jar-layout">
-        <button class="jar reveal" id="jar" type="button" aria-label="Pull a note from the love jar">
-          <span class="jar-lid" aria-hidden="true"></span>
-          <span class="jar-glass" aria-hidden="true">
-            <i style="--x:18%;--y:62%;--r:-18deg;--c:#f6c9c0"></i>
-            <i style="--x:52%;--y:70%;--r:14deg;--c:#fbe3b9"></i>
-            <i style="--x:34%;--y:44%;--r:32deg;--c:#d8e6d2"></i>
-            <i style="--x:62%;--y:48%;--r:-26deg;--c:#f3d3e2"></i>
-            <i style="--x:26%;--y:80%;--r:8deg;--c:#fbe3b9"></i>
-            <i style="--x:58%;--y:84%;--r:-10deg;--c:#f6c9c0"></i>
-          </span>
-          <span class="jar-label" aria-hidden="true">reasons<br />♥</span>
-        </button>
-        <div class="notes" id="notes" aria-live="polite">
-          <p class="notes-empty" id="notesEmpty">Your notes will land here…</p>
-        </div>
-      </div>
-      <p class="jar-count reveal"><span id="noteCount">0</span> / 6 notes</p>
+      <div class="lantern-field reveal" id="lanternField" style="--d:.16s" role="group" aria-label="Wish lanterns"></div>
+      <ul class="wish-list" id="wishList" aria-live="polite"></ul>
+      <p class="lantern-done" id="lanternDone" hidden>All five are in the sky now. 🌙</p>
     </section>
 
-    <!-- ================= LETTER ================= -->
-    <section class="section" id="letter">
-      <header class="section-head">
-        <p class="section-num reveal">03 — A letter</p>
-        <h2 class="section-title reveal" style="--d:.06s">From me, <em>to you</em></h2>
-      </header>
+    <!-- ================= CHEERS ================= -->
+    <section class="section cheers" id="cheers">
+      <p class="num reveal">iii.</p>
+      <h2 class="section-title reveal" style="--d:.06s">A toast <em>to us</em></h2>
+      <p class="section-sub reveal" style="--d:.12s">Tap the glasses.</p>
 
-      <article class="letter reveal" style="--d:.1s">
-        <p class="letter-date">2 January 2027</p>
-        <p class="letter-hi">Dear Naiyin,</p>
-        <p>Six months ago, I got lucky. Since then, you have made ordinary days feel special — the quiet ones, the busy ones, all of them.</p>
-        <p>Thank you for your smile, your patience, and for choosing me every day. I don't say it enough, but I notice everything you do.</p>
-        <p>Here's to our first half year — and to every month still waiting for us.</p>
-        <p class="letter-sign">Always yours,<br /><span>Virak</span></p>
-        <span class="letter-stamp" aria-hidden="true">6<small>months</small></span>
-      </article>
-    </section>
+      <button class="glasses reveal" id="glasses" type="button" style="--d:.16s" aria-label="Clink the glasses">
+        <span class="glass g-left" aria-hidden="true"><i class="bubbles"></i></span>
+        <span class="glass g-right" aria-hidden="true"><i class="bubbles"></i></span>
+        <span class="clink" aria-hidden="true">✦</span>
+      </button>
 
-    <!-- ================= FINALE ================= -->
-    <section class="finale" id="finale">
-      <p class="section-num reveal">04 — One question</p>
-      <h2 class="finale-title reveal" style="--d:.06s">Six more months?<br /><em>And then forever?</em></h2>
-      <div class="answer-row reveal" style="--d:.14s" id="answerRow">
-        <button class="pill-btn pill-dark" id="yesBtn" type="button">Yes ♥</button>
-        <button class="pill-btn pill-ghost" id="noBtn" type="button">No</button>
-      </div>
-      <div class="finale-answer" id="finaleAnswer" hidden>
-        <p class="fa-big">I knew it.</p>
-        <p class="fa-small">Happy 6 months, my love.</p>
-        <button class="pill-btn pill-dark" id="kissBtn" type="button">Send Virak a kiss 😘</button>
-        <p class="kiss-reply" id="kissReply" aria-live="polite"></p>
+      <div class="toast" id="toast" hidden>
+        <p class="toast-big">Cheers to <em>2027</em>.</p>
+        <p class="toast-small">New year, same us. I love you.</p>
+        <p class="toast-sign">— Virak</p>
+        <button class="gold-btn" id="moreFw" type="button">More fireworks ✦</button>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p class="footer-mark">V <i>&amp;</i> N</p>
-    <p>Made by Virak for Naiyin · six months and counting</p>
+    <p class="footer-mark">V <i>✦</i> N</p>
+    <p>Made by Virak for Naiyin · 1 January 2027</p>
   </footer>
-
-  <!-- ================= LIGHTBOX ================= -->
-  <dialog class="lightbox" id="lightbox" aria-label="Photo">
-    <button class="lb-close" id="lbClose" type="button" aria-label="Close photo">×</button>
-    <img id="lbImg" src="" alt="" />
-    <p class="lb-caption" id="lbCaption"></p>
-  </dialog>
 
   <script src="script.js"></script>
 </body>
