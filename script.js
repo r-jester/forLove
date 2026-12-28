@@ -16,6 +16,10 @@ const PHOTOS = [
   { src: 'photo-12.jpg', title: 'Cozy & adorable', text: 'Hoodie, messy hair — still the prettiest girl I know.' },
   { src: 'photo-7.jpg', title: 'Sunshine & sea breeze', text: 'A windy beach day and a little smile.' },
   { src: 'photo-0.jpg', title: 'My girl', text: 'This smile is my favorite part of any day.' },
+  { src: 'photo-14.jpg', title: 'Stolen kiss', text: 'The best surprise of my whole day.' },
+  { src: 'photo-13.jpg', title: 'Peace, love & you', text: 'Your silly faces are my favorite thing.' },
+  { src: 'photo-15.jpg', title: 'Just us, being silly', text: 'Same chair, same goofy smiles.' },
+  { src: 'photo-16.jpg', title: 'Side by side', text: 'Right next to you is my favorite place.' },
   { src: 'photo-11.jpg', title: 'Quiet and sweet', text: 'The soft way you concentrate.' },
   { src: 'photo-10.jpg', title: 'Hard at work', text: 'So serious — and somehow still adorable.' },
   { src: 'photo-9.jpg', title: 'Caught me staring', text: "I can't help but look twice." },
@@ -26,6 +30,8 @@ const PHOTOS = [
   { src: 'photo-3.jpg', title: 'Just you being you', text: 'No pose, no trying — still my favorite.' },
   { src: 'photo-2.jpg', title: 'That little look', text: 'It still makes my heart do a flip.' },
   { src: 'photo-1.jpg', title: 'My favorite face', text: 'Any angle, any light — always you.' },
+  { src: 'photo-17.jpg', title: 'Cheeky', text: 'Who said you could be this cute?' },
+  { src: 'photo-18.jpg', title: 'Hi, it’s me', text: 'One simple selfie and my heart is gone.' },
 ];
 const IMG = (f) => 'images/web/' + f;
 
